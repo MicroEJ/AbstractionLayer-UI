@@ -1,17 +1,18 @@
 
 /*
- * Copyright 2020 MicroEJ Corp. All rights reserved.
+ * Copyright 2020-2021 MicroEJ Corp. All rights reserved.
  * This library is provided in source code for use, modification and test, subject to license terms.
  * Any modification of the source code will break MicroEJ Corp. warranties on the whole library.
  */
 
-/**
+/*
  * @file
  * @brief This file implements all MicroUI drawing native functions.
- * @see LLGRAPHICS_impl.h file comment
+ * @see LLUI_PAINTER_impl.h file comment
  * @author MicroEJ Developer Team
- * @version 1.0.3
- * @date 8 December 2020
+ * @version 1.1.0
+ * @date 16 July 2021
+ * @since MicroEJ UI Pack 13.0.0
  */
 
 // --------------------------------------------------------------------------------
@@ -26,6 +27,10 @@
 
 // use graphical engine functions to synchronize drawings
 #include "LLUI_DISPLAY.h"
+
+#ifdef __cplusplus
+extern "C" {
+#endif
 
 // --------------------------------------------------------------------------------
 // Macros and Defines
@@ -83,7 +88,7 @@ static inline void _check_bound(jint max, jint* bound, jint* size, jint* origin)
 }
 
 // --------------------------------------------------------------------------------
-// MicroUI native functions
+// LLUI_PAINTER_impl.h functions
 // --------------------------------------------------------------------------------
 
 void MICROUI_PAINTER_NATIVE(writePixel, MICROUI_GraphicsContext* gc, jint x, jint y)
@@ -523,3 +528,6 @@ void MICROUI_PAINTER_NATIVE(drawImage, MICROUI_GraphicsContext* gc, MICROUI_Imag
 // EOF
 // --------------------------------------------------------------------------------
 
+#ifdef __cplusplus
+}
+#endif

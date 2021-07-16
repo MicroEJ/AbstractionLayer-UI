@@ -1,17 +1,18 @@
 
 /*
- * Copyright 2020 MicroEJ Corp. All rights reserved.
+ * Copyright 2020-2021 MicroEJ Corp. All rights reserved.
  * This library is provided in source code for use, modification and test, subject to license terms.
  * Any modification of the source code will break MicroEJ Corp. warranties on the whole library.
  */
 
-/**
+/*
  * @file
  * @brief This file implements all "Drawing" (MicroUI extended library) drawing native functions.
- * @see LLGRAPHICS_EXT_impl.h file comment
+ * @see LLDW_PAINTER_impl.h file comment
  * @author MicroEJ Developer Team
- * @version 1.0.3
- * @date 8 December 2020
+ * @version 1.1.0
+ * @date 16 July 2021
+ * @since MicroEJ UI Pack 13.0.0
  */
 
 // --------------------------------------------------------------------------------
@@ -26,6 +27,10 @@
 
 // use graphical engine functions to synchronize drawings
 #include "LLUI_DISPLAY.h"
+
+#ifdef __cplusplus
+extern "C" {
+#endif
 
 // --------------------------------------------------------------------------------
 // Macros and Defines
@@ -57,7 +62,7 @@
 #define LOG_DRAW_drawScaledImageBilinear 204
 
 // --------------------------------------------------------------------------------
-// MicroUI Extended native functions
+// LLDW_PAINTER_impl.h functions
 // --------------------------------------------------------------------------------
 
 void DRAWING_PAINTER_NATIVE(drawThickFadedPoint, MICROUI_GraphicsContext* gc, jint x, jint y, jint thickness, jint fade)
@@ -182,7 +187,7 @@ void DRAWING_PAINTER_NATIVE(drawRotatedImageBilinear, MICROUI_GraphicsContext* g
 
 void DRAWING_PAINTER_NATIVE(drawScaledImageNearestNeighbor, MICROUI_GraphicsContext* gc, MICROUI_Image* img, jint x, jint y, jfloat factorX, jfloat factorY, jint alpha)
 {
-	if (!LLUI_DISPLAY_isClosed(img) && alpha > 0 && LLUI_DISPLAY_requestDrawing(gc, (SNI_callback)&DRAWING_PAINTER_NATIVE_NAME(drawScaledImageNearestNeighbor)))
+	if (!LLUI_DISPLAY_isClosed(img) && alpha > 0 && factorX > 0 && factorY > 0 && LLUI_DISPLAY_requestDrawing(gc, (SNI_callback)&DRAWING_PAINTER_NATIVE_NAME(drawScaledImageNearestNeighbor)))
 	{
 		LOG_DRAW_START(drawScaledImageNearestNeighbor);
 		LLUI_DISPLAY_setDrawingStatus(DW_DRAWING_drawScaledImageNearestNeighbor(gc, img, x, y, factorX, factorY, alpha));
@@ -192,7 +197,7 @@ void DRAWING_PAINTER_NATIVE(drawScaledImageNearestNeighbor, MICROUI_GraphicsCont
 
 void DRAWING_PAINTER_NATIVE(drawScaledImageBilinear, MICROUI_GraphicsContext* gc, MICROUI_Image* img, jint x, jint y, jfloat factorX, jfloat factorY, jint alpha)
 {
-	if (!LLUI_DISPLAY_isClosed(img) && alpha > 0 && LLUI_DISPLAY_requestDrawing(gc, (SNI_callback)&DRAWING_PAINTER_NATIVE_NAME(drawScaledImageBilinear)))
+	if (!LLUI_DISPLAY_isClosed(img) && alpha > 0 && factorX > 0 && factorY > 0 && LLUI_DISPLAY_requestDrawing(gc, (SNI_callback)&DRAWING_PAINTER_NATIVE_NAME(drawScaledImageBilinear)))
 	{
 		LOG_DRAW_START(drawScaledImageBilinear);
 		LLUI_DISPLAY_setDrawingStatus(DW_DRAWING_drawScaledImageBilinear(gc, img, x, y, factorX, factorY, alpha));
@@ -204,3 +209,6 @@ void DRAWING_PAINTER_NATIVE(drawScaledImageBilinear, MICROUI_GraphicsContext* gc
 // EOF
 // --------------------------------------------------------------------------------
 
+#ifdef __cplusplus
+}
+#endif
