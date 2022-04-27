@@ -1,26 +1,27 @@
 /*
  * C
  *
- * Copyright 2021 MicroEJ Corp. All rights reserved.
- * This library is provided in source code for use, modification and test, subject to license terms.
- * Any modification of the source code will break MicroEJ Corp. warranties on the whole library.
+ * Copyright 2021-2022 MicroEJ Corp. All rights reserved.
+ * Use of this source code is governed by a BSD-style license that can be found with this software.
  */
 
 /*
  * @file
  * @brief This file allows to configure the implementation of microui_event_decoder.c.
  * @author MicroEJ Developer Team
- * @version 1.1.0
- * @date 16 July 2021
+ * @version 1.1.1
+ * @date 27 April 2022
  * @since MicroEJ UI Pack 13.1.0
  */
 
-#if !defined _MICROUI_EVENT_DECODER_CONF_H__
-# define _MICROUI_EVENT_DECODER_CONF_H__
+#if !defined MICROUI_EVENT_DECODER_CONF_H
+# define MICROUI_EVENT_DECODER_CONF_H
 
 // -----------------------------------------------------------------------------
 // Includes
 // -----------------------------------------------------------------------------
+
+#include <stdio.h>
 
 // header file created by MicroEJ Platform builder.
 #include "microui_constants.h"
@@ -39,7 +40,7 @@ extern "C" {
  *
  * By default the logger is not enabled.
  */
-//#define MICROUIEVENTDECODER_ENABLED
+#define MICROUIEVENTDECODER_ENABLED
 
 #ifdef MICROUIEVENTDECODER_ENABLED
 
@@ -54,7 +55,7 @@ extern "C" {
  * When not defined, the MicroUI event decoder does not try to decode the MicroUI
  * events "Command".
  */
-//#define MICROUIEVENTDECODER_EVENTGEN_COMMAND MICROUI_EVENTGEN_COMMANDS
+#define MICROUIEVENTDECODER_EVENTGEN_COMMAND MICROUI_EVENTGEN_COMMANDS
 
 /*
  * @brief When defined, the MicroUI event decoder is able to decode the *input*
@@ -67,7 +68,7 @@ extern "C" {
  * When not defined, the MicroUI event decoder does not try to decode the MicroUI
  * events "Buttons".
  */
-//#define MICROUIEVENTDECODER_EVENTGEN_BUTTONS MICROUI_EVENTGEN_BUTTONS
+#define MICROUIEVENTDECODER_EVENTGEN_BUTTONS MICROUI_EVENTGEN_BUTTONS
 
 /*
  * @brief When defined, the MicroUI event decoder is able to decode the *input*
@@ -80,12 +81,12 @@ extern "C" {
  * When not defined, the MicroUI event decoder does not try to decode the MicroUI
  * events "Touch".
  */
-//#define MICROUIEVENTDECODER_EVENTGEN_TOUCH MICROUI_EVENTGEN_TOUCH
+#define MICROUIEVENTDECODER_EVENTGEN_TOUCH MICROUI_EVENTGEN_TOUCH
 
 /*
  * Standard "printf" indirection.
  */
-#define LLUI_DEBUG_TRACE printf
+#define LLUI_DEBUG_TRACE (void)printf
 
 #endif // MICROUIEVENTDECODER_ENABLED
 
@@ -96,4 +97,4 @@ extern "C" {
 #ifdef __cplusplus
 }
 #endif
-#endif // _MICROUI_EVENT_DECODER_CONF_H__
+#endif // MICROUI_EVENT_DECODER_CONF_H

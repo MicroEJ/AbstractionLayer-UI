@@ -1,9 +1,8 @@
 /*
  * C
  *
- * Copyright 2021 MicroEJ Corp. All rights reserved.
- * This library is provided in source code for use, modification and test, subject to license terms.
- * Any modification of the source code will break MicroEJ Corp. warranties on the whole library.
+ * Copyright 2021-2022 MicroEJ Corp. All rights reserved.
+ * Use of this source code is governed by a BSD-style license that can be found with this software.
  */
 
 
@@ -13,8 +12,8 @@
  *
  * @see LLUI_INPUT_LOG_impl.c file comment
  * @author MicroEJ Developer Team
- * @version 1.1.0
- * @date 16 July 2021
+ * @version 1.1.1
+ * @date 27 April 2022
  * @since MicroEJ UI Pack 13.1.0
  */
 
@@ -82,14 +81,15 @@ extern "C" {
 // Internal functions
 // -----------------------------------------------------------------------------
 
-static void decode_event_command(uint32_t event, uint32_t index, MICROUI_EVENT_DECODER_decode_event_data* fct_data_decoder)
-{
+static void decode_event_command(uint32_t event, uint32_t index, MICROUI_EVENT_DECODER_decode_event_data* fct_data_decoder) {
+	(void)index;
+	(void)fct_data_decoder;
+
 	LLUI_DEBUG_TRACE("Command ");
 
-	uint8_t command = COMMAND_GET(event);
+	uint8_t command = (uint8_t)COMMAND_GET(event);
 
-	switch(command)
-	{
+	switch(command) {
 	case 0:
 		LLUI_DEBUG_TRACE("ESC");
 		break;
@@ -165,13 +165,14 @@ static void decode_event_command(uint32_t event, uint32_t index, MICROUI_EVENT_D
 	DESCRIBE_EOL();
 }
 
-static void decode_event_button(uint32_t event, uint32_t index, MICROUI_EVENT_DECODER_decode_event_data* fct_data_decoder)
-{
+static void decode_event_button(uint32_t event, uint32_t index, MICROUI_EVENT_DECODER_decode_event_data* fct_data_decoder) {
+	(void)index;
+	(void)fct_data_decoder;
+
 	LLUI_DEBUG_TRACE("Button %u ", BUTTON_ID(event));
 	uint8_t action = BUTTON_ACTION(event);
 
-	switch(action)
-	{
+	switch(action) {
 	case BUTTON_ACTION_PRESSED:
 		LLUI_DEBUG_TRACE("pressed");
 		break;
@@ -203,15 +204,14 @@ static void decode_event_button(uint32_t event, uint32_t index, MICROUI_EVENT_DE
 /*
  * @brief Input pointer event holds a data that contains x and y.
  */
-static void decode_event_pointer_data(uint32_t event, uint32_t data, uint32_t index)
-{
-	LLUI_DEBUG_TRACE("[%02u: 0x%08x]    at %d,%d (", index, data, POINTER_X(data), POINTER_Y(data));
-	if (0 == POINTER_TYPE(data))
-	{
+static void decode_event_pointer_data(uint32_t event, uint32_t data, uint32_t index) {
+	(void)event;
+
+	LLUI_DEBUG_TRACE("[%02u: 0x%08x]    at %u,%u (", index, data, POINTER_X(data), POINTER_Y(data));
+	if (0 == POINTER_TYPE(data)) {
 		LLUI_DEBUG_TRACE("absolute)");
 	}
-	else
-	{
+	else {
 		LLUI_DEBUG_TRACE("relative)");
 	}
 
@@ -219,13 +219,14 @@ static void decode_event_pointer_data(uint32_t event, uint32_t data, uint32_t in
 }
 #endif // MICROUIEVENTDECODER_EVENTGEN_TOUCH
 
-static void decode_event_pointer(uint32_t event, uint32_t index, MICROUI_EVENT_DECODER_decode_event_data* fct_data_decoder)
-{
+static void decode_event_pointer(uint32_t event, uint32_t index, MICROUI_EVENT_DECODER_decode_event_data* fct_data_decoder) {
+	(void)index;
+	(void)fct_data_decoder;
+
 	LLUI_DEBUG_TRACE("Pointer ");
 	uint8_t action = BUTTON_ACTION(event);
 
-	switch(action)
-	{
+	switch(action) {
 	case BUTTON_ACTION_PRESSED:
 		LLUI_DEBUG_TRACE("pressed");
 		break;
@@ -259,8 +260,10 @@ static void decode_event_pointer(uint32_t event, uint32_t index, MICROUI_EVENT_D
 	DESCRIBE_EOL();
 }
 
-static void decode_event_state(uint32_t event, uint32_t index, MICROUI_EVENT_DECODER_decode_event_data* fct_data_decoder)
-{
+static void decode_event_state(uint32_t event, uint32_t index, MICROUI_EVENT_DECODER_decode_event_data* fct_data_decoder) {
+	(void)index;
+	(void)fct_data_decoder;
+
 	LLUI_DEBUG_TRACE("TODO %s 0x%08x\n", __FUNCTION__, event);
 }
 
@@ -271,14 +274,12 @@ static void decode_event_state(uint32_t event, uint32_t index, MICROUI_EVENT_DEC
  *
  * @see microui_event_decoder_conf.h
  */
-static void decode_event_input(uint32_t event, uint32_t index, MICROUI_EVENT_DECODER_decode_event_data* fct_data_decoder)
-{
+static void decode_event_input(uint32_t event, uint32_t index, MICROUI_EVENT_DECODER_decode_event_data* fct_data_decoder) {
 	LLUI_DEBUG_TRACE("Input event: ");
 
 	uint8_t generator_id = EVENT_GENERATOR_ID(event);
 
-	switch(generator_id)
-	{
+	switch(generator_id) {
 
 #ifdef MICROUIEVENTDECODER_EVENTGEN_COMMAND
 	case MICROUI_EVENTGEN_COMMANDS:
@@ -307,18 +308,16 @@ static void decode_event_input(uint32_t event, uint32_t index, MICROUI_EVENT_DEC
 	}
 }
 
-static void decode_event_user_data(uint32_t event, uint32_t data, uint32_t index)
-{
+static void decode_event_user_data(uint32_t event, uint32_t data, uint32_t index) {
+	(void)event;
 	LLUI_DEBUG_TRACE("    [%02u] 0x%08x\n", index, data);
 }
 
-static void decode_event_user(uint32_t event, uint32_t index, MICROUI_EVENT_DECODER_decode_event_data* fct_data_decoder)
-{
+static void decode_event_user(uint32_t event, uint32_t index, MICROUI_EVENT_DECODER_decode_event_data* fct_data_decoder) {
 	LLUI_DEBUG_TRACE("User input event");
 
-	uint8_t size = USEREVENT_SIZE(event);
-	if (size > 1)
-	{
+	uint8_t size = (uint8_t)USEREVENT_SIZE(event);
+	if (size > (uint32_t)1) {
 		LLUI_DEBUG_TRACE("s (size = %u)", size);
 	}
 	DESCRIBE_EVENT_GENERATOR(event);
@@ -332,44 +331,36 @@ static void decode_event_user(uint32_t event, uint32_t index, MICROUI_EVENT_DECO
 // -----------------------------------------------------------------------------
 
 
-void MICROUI_EVENT_DECODER_describe_dump_start(void)
-{
+void MICROUI_EVENT_DECODER_describe_dump_start(void) {
 	LLUI_DEBUG_TRACE("============================== MicroUI FIFO Dump ===============================\n");
 }
 
-void MICROUI_EVENT_DECODER_describe_dump_past(void)
-{
+void MICROUI_EVENT_DECODER_describe_dump_past(void) {
 	LLUI_DEBUG_TRACE("---------------------------------- Old Events ----------------------------------\n");
 }
 
-void MICROUI_EVENT_DECODER_describe_dump_future(void)
-{
+void MICROUI_EVENT_DECODER_describe_dump_future(void) {
 	LLUI_DEBUG_TRACE("---------------------------------- New Events ----------------------------------\n");
 }
 
-void MICROUI_EVENT_DECODER_describe_dump_events_objects(void)
-{
+void MICROUI_EVENT_DECODER_describe_dump_events_objects(void) {
 	LLUI_DEBUG_TRACE("--------------------------- New Events' Java objects ---------------------------\n");
 }
 
-void MICROUI_EVENT_DECODER_describe_dump_end(void)
-{
+void MICROUI_EVENT_DECODER_describe_dump_end(void) {
 	LLUI_DEBUG_TRACE("================================================================================\n");
 }
 
-void MICROUI_EVENT_DECODER_drop_data(uint32_t data, uint32_t index)
-{
+void MICROUI_EVENT_DECODER_drop_data(uint32_t data, uint32_t index) {
 	LLUI_DEBUG_TRACE("[%02u: 0x%08x] garbage\n", index, data);
 }
 
-void MICROUI_EVENT_DECODER_decode_event(uint32_t event, uint32_t index, MICROUI_EVENT_DECODER_decode_event_data* fct_data_decoder)
-{
+void MICROUI_EVENT_DECODER_decode_event(uint32_t event, uint32_t index, MICROUI_EVENT_DECODER_decode_event_data* fct_data_decoder) {
 	LLUI_DEBUG_TRACE("[%02u: 0x%08x] ", index, event);
 
 	uint8_t event_type = (uint8_t)(event >> 24);
 
-	switch(event_type)
-	{
+	switch(event_type) {
 	case 0x00:
 		decode_event_command(event, index, fct_data_decoder);
 		break;

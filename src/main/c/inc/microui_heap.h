@@ -1,22 +1,21 @@
 /*
  * C
  *
- * Copyright 2021 MicroEJ Corp. All rights reserved.
- * This library is provided in source code for use, modification and test, subject to license terms.
- * Any modification of the source code will break MicroEJ Corp. warranties on the whole library.
+ * Copyright 2021-2022 MicroEJ Corp. All rights reserved.
+ * Use of this source code is governed by a BSD-style license that can be found with this software.
  */
 
 /*
  * @file
  * @brief See LLUI_DISPLAY_HEAP_impl.c.
  * @author MicroEJ Developer Team
- * @version 1.1.0
- * @date 16 July 2021
+ * @version 1.1.1
+ * @date 27 April 2022
  * @since MicroEJ UI Pack 13.1.0
  */
 
-#if !defined _MICROUI_HEAP_H__
-# define _MICROUI_HEAP_H__
+#if !defined MICROUI_HEAP_H
+# define MICROUI_HEAP_H
 
 // -----------------------------------------------------------------------------
 // Includes
@@ -66,4 +65,4 @@ uint32_t MICROUI_HEAP_number_of_allocated_blocks(void);
 #ifdef __cplusplus
 }
 #endif
-#endif // _MICROUI_HEAP_H__
+#endif // MICROUI_HEAP_H

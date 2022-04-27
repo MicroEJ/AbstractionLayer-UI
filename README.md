@@ -116,7 +116,7 @@ This compoment is MicroEJ UI Pack dependent: it is compatible with a one or seve
 
 1. Add the following line to your `module.ivy`:
 
-    <dependency org="com.microej.clibrary.llimpl" name="microui" rev="1.1.0"/>
+    <dependency org="com.microej.clibrary.llimpl" name="microui" rev="1.1.1"/>
 
 2. Follow **Usage** chapters of each component part.
 
@@ -143,7 +143,5 @@ N/A
 None.
 
 ---
-_Copyright 2020-2021 MicroEJ Corp. All rights reserved._  
-_This library is provided in source code for use, modification and test, subject to license terms._  
-_Any modification of the source code will break MicroEJ Corp. warranties on the whole library._  
-
+_Copyright 2020-2022 MicroEJ Corp. All rights reserved._  
+_Use of this source code is governed by a BSD-style license that can be found with this software._  

@@ -1,22 +1,21 @@
 /*
  * C
  *
- * Copyright 2021 MicroEJ Corp. All rights reserved.
- * This library is provided in source code for use, modification and test, subject to license terms.
- * Any modification of the source code will break MicroEJ Corp. warranties on the whole library.
+ * Copyright 2021-2022 MicroEJ Corp. All rights reserved.
+ * Use of this source code is governed by a BSD-style license that can be found with this software.
  */
 
 /*
  * @file
  * @brief See microui_event_decoder.c.
  * @author MicroEJ Developer Team
- * @version 1.1.0
- * @date 16 July 2021
+ * @version 1.1.1
+ * @date 27 April 2022
  * @since MicroEJ UI Pack 13.1.0
  */
 
-#if !defined _MICROUI_EVENT_DECODER_H__
-# define _MICROUI_EVENT_DECODER_H__
+#if !defined MICROUI_EVENT_DECODER_H
+# define MICROUI_EVENT_DECODER_H
 
 // -----------------------------------------------------------------------------
 // Includes
@@ -100,4 +99,4 @@ void MICROUI_EVENT_DECODER_decode_event(uint32_t event, uint32_t index, MICROUI_
 #ifdef __cplusplus
 }
 #endif
-#endif // _MICROUI_EVENT_DECODER_H__
+#endif // MICROUI_EVENT_DECODER_H

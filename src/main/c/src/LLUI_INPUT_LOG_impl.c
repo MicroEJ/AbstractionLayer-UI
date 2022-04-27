@@ -1,9 +1,8 @@
 /*
  * C
  *
- * Copyright 2021 MicroEJ Corp. All rights reserved.
- * This library is provided in source code for use, modification and test, subject to license terms.
- * Any modification of the source code will break MicroEJ Corp. warranties on the whole library.
+ * Copyright 2021-2022 MicroEJ Corp. All rights reserved.
+ * Use of this source code is governed by a BSD-style license that can be found with this software.
  */
 
 /**
@@ -18,8 +17,8 @@
  *
  * @see LLUI_INPUT_impl.h file comment
  * @author MicroEJ Developer Team
- * @version 1.1.0
- * @date 16 July 2021
+ * @version 1.1.1
+ * @date 27 April 2022
  * @since MicroEJ UI Pack 13.1.0
  */
 
@@ -79,53 +78,53 @@ static uint32_t dump_current_event;
 // LLUI_INPUT_impl.h functions
 // -----------------------------------------------------------------------------
 
-void LLUI_INPUT_IMPL_log_queue_init(uint32_t length)
-{
-	assert(length <= QUEUE_LOG_MAX_SIZE);
-	memset((void*)queue_log, 0, length);
+void LLUI_INPUT_IMPL_log_queue_init(uint32_t length) {
+	assert(length <= (uint32_t)QUEUE_LOG_MAX_SIZE);
+	(void)memset((void*)queue_log, 0, length);
 	queue_is_first_element = true;
 }
 
-void LLUI_INPUT_IMPL_log_queue_full(uint32_t data)
-{
+void LLUI_INPUT_IMPL_log_queue_full(uint32_t data) {
 	// queue is full, nothing to log
+	(void)data;
 }
 
-void LLUI_INPUT_IMPL_log_queue_add(uint32_t data, uint32_t index, uint32_t remaining_elements, uint32_t queue_length)
-{
-	if (queue_is_first_element)
-	{
+void LLUI_INPUT_IMPL_log_queue_add(uint32_t data, uint32_t index, uint32_t remaining_elements, uint32_t queue_length) {
+	(void)data;
+	(void)queue_length;
+
+	if (queue_is_first_element) {
 		// start new event: set the event size in array
-		queue_log[index] = (uint8_t)(remaining_elements + 1);
+		queue_log[index] = (uint8_t)(remaining_elements + (uint32_t)1);
 	}
-	else
-	{
+	else {
 		// continue previous event: drop data
 		queue_log[index] = 0;
 	}
 
 	// prepare next log
-	queue_is_first_element = remaining_elements == 0;
+	queue_is_first_element = remaining_elements == (uint32_t)0;
 }
 
-void LLUI_INPUT_IMPL_log_queue_replace(uint32_t old, uint32_t data, uint32_t index, uint32_t queue_length)
-{
+void LLUI_INPUT_IMPL_log_queue_replace(uint32_t old, uint32_t data, uint32_t index, uint32_t queue_length) {
 	// previous event has been replaced, nothing to log
+	(void)old;
+	(void)data;
+	(void)index;
+	(void)queue_length;
 }
 
-void LLUI_INPUT_IMPL_log_queue_read(uint32_t data, uint32_t index)
-{
+void LLUI_INPUT_IMPL_log_queue_read(uint32_t data, uint32_t index) {
 	// event has been read, nothing to log
+	(void)data;
+	(void)index;
 }
 
-void LLUI_INPUT_IMPL_log_dump(bool log_type, uint32_t log, uint32_t index)
-{
-	if (log_type)
-	{
+void LLUI_INPUT_IMPL_log_dump(bool log_type, uint32_t log, uint32_t index) {
+	if (log_type) {
 		// log is an event or a data event
 
-		if (0 != queue_log[index])
-		{
+		if ((uint32_t)0 != queue_log[index]) {
 			// it is a new event to decode
 			dump_current_event = log;
 
@@ -135,24 +134,19 @@ void LLUI_INPUT_IMPL_log_dump(bool log_type, uint32_t log, uint32_t index)
 			// decode event (decoder can give a data decoder)
 			MICROUI_EVENT_DECODER_decode_event(log, index, &fct_decode_data);
 		}
-		else if (NULL != fct_decode_data)
-		{
+		else if (NULL != fct_decode_data) {
 			// decode data of previous event
 			fct_decode_data(dump_current_event, log, index);
 		}
-		else
-		{
+		else {
 			// cannot decode this element: drop it
 			MICROUI_EVENT_DECODER_drop_data(log, index);
 		}
-
 	}
-	else
-	{
+	else {
 		// log is a status: see function API comment.
 
-		switch(log)
-		{
+		switch(log) {
 
 		case 0:
 			// start of dump (events already consumed)
@@ -173,6 +167,7 @@ void LLUI_INPUT_IMPL_log_dump(bool log_type, uint32_t log, uint32_t index)
 			MICROUI_EVENT_DECODER_describe_dump_events_objects();
 			break;
 
+		default:
 		case 3:
 			// end of dump
 			MICROUI_EVENT_DECODER_describe_dump_end();
