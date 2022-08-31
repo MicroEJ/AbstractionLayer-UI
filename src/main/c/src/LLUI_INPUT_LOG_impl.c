@@ -17,8 +17,8 @@
  *
  * @see LLUI_INPUT_impl.h file comment
  * @author MicroEJ Developer Team
- * @version 1.1.1
- * @date 27 April 2022
+ * @version 2.0.0
+ * @date 31 August 2022
  * @since MicroEJ UI Pack 13.1.0
  */
 
@@ -167,8 +167,8 @@ void LLUI_INPUT_IMPL_log_dump(bool log_type, uint32_t log, uint32_t index) {
 			MICROUI_EVENT_DECODER_describe_dump_events_objects();
 			break;
 
-		default:
 		case 3:
+		default:
 			// end of dump
 			MICROUI_EVENT_DECODER_describe_dump_end();
 			break;

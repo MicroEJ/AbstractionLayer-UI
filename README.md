@@ -101,26 +101,31 @@ To enable the events logger, the BSP must:
 This compoment is MicroEJ UI Pack dependent: it is compatible with a one or several MicroEJ UI Pack versions. The following table illustrates the compatibility:
 
 
-| Component | MicroEJ UI Pack   | Comment             |
-| --------- | ----------------- | ------------------- |
-| 1.1.0     | [13.1.0 - 14.0.0[ | add logger and heap | 
-| 1.0.3     | [13.0.0 - 14.0.0[ |                     |
-| 1.0.2     | [13.0.0 - 14.0.0[ |                     |
-| 1.0.1     | [13.0.0 - 14.0.0[ |                     |
-| 1.0.0     | n/a               | deprecated          |
+| Component | MicroEJ UI Pack   | Comment                   |
+| --------- | ----------------- | ------------------------- |
+| 2.0.0     | [13.3.0 - 14.0.0[ | adjust with new LLUI API  |
+| 1.1.1     | [13.1.0 - 13.3.0[ |                           |
+| 1.1.0     | [13.1.0 - 14.0.0[ | add logger and heap       | 
+| 1.0.3     | [13.0.0 - 14.0.0[ |                           |
+| 1.0.2     | [13.0.0 - 14.0.0[ |                           |
+| 1.0.1     | [13.0.0 - 14.0.0[ |                           |
+| 1.0.0     | n/a               | deprecated                |
 
 > note: this component is useless (and not compatible) for the MicroEJ UI Packs before version 13.0.0.
-
 
 # Usage
 
 1. Add the following line to your `module.ivy`:
 
-    <dependency org="com.microej.clibrary.llimpl" name="microui" rev="1.1.1"/>
+    <dependency org="com.microej.clibrary.llimpl" name="microui" rev="2.0.0"/>
 
 2. Follow **Usage** chapters of each component part.
 
 # Migration Guide
+
+## From UI Pack 13.1.x to 13.3.x and higher
+
+- Optionally implement new API `UI_DRAWING_copyImage` and `UI_DRAWING_drawRegion`.
 
 ## From UI Pack 13.0.x to 13.1.x and higher
 

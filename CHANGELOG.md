@@ -1,8 +1,19 @@
 # Changelog
+
 All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## [2.0.0] - 2022-08-31
+
+- Compatible with MicroEJ UI Pack 13.3.0 or higher.
+
+### Changed
+
+- Improve `drawImage`: identify faster use cases (copy an image and draw a region with overlap).
+- Use new MicroEJ UI Pack 13.3.0 API: `UI_DRAWING_copyImage` and `UI_DRAWING_drawRegion`. 
+- Use new MicroUI's native functions declaration (not backward compatible).
 
 ## [1.1.1] - 2022-04-27
 
