@@ -17,8 +17,8 @@
  *
  * @see LLUI_INPUT_impl.h file comment
  * @author MicroEJ Developer Team
- * @version 2.0.0
- * @date 31 August 2022
+ * @version 2.0.1
+ * @date 16 December 2022
  * @since MicroEJ UI Pack 13.1.0
  */
 
