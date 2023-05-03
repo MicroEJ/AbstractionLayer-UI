@@ -5,6 +5,28 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [3.0.0] - 2023-05-03
+
+### Added
+
+  - Add support for multiple Graphics Context output formats.
+  - Add support for multiple Image input formats.
+  - Add stub implementations for all MicroUI and Drawing libraries algorithms.
+
+### Changed
+
+  - Make the CCO compatible with UI pack 13.5.0 and higher.
+
+### Migration Guide
+
+  - [VEE Port configuration project] 
+  		- Fetch UI Pack 13.5.0 and CCO MicroUI 3.0.0.
+  - [BSP project] 
+  		- Delete the VEE Port `include` folder (often `/platform/inc`).
+  		- Delete the properties file `cco_microui.properties`.
+  		- In the C project configuration, include the new C files `ui_drawing.c`, `ui_image_drawing.c` and `ui_drawing_stub.c`.
+  - Build the VEE Port and the BSP.
+  
 ## [2.0.1] - 2022-12-16
 
 ### Changed
@@ -79,5 +101,5 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Dispatch all drawings to the implementation of `DRAWING_impl.h`
 
 ---
-_Copyright 2020-2022 MicroEJ Corp. All rights reserved._  
+_Copyright 2020-2023 MicroEJ Corp. All rights reserved._  
 _Use of this source code is governed by a BSD-style license that can be found with this software._  

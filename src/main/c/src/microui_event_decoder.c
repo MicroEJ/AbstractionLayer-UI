@@ -1,7 +1,7 @@
 /*
  * C
  *
- * Copyright 2021-2022 MicroEJ Corp. All rights reserved.
+ * Copyright 2021-2023 MicroEJ Corp. All rights reserved.
  * Use of this source code is governed by a BSD-style license that can be found with this software.
  */
 
@@ -12,8 +12,7 @@
  *
  * @see LLUI_INPUT_LOG_impl.c file comment
  * @author MicroEJ Developer Team
- * @version 2.0.1
- * @date 16 December 2022
+ * @version 3.0.0
  * @since MicroEJ UI Pack 13.1.0
  */
 
@@ -23,10 +22,6 @@
 
 // calls Microui events decoder functions
 #include "microui_event_decoder.h"
-
-#ifdef __cplusplus
-extern "C" {
-#endif
 
 #ifdef MICROUIEVENTDECODER_ENABLED
 
@@ -314,6 +309,7 @@ static void decode_event_user_data(uint32_t event, uint32_t data, uint32_t index
 }
 
 static void decode_event_user(uint32_t event, uint32_t index, MICROUI_EVENT_DECODER_decode_event_data* fct_data_decoder) {
+	(void)index;
 	LLUI_DEBUG_TRACE("User input event");
 
 	uint8_t size = (uint8_t)USEREVENT_SIZE(event);
@@ -421,6 +417,3 @@ void MICROUI_EVENT_DECODER_decode_event(uint32_t event, uint32_t index, MICROUI_
 // EOF
 // -----------------------------------------------------------------------------
 
-#ifdef __cplusplus
-}
-#endif
