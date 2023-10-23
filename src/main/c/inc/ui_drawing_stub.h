@@ -16,7 +16,7 @@ extern "C" {
  * stub a drawing on a custom destination (custom GraphicsContext format not supported by the Graphics
  * Engine).
  * @author MicroEJ Developer Team
- * @version 3.0.0
+ * @version 3.1.0
  */
 
 // --------------------------------------------------------------------------------

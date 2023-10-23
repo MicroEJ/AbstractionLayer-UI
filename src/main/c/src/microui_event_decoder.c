@@ -12,7 +12,7 @@
  *
  * @see LLUI_INPUT_LOG_impl.c file comment
  * @author MicroEJ Developer Team
- * @version 3.0.0
+ * @version 3.1.0
  * @since MicroEJ UI Pack 13.1.0
  */
 

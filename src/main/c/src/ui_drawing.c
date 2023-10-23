@@ -44,7 +44,7 @@
  * format "3".
  *
  * @author MicroEJ Developer Team
- * @version 3.0.0
+ * @version 3.1.0
  * @see ui_drawing.h
  */
 
@@ -68,7 +68,7 @@
 #if !defined(LLUI_GC_SUPPORTED_FORMATS) || (LLUI_GC_SUPPORTED_FORMATS <= 1)
 
 /*
- * The fonctions UI_DRAWING_DEFAULT_xxx() are directly called by LLUI_DISPLAY_impl.c,
+ * The functions UI_DRAWING_DEFAULT_xxx() are directly called by LLUI_DISPLAY_impl.c,
  * LLUI_PAINTER_impl.c and LLDW_PAINTER_impl.c. Other files can override each weak
  * function independently to use a GPU.
  */
@@ -111,7 +111,7 @@
 #else // !defined(LLUI_GC_SUPPORTED_FORMATS) || (LLUI_GC_SUPPORTED_FORMATS <= 1)
 
 /*
- * The fonctions UI_DRAWING_DEFAULT_xxx() are indirectly called through some tables.
+ * The functions UI_DRAWING_DEFAULT_xxx() are indirectly called through some tables.
  * The functions have got the identifier "0" as suffix. Another file can override
  * each weak function independently to use a GPU.
  */
@@ -207,6 +207,7 @@ extern DRAWING_Status UI_DRAWING_drawScaledImageBilinear_0(MICROUI_GraphicsConte
 extern uint32_t UI_DRAWING_getNewImageStrideInBytes_1(jbyte image_format, uint32_t width, uint32_t height, uint32_t default_stride);
 extern void UI_DRAWING_adjustNewImageCharacteristics_1(jbyte image_format, uint32_t width, uint32_t height, uint32_t* data_size, uint32_t* data_alignment);
 extern void UI_DRAWING_initializeNewImage_1(MICROUI_Image* image);
+extern void UI_DRAWING_freeImageResources_1(MICROUI_Image* image);
 extern DRAWING_Status UI_DRAWING_writePixel_1(MICROUI_GraphicsContext* gc, jint x, jint y);
 extern DRAWING_Status UI_DRAWING_drawLine_1(MICROUI_GraphicsContext* gc, jint startX, jint startY, jint endX, jint endY);
 extern DRAWING_Status UI_DRAWING_drawHorizontalLine_1(MICROUI_GraphicsContext* gc, jint x1, jint x2, jint y);
@@ -245,6 +246,7 @@ extern DRAWING_Status UI_DRAWING_drawScaledImageBilinear_1(MICROUI_GraphicsConte
 extern uint32_t UI_DRAWING_getNewImageStrideInBytes_2(jbyte image_format, uint32_t width, uint32_t height, uint32_t default_stride);
 extern void UI_DRAWING_adjustNewImageCharacteristics_2(jbyte image_format, uint32_t width, uint32_t height, uint32_t* data_size, uint32_t* data_alignment);
 extern void UI_DRAWING_initializeNewImage_2(MICROUI_Image* image);
+extern void UI_DRAWING_freeImageResources_2(MICROUI_Image* image);
 extern DRAWING_Status UI_DRAWING_writePixel_2(MICROUI_GraphicsContext* gc, jint x, jint y);
 extern DRAWING_Status UI_DRAWING_drawLine_2(MICROUI_GraphicsContext* gc, jint startX, jint startY, jint endX, jint endY);
 extern DRAWING_Status UI_DRAWING_drawHorizontalLine_2(MICROUI_GraphicsContext* gc, jint x1, jint x2, jint y);
@@ -295,6 +297,7 @@ extern DRAWING_Status UI_DRAWING_drawScaledImageBilinear_2(MICROUI_GraphicsConte
 typedef uint32_t (* UI_DRAWING_getNewImageStrideInBytes_t) (jbyte image_format, uint32_t width, uint32_t height, uint32_t default_stride);
 typedef void (* UI_DRAWING_adjustNewImageCharacteristics_t) (jbyte image_format, uint32_t width, uint32_t height, uint32_t* data_size, uint32_t* data_alignment);
 typedef void (* UI_DRAWING_initializeNewImage_t) (MICROUI_Image* image);
+typedef void (* UI_DRAWING_freeImageResources_t) (MICROUI_Image* image);
 typedef DRAWING_Status (* UI_DRAWING_writePixel_t) (MICROUI_GraphicsContext* gc, jint x, jint y);
 typedef DRAWING_Status (* UI_DRAWING_drawLine_t) (MICROUI_GraphicsContext* gc, jint startX, jint startY, jint endX, jint endY);
 typedef DRAWING_Status (* UI_DRAWING_drawHorizontalLine_t) (MICROUI_GraphicsContext* gc, jint x1, jint x2, jint y);
@@ -358,6 +361,14 @@ static const UI_DRAWING_initializeNewImage_t UI_DRAWER_initializeNewImage[] = {
 	&UI_DRAWING_initializeNewImage_1,
 #if (LLUI_GC_SUPPORTED_FORMATS > 2)
 	&UI_DRAWING_initializeNewImage_2,
+#endif
+};
+
+static const UI_DRAWING_freeImageResources_t UI_DRAWER_freeImageResources[] = {
+	&UI_DRAWING_freeImageResources,
+	&UI_DRAWING_freeImageResources_1,
+#if (LLUI_GC_SUPPORTED_FORMATS > 2)
+	&UI_DRAWING_freeImageResources_2,
 #endif
 };
 
@@ -662,6 +673,12 @@ void LLUI_DISPLAY_IMPL_initializeNewImage(MICROUI_Image* image) {
 	UI_DRAWING_initializeNewImage(image);
 }
 
+// See the header file for the function documentation
+void LLUI_DISPLAY_IMPL_freeImageResources(MICROUI_Image* image) {
+	// just make an indirection (useful for multi destination formats)
+	UI_DRAWING_freeImageResources(image);
+}
+
 #else // #if !defined(LLUI_GC_SUPPORTED_FORMATS) || (LLUI_GC_SUPPORTED_FORMATS <= 1)
 
 /*
@@ -735,6 +752,14 @@ void LLUI_DISPLAY_IMPL_initializeNewImage(MICROUI_Image* image) {
 	(*UI_DRAWER_initializeNewImage[drawer])(image);
 }
 
+// See the header file for the function documentation and implementation of
+// LLUI_DISPLAY_IMPL_getNewImageStrideInBytes
+void LLUI_DISPLAY_IMPL_freeImageResources(MICROUI_Image* image) {
+	int32_t drawer = LLUI_DISPLAY_IMPL_getDrawerIdentifier(image->format);
+	drawer = (drawer >= 0) ? drawer : 0;
+	(*UI_DRAWER_freeImageResources[drawer])(image);
+}
+
 #endif	 // #if !defined(LLUI_GC_SUPPORTED_FORMATS) || (LLUI_GC_SUPPORTED_FORMATS <= 1)
 
 // --------------------------------------------------------------------------------
@@ -744,26 +769,32 @@ void LLUI_DISPLAY_IMPL_initializeNewImage(MICROUI_Image* image) {
 
 // See the header file for the function documentation
 BSP_DECLARE_WEAK_FCNT uint32_t UI_DRAWING_getNewImageStrideInBytes(jbyte image_format, uint32_t width, uint32_t height, uint32_t default_stride) {
-    (void)image_format;
-    (void)width;
-    (void)height;
+	(void)image_format;
+	(void)width;
+	(void)height;
 	// no specific stride by default
 	return default_stride;
 }
 
 // See the header file for the function documentation
 BSP_DECLARE_WEAK_FCNT void UI_DRAWING_adjustNewImageCharacteristics(jbyte image_format, uint32_t width, uint32_t height, uint32_t* data_size, uint32_t* data_alignment){
-    (void)image_format;
-    (void)width;
-    (void)height;
-    (void)data_size;
-    (void)data_alignment;
+	(void)image_format;
+	(void)width;
+	(void)height;
+	(void)data_size;
+	(void)data_alignment;
 	// nothing to adjust by default
 }
 
 // See the header file for the function documentation
 BSP_DECLARE_WEAK_FCNT void UI_DRAWING_initializeNewImage(MICROUI_Image* image){
-    (void)image;
+	(void)image;
+	// nothing to initialize by default
+}
+
+// See the header file for the function documentation
+BSP_DECLARE_WEAK_FCNT void UI_DRAWING_freeImageResources(MICROUI_Image* image){
+	(void)image;
 	// nothing to initialize by default
 }
 
@@ -1147,7 +1178,7 @@ DRAWING_Status UI_DRAWING_drawScaledImageBilinear(MICROUI_GraphicsContext* gc, M
 }
 
 /*
- * The next functions are used as elements "1" of the tables. They call STUB fonctions and should be
+ * The next functions are used as elements "1" of the tables. They call STUB functions and should be
  * overridden by the drawer that manages the format identified by the index "1".
  *
  * Only the functions UI_DRAWING_adjustNewImageCharacteristics_1() and UI_DRAWING_initializeNewImage_1()
@@ -1188,6 +1219,12 @@ BSP_DECLARE_WEAK_FCNT void UI_DRAWING_adjustNewImageCharacteristics_1(jbyte imag
 
 // See the header file for the function documentation
 BSP_DECLARE_WEAK_FCNT void UI_DRAWING_initializeNewImage_1(MICROUI_Image* image){
+	(void)image;
+	// nothing to do
+}
+
+// See the header file for the function documentation
+BSP_DECLARE_WEAK_FCNT void UI_DRAWING_freeImageResources_1(MICROUI_Image* image){
 	(void)image;
 	// nothing to do
 }
@@ -1360,7 +1397,7 @@ BSP_DECLARE_WEAK_FCNT DRAWING_Status UI_DRAWING_drawScaledImageBilinear_1(MICROU
 #if (LLUI_GC_SUPPORTED_FORMATS > 2)
 
 /*
- * The next functions are used as elements "2" of the tables. They call STUB fonctions and should be
+ * The next functions are used as elements "2" of the tables. They call STUB functions and should be
  * overridden by the drawer that manages the format identified by the index "2".
  *
  * Only the functions UI_DRAWING_adjustNewImageCharacteristics_2() and UI_DRAWING_initializeNewImage_2()
@@ -1401,6 +1438,12 @@ BSP_DECLARE_WEAK_FCNT void UI_DRAWING_adjustNewImageCharacteristics_2(jbyte imag
 
 // See the header file for the function documentation
 BSP_DECLARE_WEAK_FCNT void UI_DRAWING_initializeNewImage_2(MICROUI_Image* image){
+	(void)image;
+	// nothing to do
+}
+
+// See the header file for the function documentation
+BSP_DECLARE_WEAK_FCNT void UI_DRAWING_freeImageResources_2(MICROUI_Image* image){
 	(void)image;
 	// nothing to do
 }

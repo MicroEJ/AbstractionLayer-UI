@@ -9,7 +9,7 @@
  * @brief This file implements all MicroUI drawing native functions.
  * @see LLUI_PAINTER_impl.h file comment
  * @author MicroEJ Developer Team
- * @version 3.0.0
+ * @version 3.1.0
  * @since MicroEJ UI Pack 13.0.0
  */
 

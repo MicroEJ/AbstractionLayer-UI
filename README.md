@@ -117,7 +117,7 @@ This compoment is MicroEJ UI Pack dependent: it is compatible with a one or seve
 
 1. Add the following line to your `module.ivy`:
 
-    <dependency org="com.microej.clibrary.llimpl" name="microui" rev="3.0.0"/>
+    <dependency org="com.microej.clibrary.llimpl" name="microui" rev="3.1.0"/>
 
 2. Follow **Usage** chapters of each component part.
 

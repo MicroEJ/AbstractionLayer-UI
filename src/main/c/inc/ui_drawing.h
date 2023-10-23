@@ -73,7 +73,7 @@ extern "C" {
  * the flush dirty area as explained in LLUI_PAINTER_impl.h.
  *
  * @author MicroEJ Developer Team
- * @version 3.0.0
+ * @version 3.1.0
  */
 
 // --------------------------------------------------------------------------------
@@ -156,6 +156,16 @@ void UI_DRAWING_adjustNewImageCharacteristics(jbyte image_format, uint32_t width
  * @see LLUI_DISPLAY_IMPL_initializeNewImage()
  */
 void UI_DRAWING_initializeNewImage(MICROUI_Image* image);
+
+/*
+ * @brief Frees the image's resources (if any). This function is called just before releasing
+ * the image buffer and closing the image.
+ *
+ * @param[in] image the MicroUI Image to close.
+ *
+ * @see LLUI_DISPLAY_IMPL_freeImageResources()
+ */
+void UI_DRAWING_freeImageResources(MICROUI_Image* image);
 
 /*
  * @brief Draws a pixel at given position.
@@ -482,7 +492,7 @@ DRAWING_Status UI_DRAWING_fillCircle(MICROUI_GraphicsContext* gc, jint x, jint y
  * @param[in] gc the MicroUI GraphicsContext target.
  * @param[in] img the MicroUI Image to draw.
  * @param[in] regionX the x coordinate of the upper-left corner of the region to copy.
- * @param[in] regionY the x coordinate of the upper-left corner of the region to copy.
+ * @param[in] regionY the y coordinate of the upper-left corner of the region to copy.
  * @param[in] width the width of the region to copy.
  * @param[in] height the height of the region to copy.
  * @param[in] x the x coordinate of the top-left point in the destination.
@@ -513,7 +523,7 @@ DRAWING_Status UI_DRAWING_drawImage(MICROUI_GraphicsContext* gc, MICROUI_Image* 
  * @param[in] gc the MicroUI GraphicsContext target.
  * @param[in] img the MicroUI Image to copy.
  * @param[in] regionX the x coordinate of the upper-left corner of the region to copy.
- * @param[in] regionY the x coordinate of the upper-left corner of the region to copy.
+ * @param[in] regionY the y coordinate of the upper-left corner of the region to copy.
  * @param[in] width the width of the region to copy.
  * @param[in] height the height of the region to copy.
  * @param[in] x the x coordinate of the top-left point in the destination.
@@ -538,7 +548,7 @@ DRAWING_Status UI_DRAWING_copyImage(MICROUI_GraphicsContext* gc, MICROUI_Image* 
  *
  * @param[in] gc the MicroUI GraphicsContext source and target.
  * @param[in] regionX the x coordinate of the upper-left corner of the region to copy.
- * @param[in] regionY the x coordinate of the upper-left corner of the region to copy.
+ * @param[in] regionY the y coordinate of the upper-left corner of the region to copy.
  * @param[in] width the width of the region to copy.
  * @param[in] height the height of the region to copy.
  * @param[in] x the x coordinate of the top-left point in the destination.
@@ -728,7 +738,7 @@ DRAWING_Status UI_DRAWING_drawThickCircleArc(MICROUI_GraphicsContext* gc, jint x
  * @param[in] gc the MicroUI GraphicsContext target.
  * @param[in] img the MicroUI Image to draw.
  * @param[in] regionX the x coordinate of the upper-left corner of the region to draw.
- * @param[in] regionY the x coordinate of the upper-left corner of the region to draw.
+ * @param[in] regionY the y coordinate of the upper-left corner of the region to draw.
  * @param[in] width the width of the region to copy.
  * @param[in] height the height of the region to copy.
  * @param[in] x the x coordinate of the top-left point in the destination.
