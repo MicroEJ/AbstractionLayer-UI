@@ -9,7 +9,7 @@
  * @file
  * @brief Implementation of all drawing functions of ui_image_drawing.h.
  * @author MicroEJ Developer Team
- * @version 3.1.0
+ * @version 3.1.1
  * @see ui_image_drawing.h
  */
 

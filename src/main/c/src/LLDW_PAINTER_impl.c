@@ -9,7 +9,7 @@
  * @brief This file implements all "Drawing" (MicroUI extended library) drawing native functions.
  * @see LLDW_PAINTER_impl.h file comment
  * @author MicroEJ Developer Team
- * @version 3.1.0
+ * @version 3.1.1
  * @since MicroEJ UI Pack 13.0.0
  */
 

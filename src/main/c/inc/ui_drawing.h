@@ -73,7 +73,7 @@ extern "C" {
  * the flush dirty area as explained in LLUI_PAINTER_impl.h.
  *
  * @author MicroEJ Developer Team
- * @version 3.1.0
+ * @version 3.1.1
  */
 
 // --------------------------------------------------------------------------------

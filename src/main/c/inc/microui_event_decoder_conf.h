@@ -9,7 +9,7 @@
  * @file
  * @brief This file allows to configure the implementation of microui_event_decoder.c.
  * @author MicroEJ Developer Team
- * @version 3.1.0
+ * @version 3.1.1
  * @since MicroEJ UI Pack 13.1.0
  */
 
