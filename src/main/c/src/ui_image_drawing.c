@@ -1,7 +1,7 @@
 /*
  * C
  *
- * Copyright 2023 MicroEJ Corp. All rights reserved.
+ * Copyright 2023-2024 MicroEJ Corp. All rights reserved.
  * Use of this source code is governed by a BSD-style license that can be found with this software.
  */
 
@@ -9,7 +9,7 @@
  * @file
  * @brief Implementation of all drawing functions of ui_image_drawing.h.
  * @author MicroEJ Developer Team
- * @version 3.1.1
+ * @version 4.0.0
  * @see ui_image_drawing.h
  */
 
@@ -44,7 +44,7 @@
 // --------------------------------------------------------------------------------
 
 /*
- * @brief Indices in the tables  UI_IMAGE_DRAWING_xxx_custom[]
+ * @brief Indices in the tables UI_IMAGE_DRAWING_xxx_custom[]
  */
 #define TABLE_INDEX_STUB 0 // index to call functions stub
 #define TABLE_INDEX_SOFT 1 // index to call functions in software

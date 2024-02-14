@@ -1,7 +1,7 @@
 /*
  * C
  *
- * Copyright 2021-2023 MicroEJ Corp. All rights reserved.
+ * Copyright 2021-2024 MicroEJ Corp. All rights reserved.
  * Use of this source code is governed by a BSD-style license that can be found with this software.
  */
 
@@ -13,7 +13,7 @@
  *
  * @see LLUI_DISPLAY_impl.h file comment
  * @author MicroEJ Developer Team
- * @version 3.1.1
+ * @version 4.0.0
  * @since MicroEJ UI Pack 13.1.0
  */
 
@@ -70,14 +70,14 @@ uint32_t MICROUI_HEAP_number_of_allocated_blocks(void) {
 // --------------------------------------------------------------------------------
 
 
-void LLUI_DISPLAY_IMPL_image_heap_initialize(uint8_t* heap_start, uint8_t* heap_limit) {
+void LLUI_DISPLAY_IMPL_imageHeapInitialize(uint8_t* heap_start, uint8_t* heap_limit) {
 	heap_size = heap_limit - heap_start - BESTFITALLOCATOR_HEADER_SIZE;
 	free_space = heap_size;
 	BESTFIT_ALLOCATOR_new(&image_heap);
 	BESTFIT_ALLOCATOR_initialize(&image_heap, (int32_t)heap_start, (int32_t)heap_limit);
 }
 
-uint8_t* LLUI_DISPLAY_IMPL_image_heap_allocate(uint32_t size) {
+uint8_t* LLUI_DISPLAY_IMPL_imageHeapAllocate(uint32_t size) {
 	uint8_t* addr = (uint8_t*)BESTFIT_ALLOCATOR_allocate(&image_heap, (int32_t)size);
 
 	if ((uint8_t*)0 != addr) {
@@ -87,7 +87,7 @@ uint8_t* LLUI_DISPLAY_IMPL_image_heap_allocate(uint32_t size) {
 	return addr;
 }
 
-void LLUI_DISPLAY_IMPL_image_heap_free(uint8_t* block) {
+void LLUI_DISPLAY_IMPL_imageHeapFree(uint8_t* block) {
 	free_space += BESTFITALLOCATOR_BLOCK_SIZE(block);
 	allocated_blocks_number--;
 	BESTFIT_ALLOCATOR_free(&image_heap, (void*)block);

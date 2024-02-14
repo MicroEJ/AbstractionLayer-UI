@@ -9,7 +9,7 @@
  * @file
  * @brief See LLUI_DISPLAY_HEAP_impl.c.
  * @author MicroEJ Developer Team
- * @version 3.1.1
+ * @version 4.0.0
  * @since MicroEJ UI Pack 13.1.0
  */
 

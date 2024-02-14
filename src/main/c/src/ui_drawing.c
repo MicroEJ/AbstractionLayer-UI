@@ -44,7 +44,7 @@
  * format "3".
  *
  * @author MicroEJ Developer Team
- * @version 3.1.1
+ * @version 4.0.0
  * @see ui_drawing.h
  */
 

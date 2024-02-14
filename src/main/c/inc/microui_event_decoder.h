@@ -1,7 +1,7 @@
 /*
  * C
  *
- * Copyright 2021-2023 MicroEJ Corp. All rights reserved.
+ * Copyright 2021-2024 MicroEJ Corp. All rights reserved.
  * Use of this source code is governed by a BSD-style license that can be found with this software.
  */
 
@@ -9,7 +9,7 @@
  * @file
  * @brief See microui_event_decoder.c.
  * @author MicroEJ Developer Team
- * @version 3.1.1
+ * @version 4.0.0
  * @since MicroEJ UI Pack 13.1.0
  */
 
@@ -31,7 +31,7 @@ extern "C" {
 #endif
 
 #ifdef MICROUIEVENTDECODER_ENABLED
-  
+
 // -----------------------------------------------------------------------------
 // Types
 // -----------------------------------------------------------------------------

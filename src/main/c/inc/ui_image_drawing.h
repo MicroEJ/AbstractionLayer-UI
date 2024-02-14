@@ -42,7 +42,7 @@ extern "C" {
  * functions to draw the image: it has to call the stub implementation.
  *
  * @author MicroEJ Developer Team
- * @version 3.1.1
+ * @version 4.0.0
  */
 
 // --------------------------------------------------------------------------------

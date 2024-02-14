@@ -1,5 +1,5 @@
 /* 
- * Copyright 2020-2023 MicroEJ Corp. All rights reserved.
+ * Copyright 2020-2024 MicroEJ Corp. All rights reserved.
  * Use of this source code is governed by a BSD-style license that can be found with this software.
  */
 
@@ -21,7 +21,7 @@ extern "C" {
  * itself and not the synchronization with the Graphics Engine.
  *
  * The drawer has the responsibility to check the graphics context (when not disabled
- * by caller) and to update the new flush dirty area.
+ * by caller) and to update the new flush dirty region.
  *
  * This cut simplifies the MicroUI native function implementation, which becomes:
  *
@@ -70,10 +70,10 @@ extern "C" {
  * the parameter "alpha" and calls or not Graphics Engine software algorithm.
  *
  * The implementation of these drawings must respect the graphics context clip and
- * the flush dirty area as explained in LLUI_PAINTER_impl.h.
+ * the flush dirty region as explained in LLUI_PAINTER_impl.h.
  *
  * @author MicroEJ Developer Team
- * @version 3.1.1
+ * @version 4.0.0
  */
 
 // --------------------------------------------------------------------------------
@@ -180,7 +180,7 @@ DRAWING_Status UI_DRAWING_writePixel(MICROUI_GraphicsContext* gc, jint x, jint y
 
 /*
  * @brief Draws a line at between points startX,startY (included) and endX,endY (included).
- * Note: startX may be higher than endX (and/or startY  may be higher than endY).
+ * Note: startX may be higher than endX (and/or startY may be higher than endY).
  *
  * @param[in] gc the MicroUI GraphicsContext target.
  * @param[in] startX the first pixel line X coordinate.
@@ -257,7 +257,7 @@ DRAWING_Status UI_DRAWING_fillRectangle(MICROUI_GraphicsContext* gc, jint x1, ji
  * @param[in] y the top-left pixel Y coordinate.
  * @param[in] width the rectangle width.
  * @param[in] height the rectangle height.
- * @param[in] cornerEllipseWidth  the horizontal diameter of the arc at the corners.
+ * @param[in] cornerEllipseWidth the horizontal diameter of the arc at the corners.
  * @param[in] cornerEllipseHeight the vertical diameter of the arc at the corners.
  *
  * @return the drawing status.
@@ -273,7 +273,7 @@ DRAWING_Status UI_DRAWING_drawRoundedRectangle(MICROUI_GraphicsContext* gc, jint
  * @param[in] y the top-left pixel Y coordinate.
  * @param[in] width the rectangle width.
  * @param[in] height the rectangle height.
- * @param[in] cornerEllipseWidth  the horizontal diameter of the arc at the corners.
+ * @param[in] cornerEllipseWidth the horizontal diameter of the arc at the corners.
  * @param[in] cornerEllipseHeight the vertical diameter of the arc at the corners.
  *
  * @return the drawing status.

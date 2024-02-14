@@ -1,6 +1,6 @@
 
 /*
- * Copyright 2020-2023 MicroEJ Corp. All rights reserved.
+ * Copyright 2020-2024 MicroEJ Corp. All rights reserved.
  * Use of this source code is governed by a BSD-style license that can be found with this software.
  */
 
@@ -9,7 +9,7 @@
  * @brief This file implements all MicroUI drawing native functions.
  * @see LLUI_PAINTER_impl.h file comment
  * @author MicroEJ Developer Team
- * @version 3.1.1
+ * @version 4.0.0
  * @since MicroEJ UI Pack 13.0.0
  */
 
@@ -29,17 +29,20 @@
 // calls ui_drawing functions
 #include "ui_drawing.h"
 
+// logs the drawings
+#include "ui_log.h"
+
 // --------------------------------------------------------------------------------
 // Macros and Defines
 // --------------------------------------------------------------------------------
 
-#if (defined(LLUI_MAJOR_VERSION) && (LLUI_MAJOR_VERSION != 13)) || (defined(LLUI_MINOR_VERSION) && (LLUI_MINOR_VERSION < 5))
-#error "This CCO is only compatible with UI Pack [13.5.0,14.0.0["
+#if (defined(LLUI_MAJOR_VERSION) && (LLUI_MAJOR_VERSION != 14)) || (defined(LLUI_MINOR_VERSION) && (LLUI_MINOR_VERSION < 0))
+#error "This CCO is only compatible with UI Pack [14.0.0,15.0.0["
 #endif
 
 // macros to log a drawing
-#define LOG_DRAW_START(fn) LLUI_DISPLAY_logDrawingStart(CONCAT_DEFINES(LOG_DRAW_, fn))
-#define LOG_DRAW_END(fn) LLUI_DISPLAY_logDrawingEnd(CONCAT_DEFINES(LOG_DRAW_, fn))
+#define LOG_DRAW_START(fn) LLTRACE_record_event_u32(LLUI_EVENT_group, LLUI_EVENT_offset + UI_LOG_DRAW, CONCAT_DEFINES(LOG_DRAW_, fn))
+#define LOG_DRAW_END(s) LLTRACE_record_event_end_u32(LLUI_EVENT_group, LLUI_EVENT_offset + UI_LOG_DRAW, (s))
 
 /*
  * LOG_DRAW_EVENT logs identifiers
@@ -101,7 +104,7 @@ void LLUI_PAINTER_IMPL_writePixel(MICROUI_GraphicsContext* gc, jint x, jint y) {
 			status = DRAWING_DONE;
 		}
 		LLUI_DISPLAY_setDrawingStatus(status);
-		LOG_DRAW_END(writePixel);
+		LOG_DRAW_END(status);
 	}
 }
 
@@ -110,8 +113,9 @@ void LLUI_PAINTER_IMPL_drawLine(MICROUI_GraphicsContext* gc, jint startX, jint s
 	if (LLUI_DISPLAY_requestDrawing(gc, (SNI_callback)&LLUI_PAINTER_IMPL_drawLine)) {
 		LOG_DRAW_START(drawLine);
 		// cannot reduce/clip line: may be endX < startX and / or endY < startY
-		LLUI_DISPLAY_setDrawingStatus(UI_DRAWING_drawLine(gc, startX, startY, endX, endY));
-		LOG_DRAW_END(drawLine);
+		DRAWING_Status status = UI_DRAWING_drawLine(gc, startX, startY, endX, endY);
+		LLUI_DISPLAY_setDrawingStatus(status);
+		LOG_DRAW_END(status);
 	}
 }
 
@@ -134,7 +138,7 @@ void LLUI_PAINTER_IMPL_drawHorizontalLine(MICROUI_GraphicsContext* gc, jint x, j
 			status = DRAWING_DONE;
 		}
 		LLUI_DISPLAY_setDrawingStatus(status);
-		LOG_DRAW_END(drawHorizontalLine);
+		LOG_DRAW_END(status);
 	}
 }
 
@@ -157,7 +161,7 @@ void LLUI_PAINTER_IMPL_drawVerticalLine(MICROUI_GraphicsContext* gc, jint x, jin
 			status = DRAWING_DONE;
 		}
 		LLUI_DISPLAY_setDrawingStatus(status);
-		LOG_DRAW_END(drawVerticalLine);
+		LOG_DRAW_END(status);
 	}
 }
 
@@ -183,7 +187,7 @@ void LLUI_PAINTER_IMPL_drawRectangle(MICROUI_GraphicsContext* gc, jint x, jint y
 			status = DRAWING_DONE;
 		}
 		LLUI_DISPLAY_setDrawingStatus(status);
-		LOG_DRAW_END(drawRectangle);
+		LOG_DRAW_END(status);
 	}
 }
 
@@ -199,7 +203,7 @@ void LLUI_PAINTER_IMPL_fillRectangle(MICROUI_GraphicsContext* gc, jint x, jint y
 		jint y2 = y + height - 1;
 
 		// tests on size and clip are performed after suspend to prevent to perform it several times
-		if ((width > 0) && (height) > 0 && LLUI_DISPLAY_clipRectangle(gc, &x1, &y1, &x2, &y2)) {
+		if ((width > 0) && (height > 0) && LLUI_DISPLAY_clipRectangle(gc, &x1, &y1, &x2, &y2)) {
 			LLUI_DISPLAY_configureClip(gc, false /* rectangle has been clipped */);
 			status = UI_DRAWING_fillRectangle(gc, x1, y1, x2, y2);
 
@@ -209,7 +213,7 @@ void LLUI_PAINTER_IMPL_fillRectangle(MICROUI_GraphicsContext* gc, jint x, jint y
 			status = DRAWING_DONE;
 		}
 		LLUI_DISPLAY_setDrawingStatus(status);
-		LOG_DRAW_END(fillRectangle);
+		LOG_DRAW_END(status);
 	}
 }
 
@@ -230,7 +234,7 @@ void LLUI_PAINTER_IMPL_drawRoundedRectangle(MICROUI_GraphicsContext* gc, jint x,
 			status = DRAWING_DONE;
 		}
 		LLUI_DISPLAY_setDrawingStatus(status);
-		LOG_DRAW_END(drawRoundedRectangle);
+		LOG_DRAW_END(status);
 	}
 }
 
@@ -251,7 +255,7 @@ void LLUI_PAINTER_IMPL_fillRoundedRectangle(MICROUI_GraphicsContext* gc, jint x,
 			status = DRAWING_DONE;
 		}
 		LLUI_DISPLAY_setDrawingStatus(status);
-		LOG_DRAW_END(fillRoundedRectangle);
+		LOG_DRAW_END(status);
 	}
 }
 
@@ -272,7 +276,7 @@ void LLUI_PAINTER_IMPL_drawCircleArc(MICROUI_GraphicsContext* gc, jint x, jint y
 			status = DRAWING_DONE;
 		}
 		LLUI_DISPLAY_setDrawingStatus(status);
-		LOG_DRAW_END(drawCircleArc);
+		LOG_DRAW_END(status);
 	}
 }
 
@@ -293,7 +297,7 @@ void LLUI_PAINTER_IMPL_drawEllipseArc(MICROUI_GraphicsContext* gc, jint x, jint 
 			status = DRAWING_DONE;
 		}
 		LLUI_DISPLAY_setDrawingStatus(status);
-		LOG_DRAW_END(drawEllipseArc);
+		LOG_DRAW_END(status);
 	}
 }
 
@@ -314,7 +318,7 @@ void LLUI_PAINTER_IMPL_fillCircleArc(MICROUI_GraphicsContext* gc, jint x, jint y
 			status = DRAWING_DONE;
 		}
 		LLUI_DISPLAY_setDrawingStatus(status);
-		LOG_DRAW_END(fillCircleArc);
+		LOG_DRAW_END(status);
 	}
 }
 
@@ -335,7 +339,7 @@ void LLUI_PAINTER_IMPL_fillEllipseArc(MICROUI_GraphicsContext* gc, jint x, jint 
 			status = DRAWING_DONE;
 		}
 		LLUI_DISPLAY_setDrawingStatus(status);
-		LOG_DRAW_END(fillEllipseArc);
+		LOG_DRAW_END(status);
 	}
 }
 
@@ -356,7 +360,7 @@ void LLUI_PAINTER_IMPL_drawEllipse(MICROUI_GraphicsContext* gc, jint x, jint y, 
 			status = DRAWING_DONE;
 		}
 		LLUI_DISPLAY_setDrawingStatus(status);
-		LOG_DRAW_END(drawEllipse);
+		LOG_DRAW_END(status);
 	}
 }
 
@@ -377,7 +381,7 @@ void LLUI_PAINTER_IMPL_fillEllipse(MICROUI_GraphicsContext* gc, jint x, jint y, 
 			status = DRAWING_DONE;
 		}
 		LLUI_DISPLAY_setDrawingStatus(status);
-		LOG_DRAW_END(fillEllipse);
+		LOG_DRAW_END(status);
 	}
 }
 
@@ -398,7 +402,7 @@ void LLUI_PAINTER_IMPL_drawCircle(MICROUI_GraphicsContext* gc, jint x, jint y, j
 			status = DRAWING_DONE;
 		}
 		LLUI_DISPLAY_setDrawingStatus(status);
-		LOG_DRAW_END(drawCircle);
+		LOG_DRAW_END(status);
 	}
 }
 
@@ -419,7 +423,7 @@ void LLUI_PAINTER_IMPL_fillCircle(MICROUI_GraphicsContext* gc, jint x, jint y, j
 			status = DRAWING_DONE;
 		}
 		LLUI_DISPLAY_setDrawingStatus(status);
-		LOG_DRAW_END(fillCircle);
+		LOG_DRAW_END(status);
 	}
 }
 
@@ -450,9 +454,11 @@ void LLUI_PAINTER_IMPL_drawImage(MICROUI_GraphicsContext* gc, MICROUI_Image* img
 				if (gc->image.format == img->format) {
 					// source & destination have got the same pixels memory representation
 
+					MICROUI_Image* image = LLUI_DISPLAY_getSourceImage(img);
+
 					if ((0xff /* fully opaque */ == l_alpha) && !LLUI_DISPLAY_isTransparent(img)) {
 						// copy source on destination without applying an opacity (beware about the overlapping)
-						status = UI_DRAWING_copyImage(gc, img, regionX, regionY, width, height, x, y);
+						status = UI_DRAWING_copyImage(gc, image, regionX, regionY, width, height, x, y);
 					}
 					else if (img == &gc->image){
 						// blend source on itself applying an opacity (beware about the overlapping)
@@ -460,7 +466,7 @@ void LLUI_PAINTER_IMPL_drawImage(MICROUI_GraphicsContext* gc, MICROUI_Image* img
 					}
 					else {
 						// blend source on destination applying an opacity
-						status = UI_DRAWING_drawImage(gc, img, regionX, regionY, width, height, x, y, l_alpha);
+						status = UI_DRAWING_drawImage(gc, image, regionX, regionY, width, height, x, y, l_alpha);
 					}
 				}
 				else {
@@ -474,7 +480,7 @@ void LLUI_PAINTER_IMPL_drawImage(MICROUI_GraphicsContext* gc, MICROUI_Image* img
 
 		// requestDrawing() has been called and accepted: notify the end of empty drawing
 		LLUI_DISPLAY_setDrawingStatus(status);
-		LOG_DRAW_END(drawImage);
+		LOG_DRAW_END(status);
 	}
 }
 
