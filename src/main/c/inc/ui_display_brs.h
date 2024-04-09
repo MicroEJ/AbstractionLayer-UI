@@ -19,15 +19,15 @@ extern "C" {
  * - implements the LLUI_DISPLAY_impl.h's API LLUI_DISPLAY_IMPL_refresh() and
  * LLUI_DISPLAY_IMPL_newDrawingRegion().
  * - calls the LLUI_DISPLAY_impl.h's API LLUI_DISPLAY_IMPL_flush() to let the display
- * driver send / copy / flush back buffer data to the display buffer or swap back and
- * display buffer (double or triple buffer management).
+ * driver transmit / copy / flush back buffer data to the front buffer or swap back and
+ * front buffer (double or triple buffer management).
  * - ensures the coherence of the back buffer's content before and after a flush.
  *
  * Several BRS are available in ui_display_brs_configuration.h (the implementation has
  * to select one of them).
  *
  * @author MicroEJ Developer Team
- * @version 4.0.0
+ * @version 4.0.1
  */
 
 // -----------------------------------------------------------------------------

@@ -13,7 +13,7 @@
  *
  * @see LLUI_DISPLAY_impl.h file comment
  * @author MicroEJ Developer Team
- * @version 4.0.0
+ * @version 4.0.1
  * @since MicroEJ UI Pack 13.1.0
  */
 

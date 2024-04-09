@@ -1,7 +1,7 @@
 /*
  * C
  *
- * Copyright 2021-2023 MicroEJ Corp. All rights reserved.
+ * Copyright 2021-2024 MicroEJ Corp. All rights reserved.
  * Use of this source code is governed by a BSD-style license that can be found with this software.
  */
 
@@ -9,7 +9,7 @@
  * @file
  * @brief See LLUI_DISPLAY_HEAP_impl.c.
  * @author MicroEJ Developer Team
- * @version 4.0.0
+ * @version 4.0.1
  * @since MicroEJ UI Pack 13.1.0
  */
 

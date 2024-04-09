@@ -10,7 +10,7 @@
  * display buffer strategy (BRS) "pre draw"
  * @see UI_DISPLAY_BRS_PREDRAW comment
  * @author MicroEJ Developer Team
- * @version 4.0.0
+ * @version 4.0.1
  */
 
 #include "ui_display_brs.h"
@@ -32,7 +32,7 @@
  * @see the comment of UI_DISPLAY_BRS_PREDRAW.
  */
 #ifndef UI_DISPLAY_BRS_DRAWING_BUFFER_COUNT
-#error "Require the available number of display buffers (back and frame buffers)."
+#error "Require the available number of display buffers (back and front buffers)."
 #elif UI_DISPLAY_BRS_DRAWING_BUFFER_COUNT < 2
 #warning "This strategy is not optimized for less than two buffers."
 #endif
@@ -224,6 +224,7 @@ static DRAWING_Status _prepare_back_buffer(MICROUI_GraphicsContext* gc, ui_rect_
 
 	if (_check_restore(gc, dirty_region, &clear_past)) {
 		MICROUI_Image* previous_buffer = LLUI_DISPLAY_getSourceImage(&gc->image);
+		LLUI_DISPLAY_configureClip(gc, false); // regions to restore can be fully out of clip
 
 		// restore sub parts of previous restoration (if any)
 		restore_status = _restore_sub_rect(gc, previous_buffer);

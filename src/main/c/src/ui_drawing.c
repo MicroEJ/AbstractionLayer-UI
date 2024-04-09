@@ -1,7 +1,7 @@
 /*
  * C
  *
- * Copyright 2023 MicroEJ Corp. All rights reserved.
+ * Copyright 2023-2024 MicroEJ Corp. All rights reserved.
  * Use of this source code is governed by a BSD-style license that can be found with this software.
  */
 
@@ -44,7 +44,7 @@
  * format "3".
  *
  * @author MicroEJ Developer Team
- * @version 4.0.0
+ * @version 4.0.1
  * @see ui_drawing.h
  */
 
@@ -646,7 +646,7 @@ static const UI_DRAWING_drawScaledImageBilinear_t UI_DRAWER_drawScaledImageBilin
 #if !defined(LLUI_GC_SUPPORTED_FORMATS) || (LLUI_GC_SUPPORTED_FORMATS <= 1)
 
 /*
- * The VEE port supports only one destination format: the displat buffer format. The
+ * The VEE port supports only one destination format: the display buffer format. The
  * application mutable images have the same format as the display buffer.
  */
 

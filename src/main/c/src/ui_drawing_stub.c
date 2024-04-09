@@ -1,7 +1,7 @@
 /*
  * C
  *
- * Copyright 2023 MicroEJ Corp. All rights reserved.
+ * Copyright 2023-2024 MicroEJ Corp. All rights reserved.
  * Use of this source code is governed by a BSD-style license that can be found with this software.
  */
 
@@ -9,7 +9,7 @@
  * @file
  * @brief Implementation of all drawing functions of ui_drawing_stub.h.
  * @author MicroEJ Developer Team
- * @version 4.0.0
+ * @version 4.0.1
  * @see ui_drawing_stub.h
  */
 

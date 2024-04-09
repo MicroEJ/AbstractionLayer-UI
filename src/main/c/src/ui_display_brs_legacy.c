@@ -10,7 +10,7 @@
  * display buffer strategy (BRS) "legacy"
  * @see UI_DISPLAY_BRS_LEGACY comment
  * @author MicroEJ Developer Team
- * @version 4.0.0
+ * @version 4.0.1
  */
 
 #include "ui_display_brs.h"

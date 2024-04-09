@@ -10,7 +10,7 @@
  * display buffer strategy (BRS) "single"
  * @see UI_DISPLAY_BRS_SINGLE comment
  * @author MicroEJ Developer Team
- * @version 4.0.0
+ * @version 4.0.1
  */
 
 #include "ui_display_brs.h"
@@ -41,7 +41,7 @@
 #ifndef UI_DISPLAY_BRS_FLUSH_SINGLE_RECTANGLE
 
 /*
- * @brief A collection of rectangles to send to the LCD
+ * @brief A collection of rectangles to transmit to the LCD
  */
 static ui_rect_collection_t dirty_regions;
 
@@ -67,7 +67,7 @@ static ui_rect_t flush_bounds = {
 /*
  * @brief See the header file for the function documentation.
  *
- * This function stores the new region as new region to send to the LCD at next call to flush().
+ * This function stores the new region as new region to transmit to the LCD at next call to flush().
  */
 DRAWING_Status LLUI_DISPLAY_IMPL_newDrawingRegion(MICROUI_GraphicsContext* gc, ui_rect_t* region, bool drawing_now) {
 	(void)drawing_now;

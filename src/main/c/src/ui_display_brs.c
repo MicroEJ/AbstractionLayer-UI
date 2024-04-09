@@ -8,7 +8,7 @@
  * @file
  * @brief This file implements is the common part of all display buffer strategies (BRS).
  * @author MicroEJ Developer Team
- * @version 4.0.0
+ * @version 4.0.1
  */
 
 // --------------------------------------------------------------------------------
@@ -55,7 +55,7 @@ BSP_DECLARE_WEAK_FCNT DRAWING_Status UI_DISPLAY_BRS_restore(MICROUI_GraphicsCont
 			(void)memcpy(dst, src, stride * height);
 		}
 		else {
-			// have to perform one memcpy per line		
+			// have to perform one memcpy per line
 			dst += rect->x1 * bpp / 8u;
 			src += rect->x1 * bpp / 8u;
 			uint32_t size = width * bpp / 8u;

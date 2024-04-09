@@ -20,7 +20,7 @@ extern "C" {
  * (always full screen, no restore).
  *
  * @author MicroEJ Developer Team
- * @version 4.0.0
+ * @version 4.0.1
  */
 
 #error "This header must be customized with VEE Port specific configuration. Remove this #error when done. This file is not modified when a new version of the CCO is installed."
@@ -41,15 +41,15 @@ extern "C" {
 
 /*
  * @brief Defines the "legacy" strategy (equivalent to the one available in UI Packs 13.x)
- * dedicated to the buffer policy SWITCH (see MicroEJ documentation).
+ * dedicated to the buffer policy SWAP (see MicroEJ documentation).
  */
 #define UI_DISPLAY_BRS_LEGACY (0u)
 
 /*
  * @brief Defines the "single" strategy dedicated to the display with one buffer on the MCU side
- * and one buffer on the display side (the display buffer is not mapped to the MCU address
- * space). The refresh consists in sending the back buffer data to the display buffer. The
- * content to send is a list of rectangles that have been modified since last flush or an
+ * and one buffer on the display side (the front buffer is not mapped to the MCU address
+ * space). The refresh consists in transmitting the back buffer data to the front buffer. The
+ * content to transmit is a list of rectangles that have been modified since last flush or an
  * unique rectangle that encapsulates all regions (see the option UI_DISPLAY_BRS_FLUSH_SINGLE_RECTANGLE).
  *
  * Note: the maximum number of rectangles given as parameter to the function
@@ -102,8 +102,8 @@ extern "C" {
  * @brief Defines the available number of drawing buffers; in other words, the number of buffers the
  * Graphics Engine can use to draw into. According to the display BRS and the LCD connection, a drawing
  * buffer can be alternatively a back buffer (the buffer currently used by the Graphics Engine), a
- * display frame buffer (the buffer currently used by the LCD driver to map the LCD device), a sending
- * buffer (the buffer currently used by the LCD driver to send the data to the LCD device) or a free
+ * front buffer (the buffer currently used by the LCD driver to map the LCD device), a transmission
+ * buffer (the buffer currently used by the LCD driver to transmit the data to the LCD device) or a free
  * buffer (a buffer currently unused).
  *
  * Warning: This counter only defines the buffers the Graphics Engine can use and not the buffer reserved
@@ -118,15 +118,15 @@ extern "C" {
  * When set, the strategy gives only one rectangle that includes all dirty regions (a rectangle that
  * encapsulates all rectangles). When not set, the strategy gives all rectangles.
  * 
- * When the implementation of LLUI_DISPLAY_IMPL_flush() only consists to swap the drawing buffers, the 
+ * When the implementation of LLUI_DISPLAY_IMPL_flush() only consists to swap the back buffers, the
  * rectangles list is useless. 
  * 
- * When the implementation of LLUI_DISPLAY_IMPL_flush() consists to send an unique portion of the 
- * drawing buffer (for instance: the drawing buffer is sent to the LCD through a DSI bus), the single 
+ * When the implementation of LLUI_DISPLAY_IMPL_flush() consists to transmit an unique portion of the
+ * back buffer (for instance: the back buffer is transmitted to the LCD through a DSI bus), the single
  * rectangle mode is useful.
  * 
- * When the implementation of LLUI_DISPLAY_IMPL_flush() consists to send several portions of the drawing
- * buffer (for instance: the drawing buffer is send to the LCD through a SPI bus), the rectangle list
+ * When the implementation of LLUI_DISPLAY_IMPL_flush() consists to transmit several portions of the back
+ * buffer (for instance: the back buffer is transmitted to the LCD through a SPI bus), the rectangle list
  * is useful.
  * 
  * By default, the rectangles list is given as-is (the option is not enabled).
