@@ -17,7 +17,7 @@
  *
  * @see LLUI_INPUT_impl.h file comment
  * @author MicroEJ Developer Team
- * @version 4.0.1
+ * @version 4.1.0
  * @since MicroEJ UI Pack 13.1.0
  */
 
@@ -75,7 +75,7 @@ static uint32_t dump_current_event;
 
 void LLUI_INPUT_IMPL_log_queue_init(uint32_t length) {
 	assert(length <= (uint32_t)QUEUE_LOG_MAX_SIZE);
-	(void)memset((void*)queue_log, 0, length);
+	(void)memset((void *)queue_log, 0, length);
 	queue_is_first_element = true;
 }
 
@@ -91,8 +91,7 @@ void LLUI_INPUT_IMPL_log_queue_add(uint32_t data, uint32_t index, uint32_t remai
 	if (queue_is_first_element) {
 		// start new event: set the event size in array
 		queue_log[index] = (uint8_t)(remaining_elements + (uint32_t)1);
-	}
-	else {
+	} else {
 		// continue previous event: drop data
 		queue_log[index] = 0;
 	}
@@ -128,21 +127,17 @@ void LLUI_INPUT_IMPL_log_dump(bool log_type, uint32_t log, uint32_t index) {
 
 			// decode event (decoder can give a data decoder)
 			MICROUI_EVENT_DECODER_decode_event(log, index, &fct_decode_data);
-		}
-		else if (NULL != fct_decode_data) {
+		} else if (NULL != fct_decode_data) {
 			// decode data of previous event
 			fct_decode_data(dump_current_event, log, index);
-		}
-		else {
+		} else {
 			// cannot decode this element: drop it
 			MICROUI_EVENT_DECODER_drop_data(log, index);
 		}
-	}
-	else {
+	} else {
 		// log is a status: see function API comment.
 
-		switch(log) {
-
+		switch (log) {
 		case 0:
 			// start of dump (events already consumed)
 			MICROUI_EVENT_DECODER_describe_dump_start();
@@ -176,4 +171,3 @@ void LLUI_INPUT_IMPL_log_dump(bool log_type, uint32_t log, uint32_t index) {
 // -----------------------------------------------------------------------------
 // EOF
 // -----------------------------------------------------------------------------
-

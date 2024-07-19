@@ -1,4 +1,3 @@
-
 /*
  * Copyright 2023-2024 MicroEJ Corp. All rights reserved.
  * Use of this source code is governed by a BSD-style license that can be found with this software.
@@ -10,7 +9,7 @@
  * display buffer strategy (BRS) "single"
  * @see UI_DISPLAY_BRS_SINGLE comment
  * @author MicroEJ Developer Team
- * @version 4.0.1
+ * @version 4.1.0
  */
 
 #include "ui_display_brs.h"
@@ -52,10 +51,10 @@ static ui_rect_collection_t dirty_regions;
  * last call to flush().
  */
 static ui_rect_t flush_bounds = {
-		.x1 = INT16_MAX,
-		.y1 = INT16_MAX,
-		.x2 = 0,
-		.y2 = 0,
+	.x1 = INT16_MAX,
+	.y1 = INT16_MAX,
+	.x2 = 0,
+	.y2 = 0,
 };
 
 #endif // UI_DISPLAY_BRS_FLUSH_SINGLE_RECTANGLE
@@ -69,22 +68,21 @@ static ui_rect_t flush_bounds = {
  *
  * This function stores the new region as new region to transmit to the LCD at next call to flush().
  */
-DRAWING_Status LLUI_DISPLAY_IMPL_newDrawingRegion(MICROUI_GraphicsContext* gc, ui_rect_t* region, bool drawing_now) {
+DRAWING_Status LLUI_DISPLAY_IMPL_newDrawingRegion(MICROUI_GraphicsContext *gc, ui_rect_t *region, bool drawing_now) {
 	(void)drawing_now;
 
 	LOG_REGION(UI_LOG_BRS_NewDrawing, region);
 
 #ifndef UI_DISPLAY_BRS_FLUSH_SINGLE_RECTANGLE
 
-	ui_rect_t* previous = UI_RECT_COLLECTION_get_last(&dirty_regions);
-	if ((NULL == previous) || !UI_RECT_contains_rect(previous, region)){
+	ui_rect_t *previous = UI_RECT_COLLECTION_get_last(&dirty_regions);
+	if ((NULL == previous) || !UI_RECT_contains_rect(previous, region)) {
 		// add the dirty region if and only if previous dirty region does not
 		// include the new dirty region
 		ui_rect_t new_region;
 		if (!UI_RECT_COLLECTION_is_full(&dirty_regions)) {
 			new_region = *region;
-		}
-		else {
+		} else {
 			// too many rectangles: replace them by only one whose fits the full display
 			LLTRACE_record_event_void(LLUI_EVENT_group, LLUI_EVENT_offset + UI_LOG_BRS_ClearList);
 			UI_RECT_COLLECTION_clear(&dirty_regions);
@@ -111,17 +109,18 @@ DRAWING_Status LLUI_DISPLAY_IMPL_newDrawingRegion(MICROUI_GraphicsContext* gc, u
  *
  * This function calls LLUI_DISPLAY_IMPL_flush() with the rectangle that includes all dirty regions.
  */
-DRAWING_Status LLUI_DISPLAY_IMPL_refresh(MICROUI_GraphicsContext* gc, uint8_t flushIdentifier) {
-
+DRAWING_Status LLUI_DISPLAY_IMPL_refresh(MICROUI_GraphicsContext *gc, uint8_t flushIdentifier) {
 #ifndef UI_DISPLAY_BRS_FLUSH_SINGLE_RECTANGLE
 
 	size_t size = UI_RECT_COLLECTION_get_length(&dirty_regions);
 	if (1u == size) {
-		ui_rect_t* rect = &dirty_regions.data[0];
-		LLTRACE_record_event_u32x6(LLUI_EVENT_group, LLUI_EVENT_offset + UI_LOG_BRS_FlushSingle, flushIdentifier, (uint32_t)LLUI_DISPLAY_getBufferAddress(&gc->image), rect->x1, rect->y1, rect->x2, rect->y2);
-	}
-	else {
-		LLTRACE_record_event_u32x3(LLUI_EVENT_group, LLUI_EVENT_offset + UI_LOG_BRS_FlushMulti, flushIdentifier, (uint32_t)LLUI_DISPLAY_getBufferAddress(&gc->image), size);
+		ui_rect_t *rect = &dirty_regions.data[0];
+		LLTRACE_record_event_u32x6(LLUI_EVENT_group, LLUI_EVENT_offset + UI_LOG_BRS_FlushSingle, flushIdentifier,
+		                           (uint32_t)LLUI_DISPLAY_getBufferAddress(&gc->image), rect->x1, rect->y1, rect->x2,
+		                           rect->y2);
+	} else {
+		LLTRACE_record_event_u32x3(LLUI_EVENT_group, LLUI_EVENT_offset + UI_LOG_BRS_FlushMulti, flushIdentifier,
+		                           (uint32_t)LLUI_DISPLAY_getBufferAddress(&gc->image), size);
 	}
 
 	LLUI_DISPLAY_IMPL_flush(gc, flushIdentifier, dirty_regions.data, UI_RECT_COLLECTION_get_length(&dirty_regions));
@@ -129,7 +128,9 @@ DRAWING_Status LLUI_DISPLAY_IMPL_refresh(MICROUI_GraphicsContext* gc, uint8_t fl
 
 #else // UI_DISPLAY_BRS_FLUSH_SINGLE_RECTANGLE
 
-	LLTRACE_record_event_u32x6(LLUI_EVENT_group, LLUI_EVENT_offset + UI_LOG_BRS_FlushSingle, flushIdentifier, (uint32_t)LLUI_DISPLAY_getBufferAddress(&gc->image), flush_bounds.x1, flush_bounds.y1, flush_bounds.x2, flush_bounds.y2);
+	LLTRACE_record_event_u32x6(LLUI_EVENT_group, LLUI_EVENT_offset + UI_LOG_BRS_FlushSingle, flushIdentifier,
+	                           (uint32_t)LLUI_DISPLAY_getBufferAddress(&gc->image), flush_bounds.x1, flush_bounds.y1,
+	                           flush_bounds.x2, flush_bounds.y2);
 
 	// refresh the LCD; use the flush_bounds as dirty region (includes all dirty regions)
 	LLUI_DISPLAY_IMPL_flush(gc, flushIdentifier, &flush_bounds, 1);

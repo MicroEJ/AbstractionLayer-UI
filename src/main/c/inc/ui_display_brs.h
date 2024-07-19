@@ -27,7 +27,7 @@ extern "C" {
  * to select one of them).
  *
  * @author MicroEJ Developer Team
- * @version 4.0.1
+ * @version 4.1.0
  */
 
 // -----------------------------------------------------------------------------
@@ -67,8 +67,8 @@ extern "C" {
 /*
  * @brief Logs a region (a rectangle)
  */
-#define LOG_REGION(log,rect) LLTRACE_record_event_u32x4((LLUI_EVENT_group), (LLUI_EVENT_offset) + (log), (rect)->x1, (rect)->y1, (rect)->x2, (rect)->y2)
-
+#define LOG_REGION(log, rect) LLTRACE_record_event_u32x4((LLUI_EVENT_group), (LLUI_EVENT_offset) + (log), (rect)->x1, \
+														 (rect)->y1, (rect)->x2, (rect)->y2)
 
 // --------------------------------------------------------------------------------
 // Display BRS public API
@@ -93,7 +93,7 @@ extern "C" {
  * @param[in] rect the rectangular region to copy from old back buffer to new back
  * buffer.
  */
-DRAWING_Status UI_DISPLAY_BRS_restore(MICROUI_GraphicsContext* gc, MICROUI_Image* old_back_buffer, ui_rect_t* rect);
+DRAWING_Status UI_DISPLAY_BRS_restore(MICROUI_GraphicsContext *gc, MICROUI_Image *old_back_buffer, ui_rect_t *rect);
 
 // --------------------------------------------------------------------------------
 // EOF

@@ -44,7 +44,7 @@
  * format "3".
  *
  * @author MicroEJ Developer Team
- * @version 4.0.1
+ * @version 4.1.0
  * @see ui_drawing.h
  */
 
@@ -170,116 +170,210 @@
 #error "Increase the number of following functions and update the next tables"
 #endif
 
-extern DRAWING_Status UI_DRAWING_writePixel_0(MICROUI_GraphicsContext* gc, jint x, jint y);
-extern DRAWING_Status UI_DRAWING_drawLine_0(MICROUI_GraphicsContext* gc, jint startX, jint startY, jint endX, jint endY);
-extern DRAWING_Status UI_DRAWING_drawHorizontalLine_0(MICROUI_GraphicsContext* gc, jint x1, jint x2, jint y);
-extern DRAWING_Status UI_DRAWING_drawVerticalLine_0(MICROUI_GraphicsContext* gc, jint x, jint y1, jint y2);
-extern DRAWING_Status UI_DRAWING_drawRectangle_0(MICROUI_GraphicsContext* gc, jint x1, jint y1, jint x2, jint y2);
-extern DRAWING_Status UI_DRAWING_fillRectangle_0(MICROUI_GraphicsContext* gc, jint x1, jint y1, jint x2, jint y2);
-extern DRAWING_Status UI_DRAWING_drawRoundedRectangle_0(MICROUI_GraphicsContext* gc, jint x, jint y, jint width, jint height, jint cornerEllipseWidth, jint cornerEllipseHeight);
-extern DRAWING_Status UI_DRAWING_fillRoundedRectangle_0(MICROUI_GraphicsContext* gc, jint x, jint y, jint width, jint height, jint cornerEllipseWidth, jint cornerEllipseHeight);
-extern DRAWING_Status UI_DRAWING_drawCircleArc_0(MICROUI_GraphicsContext* gc, jint x, jint y, jint diameter, jfloat startAngle, jfloat arcAngle);
-extern DRAWING_Status UI_DRAWING_drawEllipseArc_0(MICROUI_GraphicsContext* gc, jint x, jint y, jint width, jint height, jfloat startAngle, jfloat arcAngle);
-extern DRAWING_Status UI_DRAWING_fillCircleArc_0(MICROUI_GraphicsContext* gc, jint x, jint y, jint diameter, jfloat startAngle, jfloat arcAngle);
-extern DRAWING_Status UI_DRAWING_fillEllipseArc_0(MICROUI_GraphicsContext* gc, jint x, jint y, jint width, jint height, jfloat startAngle, jfloat arcAngle);
-extern DRAWING_Status UI_DRAWING_drawEllipse_0(MICROUI_GraphicsContext* gc, jint x, jint y, jint width, jint height);
-extern DRAWING_Status UI_DRAWING_fillEllipse_0(MICROUI_GraphicsContext* gc, jint x, jint y, jint width, jint height);
-extern DRAWING_Status UI_DRAWING_drawCircle_0(MICROUI_GraphicsContext* gc, jint x, jint y, jint diameter);
-extern DRAWING_Status UI_DRAWING_fillCircle_0(MICROUI_GraphicsContext* gc, jint x, jint y, jint diameter);
-extern DRAWING_Status UI_DRAWING_drawImage_0(MICROUI_GraphicsContext* gc, MICROUI_Image* img, jint regionX, jint regionY, jint width, jint height, jint x, jint y, jint alpha);
-extern DRAWING_Status UI_DRAWING_copyImage_0(MICROUI_GraphicsContext* gc, MICROUI_Image* img, jint regionX, jint regionY, jint width, jint height, jint x, jint y);
-extern DRAWING_Status UI_DRAWING_drawRegion_0(MICROUI_GraphicsContext* gc, jint regionX, jint regionY, jint width, jint height, jint x, jint y, jint alpha);
-extern DRAWING_Status UI_DRAWING_drawThickFadedPoint_0(MICROUI_GraphicsContext* gc, jint x, jint y, jint thickness, jint fade);
-extern DRAWING_Status UI_DRAWING_drawThickFadedLine_0(MICROUI_GraphicsContext* gc, jint startX, jint startY, jint endX, jint endY, jint thickness, jint fade, DRAWING_Cap startCap, DRAWING_Cap endCap);
-extern DRAWING_Status UI_DRAWING_drawThickFadedCircle_0(MICROUI_GraphicsContext* gc, jint x, jint y, jint diameter, jint thickness, jint fade);
-extern DRAWING_Status UI_DRAWING_drawThickFadedCircleArc_0(MICROUI_GraphicsContext* gc, jint x, jint y, jint diameter, jfloat startAngle, jfloat arcAngle, jint thickness, jint fade, DRAWING_Cap start, DRAWING_Cap end);
-extern DRAWING_Status UI_DRAWING_drawThickFadedEllipse_0(MICROUI_GraphicsContext* gc, jint x, jint y, jint width, jint height, jint thickness, jint fade);
-extern DRAWING_Status UI_DRAWING_drawThickLine_0(MICROUI_GraphicsContext* gc, jint startX, jint startY, jint endX, jint endY, jint thickness);
-extern DRAWING_Status UI_DRAWING_drawThickCircle_0(MICROUI_GraphicsContext* gc, jint x, jint y, jint diameter, jint thickness);
-extern DRAWING_Status UI_DRAWING_drawThickEllipse_0(MICROUI_GraphicsContext* gc, jint x, jint y, jint width, jint height, jint thickness);
-extern DRAWING_Status UI_DRAWING_drawThickCircleArc_0(MICROUI_GraphicsContext* gc, jint x, jint y, jint diameter, jfloat startAngle, jfloat arcAngle, jint thickness);
-extern DRAWING_Status UI_DRAWING_drawFlippedImage_0(MICROUI_GraphicsContext* gc, MICROUI_Image* img, jint regionX, jint regionY, jint width, jint height, jint x, jint y, DRAWING_Flip transformation, jint alpha);
-extern DRAWING_Status UI_DRAWING_drawRotatedImageNearestNeighbor_0(MICROUI_GraphicsContext* gc, MICROUI_Image* img, jint x, jint y, jint rotationX, jint rotationY, jfloat angle, jint alpha);
-extern DRAWING_Status UI_DRAWING_drawRotatedImageBilinear_0(MICROUI_GraphicsContext* gc, MICROUI_Image* img, jint x, jint y, jint rotationX, jint rotationY, jfloat angle, jint alpha);
-extern DRAWING_Status UI_DRAWING_drawScaledImageNearestNeighbor_0(MICROUI_GraphicsContext* gc, MICROUI_Image* img, jint x, jint y, jfloat factorX, jfloat factorY, jint alpha);
-extern DRAWING_Status UI_DRAWING_drawScaledImageBilinear_0(MICROUI_GraphicsContext* gc, MICROUI_Image* img, jint x, jint y, jfloat factorX, jfloat factorY, jint alpha);
+extern DRAWING_Status UI_DRAWING_writePixel_0(MICROUI_GraphicsContext *gc, jint x, jint y);
+extern DRAWING_Status UI_DRAWING_drawLine_0(MICROUI_GraphicsContext *gc, jint startX, jint startY, jint endX,
+                                            jint endY);
+extern DRAWING_Status UI_DRAWING_drawHorizontalLine_0(MICROUI_GraphicsContext *gc, jint x1, jint x2, jint y);
+extern DRAWING_Status UI_DRAWING_drawVerticalLine_0(MICROUI_GraphicsContext *gc, jint x, jint y1, jint y2);
+extern DRAWING_Status UI_DRAWING_drawRectangle_0(MICROUI_GraphicsContext *gc, jint x1, jint y1, jint x2, jint y2);
+extern DRAWING_Status UI_DRAWING_fillRectangle_0(MICROUI_GraphicsContext *gc, jint x1, jint y1, jint x2, jint y2);
+extern DRAWING_Status UI_DRAWING_drawRoundedRectangle_0(MICROUI_GraphicsContext *gc, jint x, jint y, jint width,
+                                                        jint height, jint cornerEllipseWidth, jint cornerEllipseHeight);
+extern DRAWING_Status UI_DRAWING_fillRoundedRectangle_0(MICROUI_GraphicsContext *gc, jint x, jint y, jint width,
+                                                        jint height, jint cornerEllipseWidth, jint cornerEllipseHeight);
+extern DRAWING_Status UI_DRAWING_drawCircleArc_0(MICROUI_GraphicsContext *gc, jint x, jint y, jint diameter,
+                                                 jfloat startAngle, jfloat arcAngle);
+extern DRAWING_Status UI_DRAWING_drawEllipseArc_0(MICROUI_GraphicsContext *gc, jint x, jint y, jint width, jint height,
+                                                  jfloat startAngle, jfloat arcAngle);
+extern DRAWING_Status UI_DRAWING_fillCircleArc_0(MICROUI_GraphicsContext *gc, jint x, jint y, jint diameter,
+                                                 jfloat startAngle, jfloat arcAngle);
+extern DRAWING_Status UI_DRAWING_fillEllipseArc_0(MICROUI_GraphicsContext *gc, jint x, jint y, jint width, jint height,
+                                                  jfloat startAngle, jfloat arcAngle);
+extern DRAWING_Status UI_DRAWING_drawEllipse_0(MICROUI_GraphicsContext *gc, jint x, jint y, jint width, jint height);
+extern DRAWING_Status UI_DRAWING_fillEllipse_0(MICROUI_GraphicsContext *gc, jint x, jint y, jint width, jint height);
+extern DRAWING_Status UI_DRAWING_drawCircle_0(MICROUI_GraphicsContext *gc, jint x, jint y, jint diameter);
+extern DRAWING_Status UI_DRAWING_fillCircle_0(MICROUI_GraphicsContext *gc, jint x, jint y, jint diameter);
+extern DRAWING_Status UI_DRAWING_drawImage_0(MICROUI_GraphicsContext *gc, MICROUI_Image *img, jint regionX,
+                                             jint regionY, jint width, jint height, jint x, jint y, jint alpha);
+extern DRAWING_Status UI_DRAWING_copyImage_0(MICROUI_GraphicsContext *gc, MICROUI_Image *img, jint regionX,
+                                             jint regionY, jint width, jint height, jint x, jint y);
+extern DRAWING_Status UI_DRAWING_drawRegion_0(MICROUI_GraphicsContext *gc, jint regionX, jint regionY, jint width,
+                                              jint height, jint x, jint y, jint alpha);
+extern DRAWING_Status UI_DRAWING_drawThickFadedPoint_0(MICROUI_GraphicsContext *gc, jint x, jint y, jint thickness,
+                                                       jint fade);
+extern DRAWING_Status UI_DRAWING_drawThickFadedLine_0(MICROUI_GraphicsContext *gc, jint startX, jint startY, jint endX,
+                                                      jint endY, jint thickness, jint fade, DRAWING_Cap startCap,
+                                                      DRAWING_Cap endCap);
+extern DRAWING_Status UI_DRAWING_drawThickFadedCircle_0(MICROUI_GraphicsContext *gc, jint x, jint y, jint diameter,
+                                                        jint thickness, jint fade);
+extern DRAWING_Status UI_DRAWING_drawThickFadedCircleArc_0(MICROUI_GraphicsContext *gc, jint x, jint y, jint diameter,
+                                                           jfloat startAngle, jfloat arcAngle, jint thickness,
+                                                           jint fade, DRAWING_Cap start, DRAWING_Cap end);
+extern DRAWING_Status UI_DRAWING_drawThickFadedEllipse_0(MICROUI_GraphicsContext *gc, jint x, jint y, jint width,
+                                                         jint height, jint thickness, jint fade);
+extern DRAWING_Status UI_DRAWING_drawThickLine_0(MICROUI_GraphicsContext *gc, jint startX, jint startY, jint endX,
+                                                 jint endY, jint thickness);
+extern DRAWING_Status UI_DRAWING_drawThickCircle_0(MICROUI_GraphicsContext *gc, jint x, jint y, jint diameter,
+                                                   jint thickness);
+extern DRAWING_Status UI_DRAWING_drawThickEllipse_0(MICROUI_GraphicsContext *gc, jint x, jint y, jint width,
+                                                    jint height, jint thickness);
+extern DRAWING_Status UI_DRAWING_drawThickCircleArc_0(MICROUI_GraphicsContext *gc, jint x, jint y, jint diameter,
+                                                      jfloat startAngle, jfloat arcAngle, jint thickness);
+extern DRAWING_Status UI_DRAWING_drawFlippedImage_0(MICROUI_GraphicsContext *gc, MICROUI_Image *img, jint regionX,
+                                                    jint regionY, jint width, jint height, jint x, jint y,
+                                                    DRAWING_Flip transformation, jint alpha);
+extern DRAWING_Status UI_DRAWING_drawRotatedImageNearestNeighbor_0(MICROUI_GraphicsContext *gc, MICROUI_Image *img,
+                                                                   jint x, jint y, jint rotationX, jint rotationY,
+                                                                   jfloat angle, jint alpha);
+extern DRAWING_Status UI_DRAWING_drawRotatedImageBilinear_0(MICROUI_GraphicsContext *gc, MICROUI_Image *img, jint x,
+                                                            jint y, jint rotationX, jint rotationY, jfloat angle,
+                                                            jint alpha);
+extern DRAWING_Status UI_DRAWING_drawScaledImageNearestNeighbor_0(MICROUI_GraphicsContext *gc, MICROUI_Image *img,
+                                                                  jint x, jint y, jfloat factorX, jfloat factorY,
+                                                                  jint alpha);
+extern DRAWING_Status UI_DRAWING_drawScaledImageBilinear_0(MICROUI_GraphicsContext *gc, MICROUI_Image *img, jint x,
+                                                           jint y, jfloat factorX, jfloat factorY, jint alpha);
 
-extern uint32_t UI_DRAWING_getNewImageStrideInBytes_1(jbyte image_format, uint32_t width, uint32_t height, uint32_t default_stride);
-extern void UI_DRAWING_adjustNewImageCharacteristics_1(jbyte image_format, uint32_t width, uint32_t height, uint32_t* data_size, uint32_t* data_alignment);
-extern void UI_DRAWING_initializeNewImage_1(MICROUI_Image* image);
-extern void UI_DRAWING_freeImageResources_1(MICROUI_Image* image);
-extern DRAWING_Status UI_DRAWING_writePixel_1(MICROUI_GraphicsContext* gc, jint x, jint y);
-extern DRAWING_Status UI_DRAWING_drawLine_1(MICROUI_GraphicsContext* gc, jint startX, jint startY, jint endX, jint endY);
-extern DRAWING_Status UI_DRAWING_drawHorizontalLine_1(MICROUI_GraphicsContext* gc, jint x1, jint x2, jint y);
-extern DRAWING_Status UI_DRAWING_drawVerticalLine_1(MICROUI_GraphicsContext* gc, jint x, jint y1, jint y2);
-extern DRAWING_Status UI_DRAWING_drawRectangle_1(MICROUI_GraphicsContext* gc, jint x1, jint y1, jint x2, jint y2);
-extern DRAWING_Status UI_DRAWING_fillRectangle_1(MICROUI_GraphicsContext* gc, jint x1, jint y1, jint x2, jint y2);
-extern DRAWING_Status UI_DRAWING_drawRoundedRectangle_1(MICROUI_GraphicsContext* gc, jint x, jint y, jint width, jint height, jint cornerEllipseWidth, jint cornerEllipseHeight);
-extern DRAWING_Status UI_DRAWING_fillRoundedRectangle_1(MICROUI_GraphicsContext* gc, jint x, jint y, jint width, jint height, jint cornerEllipseWidth, jint cornerEllipseHeight);
-extern DRAWING_Status UI_DRAWING_drawCircleArc_1(MICROUI_GraphicsContext* gc, jint x, jint y, jint diameter, jfloat startAngle, jfloat arcAngle);
-extern DRAWING_Status UI_DRAWING_drawEllipseArc_1(MICROUI_GraphicsContext* gc, jint x, jint y, jint width, jint height, jfloat startAngle, jfloat arcAngle);
-extern DRAWING_Status UI_DRAWING_fillCircleArc_1(MICROUI_GraphicsContext* gc, jint x, jint y, jint diameter, jfloat startAngle, jfloat arcAngle);
-extern DRAWING_Status UI_DRAWING_fillEllipseArc_1(MICROUI_GraphicsContext* gc, jint x, jint y, jint width, jint height, jfloat startAngle, jfloat arcAngle);
-extern DRAWING_Status UI_DRAWING_drawEllipse_1(MICROUI_GraphicsContext* gc, jint x, jint y, jint width, jint height);
-extern DRAWING_Status UI_DRAWING_fillEllipse_1(MICROUI_GraphicsContext* gc, jint x, jint y, jint width, jint height);
-extern DRAWING_Status UI_DRAWING_drawCircle_1(MICROUI_GraphicsContext* gc, jint x, jint y, jint diameter);
-extern DRAWING_Status UI_DRAWING_fillCircle_1(MICROUI_GraphicsContext* gc, jint x, jint y, jint diameter);
-extern DRAWING_Status UI_DRAWING_drawImage_1(MICROUI_GraphicsContext* gc, MICROUI_Image* img, jint regionX, jint regionY, jint width, jint height, jint x, jint y, jint alpha);
-extern DRAWING_Status UI_DRAWING_copyImage_1(MICROUI_GraphicsContext* gc, MICROUI_Image* img, jint regionX, jint regionY, jint width, jint height, jint x, jint y);
-extern DRAWING_Status UI_DRAWING_drawRegion_1(MICROUI_GraphicsContext* gc, jint regionX, jint regionY, jint width, jint height, jint x, jint y, jint alpha);
-extern DRAWING_Status UI_DRAWING_drawThickFadedPoint_1(MICROUI_GraphicsContext* gc, jint x, jint y, jint thickness, jint fade);
-extern DRAWING_Status UI_DRAWING_drawThickFadedLine_1(MICROUI_GraphicsContext* gc, jint startX, jint startY, jint endX, jint endY, jint thickness, jint fade, DRAWING_Cap startCap, DRAWING_Cap endCap);
-extern DRAWING_Status UI_DRAWING_drawThickFadedCircle_1(MICROUI_GraphicsContext* gc, jint x, jint y, jint diameter, jint thickness, jint fade);
-extern DRAWING_Status UI_DRAWING_drawThickFadedCircleArc_1(MICROUI_GraphicsContext* gc, jint x, jint y, jint diameter, jfloat startAngle, jfloat arcAngle, jint thickness, jint fade, DRAWING_Cap start, DRAWING_Cap end);
-extern DRAWING_Status UI_DRAWING_drawThickFadedEllipse_1(MICROUI_GraphicsContext* gc, jint x, jint y, jint width, jint height, jint thickness, jint fade);
-extern DRAWING_Status UI_DRAWING_drawThickLine_1(MICROUI_GraphicsContext* gc, jint startX, jint startY, jint endX, jint endY, jint thickness);
-extern DRAWING_Status UI_DRAWING_drawThickCircle_1(MICROUI_GraphicsContext* gc, jint x, jint y, jint diameter, jint thickness);
-extern DRAWING_Status UI_DRAWING_drawThickEllipse_1(MICROUI_GraphicsContext* gc, jint x, jint y, jint width, jint height, jint thickness);
-extern DRAWING_Status UI_DRAWING_drawThickCircleArc_1(MICROUI_GraphicsContext* gc, jint x, jint y, jint diameter, jfloat startAngle, jfloat arcAngle, jint thickness);
-extern DRAWING_Status UI_DRAWING_drawFlippedImage_1(MICROUI_GraphicsContext* gc, MICROUI_Image* img, jint regionX, jint regionY, jint width, jint height, jint x, jint y, DRAWING_Flip transformation, jint alpha);
-extern DRAWING_Status UI_DRAWING_drawRotatedImageNearestNeighbor_1(MICROUI_GraphicsContext* gc, MICROUI_Image* img, jint x, jint y, jint rotationX, jint rotationY, jfloat angle, jint alpha);
-extern DRAWING_Status UI_DRAWING_drawRotatedImageBilinear_1(MICROUI_GraphicsContext* gc, MICROUI_Image* img, jint x, jint y, jint rotationX, jint rotationY, jfloat angle, jint alpha);
-extern DRAWING_Status UI_DRAWING_drawScaledImageNearestNeighbor_1(MICROUI_GraphicsContext* gc, MICROUI_Image* img, jint x, jint y, jfloat factorX, jfloat factorY, jint alpha);
-extern DRAWING_Status UI_DRAWING_drawScaledImageBilinear_1(MICROUI_GraphicsContext* gc, MICROUI_Image* img, jint x, jint y, jfloat factorX, jfloat factorY, jint alpha);
+extern uint32_t UI_DRAWING_getNewImageStrideInBytes_1(jbyte image_format, uint32_t width, uint32_t height,
+                                                      uint32_t default_stride);
+extern void UI_DRAWING_adjustNewImageCharacteristics_1(jbyte image_format, uint32_t width, uint32_t height,
+                                                       uint32_t *data_size, uint32_t *data_alignment);
+extern void UI_DRAWING_initializeNewImage_1(MICROUI_Image *image);
+extern void UI_DRAWING_freeImageResources_1(MICROUI_Image *image);
+extern DRAWING_Status UI_DRAWING_writePixel_1(MICROUI_GraphicsContext *gc, jint x, jint y);
+extern DRAWING_Status UI_DRAWING_drawLine_1(MICROUI_GraphicsContext *gc, jint startX, jint startY, jint endX,
+                                            jint endY);
+extern DRAWING_Status UI_DRAWING_drawHorizontalLine_1(MICROUI_GraphicsContext *gc, jint x1, jint x2, jint y);
+extern DRAWING_Status UI_DRAWING_drawVerticalLine_1(MICROUI_GraphicsContext *gc, jint x, jint y1, jint y2);
+extern DRAWING_Status UI_DRAWING_drawRectangle_1(MICROUI_GraphicsContext *gc, jint x1, jint y1, jint x2, jint y2);
+extern DRAWING_Status UI_DRAWING_fillRectangle_1(MICROUI_GraphicsContext *gc, jint x1, jint y1, jint x2, jint y2);
+extern DRAWING_Status UI_DRAWING_drawRoundedRectangle_1(MICROUI_GraphicsContext *gc, jint x, jint y, jint width,
+                                                        jint height, jint cornerEllipseWidth, jint cornerEllipseHeight);
+extern DRAWING_Status UI_DRAWING_fillRoundedRectangle_1(MICROUI_GraphicsContext *gc, jint x, jint y, jint width,
+                                                        jint height, jint cornerEllipseWidth, jint cornerEllipseHeight);
+extern DRAWING_Status UI_DRAWING_drawCircleArc_1(MICROUI_GraphicsContext *gc, jint x, jint y, jint diameter,
+                                                 jfloat startAngle, jfloat arcAngle);
+extern DRAWING_Status UI_DRAWING_drawEllipseArc_1(MICROUI_GraphicsContext *gc, jint x, jint y, jint width, jint height,
+                                                  jfloat startAngle, jfloat arcAngle);
+extern DRAWING_Status UI_DRAWING_fillCircleArc_1(MICROUI_GraphicsContext *gc, jint x, jint y, jint diameter,
+                                                 jfloat startAngle, jfloat arcAngle);
+extern DRAWING_Status UI_DRAWING_fillEllipseArc_1(MICROUI_GraphicsContext *gc, jint x, jint y, jint width, jint height,
+                                                  jfloat startAngle, jfloat arcAngle);
+extern DRAWING_Status UI_DRAWING_drawEllipse_1(MICROUI_GraphicsContext *gc, jint x, jint y, jint width, jint height);
+extern DRAWING_Status UI_DRAWING_fillEllipse_1(MICROUI_GraphicsContext *gc, jint x, jint y, jint width, jint height);
+extern DRAWING_Status UI_DRAWING_drawCircle_1(MICROUI_GraphicsContext *gc, jint x, jint y, jint diameter);
+extern DRAWING_Status UI_DRAWING_fillCircle_1(MICROUI_GraphicsContext *gc, jint x, jint y, jint diameter);
+extern DRAWING_Status UI_DRAWING_drawImage_1(MICROUI_GraphicsContext *gc, MICROUI_Image *img, jint regionX,
+                                             jint regionY, jint width, jint height, jint x, jint y, jint alpha);
+extern DRAWING_Status UI_DRAWING_copyImage_1(MICROUI_GraphicsContext *gc, MICROUI_Image *img, jint regionX,
+                                             jint regionY, jint width, jint height, jint x, jint y);
+extern DRAWING_Status UI_DRAWING_drawRegion_1(MICROUI_GraphicsContext *gc, jint regionX, jint regionY, jint width,
+                                              jint height, jint x, jint y, jint alpha);
+extern DRAWING_Status UI_DRAWING_drawThickFadedPoint_1(MICROUI_GraphicsContext *gc, jint x, jint y, jint thickness,
+                                                       jint fade);
+extern DRAWING_Status UI_DRAWING_drawThickFadedLine_1(MICROUI_GraphicsContext *gc, jint startX, jint startY, jint endX,
+                                                      jint endY, jint thickness, jint fade, DRAWING_Cap startCap,
+                                                      DRAWING_Cap endCap);
+extern DRAWING_Status UI_DRAWING_drawThickFadedCircle_1(MICROUI_GraphicsContext *gc, jint x, jint y, jint diameter,
+                                                        jint thickness, jint fade);
+extern DRAWING_Status UI_DRAWING_drawThickFadedCircleArc_1(MICROUI_GraphicsContext *gc, jint x, jint y, jint diameter,
+                                                           jfloat startAngle, jfloat arcAngle, jint thickness,
+                                                           jint fade, DRAWING_Cap start, DRAWING_Cap end);
+extern DRAWING_Status UI_DRAWING_drawThickFadedEllipse_1(MICROUI_GraphicsContext *gc, jint x, jint y, jint width,
+                                                         jint height, jint thickness, jint fade);
+extern DRAWING_Status UI_DRAWING_drawThickLine_1(MICROUI_GraphicsContext *gc, jint startX, jint startY, jint endX,
+                                                 jint endY, jint thickness);
+extern DRAWING_Status UI_DRAWING_drawThickCircle_1(MICROUI_GraphicsContext *gc, jint x, jint y, jint diameter,
+                                                   jint thickness);
+extern DRAWING_Status UI_DRAWING_drawThickEllipse_1(MICROUI_GraphicsContext *gc, jint x, jint y, jint width,
+                                                    jint height, jint thickness);
+extern DRAWING_Status UI_DRAWING_drawThickCircleArc_1(MICROUI_GraphicsContext *gc, jint x, jint y, jint diameter,
+                                                      jfloat startAngle, jfloat arcAngle, jint thickness);
+extern DRAWING_Status UI_DRAWING_drawFlippedImage_1(MICROUI_GraphicsContext *gc, MICROUI_Image *img, jint regionX,
+                                                    jint regionY, jint width, jint height, jint x, jint y,
+                                                    DRAWING_Flip transformation, jint alpha);
+extern DRAWING_Status UI_DRAWING_drawRotatedImageNearestNeighbor_1(MICROUI_GraphicsContext *gc, MICROUI_Image *img,
+                                                                   jint x, jint y, jint rotationX, jint rotationY,
+                                                                   jfloat angle, jint alpha);
+extern DRAWING_Status UI_DRAWING_drawRotatedImageBilinear_1(MICROUI_GraphicsContext *gc, MICROUI_Image *img, jint x,
+                                                            jint y, jint rotationX, jint rotationY, jfloat angle,
+                                                            jint alpha);
+extern DRAWING_Status UI_DRAWING_drawScaledImageNearestNeighbor_1(MICROUI_GraphicsContext *gc, MICROUI_Image *img,
+                                                                  jint x, jint y, jfloat factorX, jfloat factorY,
+                                                                  jint alpha);
+extern DRAWING_Status UI_DRAWING_drawScaledImageBilinear_1(MICROUI_GraphicsContext *gc, MICROUI_Image *img, jint x,
+                                                           jint y, jfloat factorX, jfloat factorY, jint alpha);
 
 #if (LLUI_GC_SUPPORTED_FORMATS > 2)
-extern uint32_t UI_DRAWING_getNewImageStrideInBytes_2(jbyte image_format, uint32_t width, uint32_t height, uint32_t default_stride);
-extern void UI_DRAWING_adjustNewImageCharacteristics_2(jbyte image_format, uint32_t width, uint32_t height, uint32_t* data_size, uint32_t* data_alignment);
-extern void UI_DRAWING_initializeNewImage_2(MICROUI_Image* image);
-extern void UI_DRAWING_freeImageResources_2(MICROUI_Image* image);
-extern DRAWING_Status UI_DRAWING_writePixel_2(MICROUI_GraphicsContext* gc, jint x, jint y);
-extern DRAWING_Status UI_DRAWING_drawLine_2(MICROUI_GraphicsContext* gc, jint startX, jint startY, jint endX, jint endY);
-extern DRAWING_Status UI_DRAWING_drawHorizontalLine_2(MICROUI_GraphicsContext* gc, jint x1, jint x2, jint y);
-extern DRAWING_Status UI_DRAWING_drawVerticalLine_2(MICROUI_GraphicsContext* gc, jint x, jint y1, jint y2);
-extern DRAWING_Status UI_DRAWING_drawRectangle_2(MICROUI_GraphicsContext* gc, jint x1, jint y1, jint x2, jint y2);
-extern DRAWING_Status UI_DRAWING_fillRectangle_2(MICROUI_GraphicsContext* gc, jint x1, jint y1, jint x2, jint y2);
-extern DRAWING_Status UI_DRAWING_drawRoundedRectangle_2(MICROUI_GraphicsContext* gc, jint x, jint y, jint width, jint height, jint cornerEllipseWidth, jint cornerEllipseHeight);
-extern DRAWING_Status UI_DRAWING_fillRoundedRectangle_2(MICROUI_GraphicsContext* gc, jint x, jint y, jint width, jint height, jint cornerEllipseWidth, jint cornerEllipseHeight);
-extern DRAWING_Status UI_DRAWING_drawCircleArc_2(MICROUI_GraphicsContext* gc, jint x, jint y, jint diameter, jfloat startAngle, jfloat arcAngle);
-extern DRAWING_Status UI_DRAWING_drawEllipseArc_2(MICROUI_GraphicsContext* gc, jint x, jint y, jint width, jint height, jfloat startAngle, jfloat arcAngle);
-extern DRAWING_Status UI_DRAWING_fillCircleArc_2(MICROUI_GraphicsContext* gc, jint x, jint y, jint diameter, jfloat startAngle, jfloat arcAngle);
-extern DRAWING_Status UI_DRAWING_fillEllipseArc_2(MICROUI_GraphicsContext* gc, jint x, jint y, jint width, jint height, jfloat startAngle, jfloat arcAngle);
-extern DRAWING_Status UI_DRAWING_drawEllipse_2(MICROUI_GraphicsContext* gc, jint x, jint y, jint width, jint height);
-extern DRAWING_Status UI_DRAWING_fillEllipse_2(MICROUI_GraphicsContext* gc, jint x, jint y, jint width, jint height);
-extern DRAWING_Status UI_DRAWING_drawCircle_2(MICROUI_GraphicsContext* gc, jint x, jint y, jint diameter);
-extern DRAWING_Status UI_DRAWING_fillCircle_2(MICROUI_GraphicsContext* gc, jint x, jint y, jint diameter);
-extern DRAWING_Status UI_DRAWING_drawImage_2(MICROUI_GraphicsContext* gc, MICROUI_Image* img, jint regionX, jint regionY, jint width, jint height, jint x, jint y, jint alpha);
-extern DRAWING_Status UI_DRAWING_copyImage_2(MICROUI_GraphicsContext* gc, MICROUI_Image* img, jint regionX, jint regionY, jint width, jint height, jint x, jint y);
-extern DRAWING_Status UI_DRAWING_drawRegion_2(MICROUI_GraphicsContext* gc, jint regionX, jint regionY, jint width, jint height, jint x, jint y, jint alpha);
-extern DRAWING_Status UI_DRAWING_drawThickFadedPoint_2(MICROUI_GraphicsContext* gc, jint x, jint y, jint thickness, jint fade);
-extern DRAWING_Status UI_DRAWING_drawThickFadedLine_2(MICROUI_GraphicsContext* gc, jint startX, jint startY, jint endX, jint endY, jint thickness, jint fade, DRAWING_Cap startCap, DRAWING_Cap endCap);
-extern DRAWING_Status UI_DRAWING_drawThickFadedCircle_2(MICROUI_GraphicsContext* gc, jint x, jint y, jint diameter, jint thickness, jint fade);
-extern DRAWING_Status UI_DRAWING_drawThickFadedCircleArc_2(MICROUI_GraphicsContext* gc, jint x, jint y, jint diameter, jfloat startAngle, jfloat arcAngle, jint thickness, jint fade, DRAWING_Cap start, DRAWING_Cap end);
-extern DRAWING_Status UI_DRAWING_drawThickFadedEllipse_2(MICROUI_GraphicsContext* gc, jint x, jint y, jint width, jint height, jint thickness, jint fade);
-extern DRAWING_Status UI_DRAWING_drawThickLine_2(MICROUI_GraphicsContext* gc, jint startX, jint startY, jint endX, jint endY, jint thickness);
-extern DRAWING_Status UI_DRAWING_drawThickCircle_2(MICROUI_GraphicsContext* gc, jint x, jint y, jint diameter, jint thickness);
-extern DRAWING_Status UI_DRAWING_drawThickEllipse_2(MICROUI_GraphicsContext* gc, jint x, jint y, jint width, jint height, jint thickness);
-extern DRAWING_Status UI_DRAWING_drawThickCircleArc_2(MICROUI_GraphicsContext* gc, jint x, jint y, jint diameter, jfloat startAngle, jfloat arcAngle, jint thickness);
-extern DRAWING_Status UI_DRAWING_drawFlippedImage_2(MICROUI_GraphicsContext* gc, MICROUI_Image* img, jint regionX, jint regionY, jint width, jint height, jint x, jint y, DRAWING_Flip transformation, jint alpha);
-extern DRAWING_Status UI_DRAWING_drawRotatedImageNearestNeighbor_2(MICROUI_GraphicsContext* gc, MICROUI_Image* img, jint x, jint y, jint rotationX, jint rotationY, jfloat angle, jint alpha);
-extern DRAWING_Status UI_DRAWING_drawRotatedImageBilinear_2(MICROUI_GraphicsContext* gc, MICROUI_Image* img, jint x, jint y, jint rotationX, jint rotationY, jfloat angle, jint alpha);
-extern DRAWING_Status UI_DRAWING_drawScaledImageNearestNeighbor_2(MICROUI_GraphicsContext* gc, MICROUI_Image* img, jint x, jint y, jfloat factorX, jfloat factorY, jint alpha);
-extern DRAWING_Status UI_DRAWING_drawScaledImageBilinear_2(MICROUI_GraphicsContext* gc, MICROUI_Image* img, jint x, jint y, jfloat factorX, jfloat factorY, jint alpha);
+extern uint32_t UI_DRAWING_getNewImageStrideInBytes_2(jbyte image_format, uint32_t width, uint32_t height,
+                                                      uint32_t default_stride);
+extern void UI_DRAWING_adjustNewImageCharacteristics_2(jbyte image_format, uint32_t width, uint32_t height,
+                                                       uint32_t *data_size, uint32_t *data_alignment);
+extern void UI_DRAWING_initializeNewImage_2(MICROUI_Image *image);
+extern void UI_DRAWING_freeImageResources_2(MICROUI_Image *image);
+extern DRAWING_Status UI_DRAWING_writePixel_2(MICROUI_GraphicsContext *gc, jint x, jint y);
+extern DRAWING_Status UI_DRAWING_drawLine_2(MICROUI_GraphicsContext *gc, jint startX, jint startY, jint endX,
+                                            jint endY);
+extern DRAWING_Status UI_DRAWING_drawHorizontalLine_2(MICROUI_GraphicsContext *gc, jint x1, jint x2, jint y);
+extern DRAWING_Status UI_DRAWING_drawVerticalLine_2(MICROUI_GraphicsContext *gc, jint x, jint y1, jint y2);
+extern DRAWING_Status UI_DRAWING_drawRectangle_2(MICROUI_GraphicsContext *gc, jint x1, jint y1, jint x2, jint y2);
+extern DRAWING_Status UI_DRAWING_fillRectangle_2(MICROUI_GraphicsContext *gc, jint x1, jint y1, jint x2, jint y2);
+extern DRAWING_Status UI_DRAWING_drawRoundedRectangle_2(MICROUI_GraphicsContext *gc, jint x, jint y, jint width,
+                                                        jint height, jint cornerEllipseWidth, jint cornerEllipseHeight);
+extern DRAWING_Status UI_DRAWING_fillRoundedRectangle_2(MICROUI_GraphicsContext *gc, jint x, jint y, jint width,
+                                                        jint height, jint cornerEllipseWidth, jint cornerEllipseHeight);
+extern DRAWING_Status UI_DRAWING_drawCircleArc_2(MICROUI_GraphicsContext *gc, jint x, jint y, jint diameter,
+                                                 jfloat startAngle, jfloat arcAngle);
+extern DRAWING_Status UI_DRAWING_drawEllipseArc_2(MICROUI_GraphicsContext *gc, jint x, jint y, jint width, jint height,
+                                                  jfloat startAngle, jfloat arcAngle);
+extern DRAWING_Status UI_DRAWING_fillCircleArc_2(MICROUI_GraphicsContext *gc, jint x, jint y, jint diameter,
+                                                 jfloat startAngle, jfloat arcAngle);
+extern DRAWING_Status UI_DRAWING_fillEllipseArc_2(MICROUI_GraphicsContext *gc, jint x, jint y, jint width, jint height,
+                                                  jfloat startAngle, jfloat arcAngle);
+extern DRAWING_Status UI_DRAWING_drawEllipse_2(MICROUI_GraphicsContext *gc, jint x, jint y, jint width, jint height);
+extern DRAWING_Status UI_DRAWING_fillEllipse_2(MICROUI_GraphicsContext *gc, jint x, jint y, jint width, jint height);
+extern DRAWING_Status UI_DRAWING_drawCircle_2(MICROUI_GraphicsContext *gc, jint x, jint y, jint diameter);
+extern DRAWING_Status UI_DRAWING_fillCircle_2(MICROUI_GraphicsContext *gc, jint x, jint y, jint diameter);
+extern DRAWING_Status UI_DRAWING_drawImage_2(MICROUI_GraphicsContext *gc, MICROUI_Image *img, jint regionX,
+                                             jint regionY, jint width, jint height, jint x, jint y, jint alpha);
+extern DRAWING_Status UI_DRAWING_copyImage_2(MICROUI_GraphicsContext *gc, MICROUI_Image *img, jint regionX,
+                                             jint regionY, jint width, jint height, jint x, jint y);
+extern DRAWING_Status UI_DRAWING_drawRegion_2(MICROUI_GraphicsContext *gc, jint regionX, jint regionY, jint width,
+                                              jint height, jint x, jint y, jint alpha);
+extern DRAWING_Status UI_DRAWING_drawThickFadedPoint_2(MICROUI_GraphicsContext *gc, jint x, jint y, jint thickness,
+                                                       jint fade);
+extern DRAWING_Status UI_DRAWING_drawThickFadedLine_2(MICROUI_GraphicsContext *gc, jint startX, jint startY, jint endX,
+                                                      jint endY, jint thickness, jint fade, DRAWING_Cap startCap,
+                                                      DRAWING_Cap endCap);
+extern DRAWING_Status UI_DRAWING_drawThickFadedCircle_2(MICROUI_GraphicsContext *gc, jint x, jint y, jint diameter,
+                                                        jint thickness, jint fade);
+extern DRAWING_Status UI_DRAWING_drawThickFadedCircleArc_2(MICROUI_GraphicsContext *gc, jint x, jint y, jint diameter,
+                                                           jfloat startAngle, jfloat arcAngle, jint thickness,
+                                                           jint fade, DRAWING_Cap start, DRAWING_Cap end);
+extern DRAWING_Status UI_DRAWING_drawThickFadedEllipse_2(MICROUI_GraphicsContext *gc, jint x, jint y, jint width,
+                                                         jint height, jint thickness, jint fade);
+extern DRAWING_Status UI_DRAWING_drawThickLine_2(MICROUI_GraphicsContext *gc, jint startX, jint startY, jint endX,
+                                                 jint endY, jint thickness);
+extern DRAWING_Status UI_DRAWING_drawThickCircle_2(MICROUI_GraphicsContext *gc, jint x, jint y, jint diameter,
+                                                   jint thickness);
+extern DRAWING_Status UI_DRAWING_drawThickEllipse_2(MICROUI_GraphicsContext *gc, jint x, jint y, jint width,
+                                                    jint height, jint thickness);
+extern DRAWING_Status UI_DRAWING_drawThickCircleArc_2(MICROUI_GraphicsContext *gc, jint x, jint y, jint diameter,
+                                                      jfloat startAngle, jfloat arcAngle, jint thickness);
+extern DRAWING_Status UI_DRAWING_drawFlippedImage_2(MICROUI_GraphicsContext *gc, MICROUI_Image *img, jint regionX,
+                                                    jint regionY, jint width, jint height, jint x, jint y,
+                                                    DRAWING_Flip transformation, jint alpha);
+extern DRAWING_Status UI_DRAWING_drawRotatedImageNearestNeighbor_2(MICROUI_GraphicsContext *gc, MICROUI_Image *img,
+                                                                   jint x, jint y, jint rotationX, jint rotationY,
+                                                                   jfloat angle, jint alpha);
+extern DRAWING_Status UI_DRAWING_drawRotatedImageBilinear_2(MICROUI_GraphicsContext *gc, MICROUI_Image *img, jint x,
+                                                            jint y, jint rotationX, jint rotationY, jfloat angle,
+                                                            jint alpha);
+extern DRAWING_Status UI_DRAWING_drawScaledImageNearestNeighbor_2(MICROUI_GraphicsContext *gc, MICROUI_Image *img,
+                                                                  jint x, jint y, jfloat factorX, jfloat factorY,
+                                                                  jint alpha);
+extern DRAWING_Status UI_DRAWING_drawScaledImageBilinear_2(MICROUI_GraphicsContext *gc, MICROUI_Image *img, jint x,
+                                                           jint y, jfloat factorX, jfloat factorY, jint alpha);
 #endif // (LLUI_GC_SUPPORTED_FORMATS > 2)
 
 #endif // defined(LLUI_GC_SUPPORTED_FORMATS) && (LLUI_GC_SUPPORTED_FORMATS > 1)
@@ -294,43 +388,82 @@ extern DRAWING_Status UI_DRAWING_drawScaledImageBilinear_2(MICROUI_GraphicsConte
  * @brief Typedef used by next tables. See the function comments in ui_drawing.h
  */
 
-typedef uint32_t (* UI_DRAWING_getNewImageStrideInBytes_t) (jbyte image_format, uint32_t width, uint32_t height, uint32_t default_stride);
-typedef void (* UI_DRAWING_adjustNewImageCharacteristics_t) (jbyte image_format, uint32_t width, uint32_t height, uint32_t* data_size, uint32_t* data_alignment);
-typedef void (* UI_DRAWING_initializeNewImage_t) (MICROUI_Image* image);
-typedef void (* UI_DRAWING_freeImageResources_t) (MICROUI_Image* image);
-typedef DRAWING_Status (* UI_DRAWING_writePixel_t) (MICROUI_GraphicsContext* gc, jint x, jint y);
-typedef DRAWING_Status (* UI_DRAWING_drawLine_t) (MICROUI_GraphicsContext* gc, jint startX, jint startY, jint endX, jint endY);
-typedef DRAWING_Status (* UI_DRAWING_drawHorizontalLine_t) (MICROUI_GraphicsContext* gc, jint x1, jint x2, jint y);
-typedef DRAWING_Status (* UI_DRAWING_drawVerticalLine_t) (MICROUI_GraphicsContext* gc, jint x, jint y1, jint y2);
-typedef DRAWING_Status (* UI_DRAWING_drawRectangle_t) (MICROUI_GraphicsContext* gc, jint x1, jint y1, jint x2, jint y2);
-typedef DRAWING_Status (* UI_DRAWING_fillRectangle_t) (MICROUI_GraphicsContext* gc, jint x1, jint y1, jint x2, jint y2);
-typedef DRAWING_Status (* UI_DRAWING_drawRoundedRectangle_t) (MICROUI_GraphicsContext* gc, jint x, jint y, jint width, jint height, jint cornerEllipseWidth, jint cornerEllipseHeight);
-typedef DRAWING_Status (* UI_DRAWING_fillRoundedRectangle_t) (MICROUI_GraphicsContext* gc, jint x, jint y, jint width, jint height, jint cornerEllipseWidth, jint cornerEllipseHeight);
-typedef DRAWING_Status (* UI_DRAWING_drawCircleArc_t) (MICROUI_GraphicsContext* gc, jint x, jint y, jint diameter, jfloat startAngle, jfloat arcAngle);
-typedef DRAWING_Status (* UI_DRAWING_drawEllipseArc_t) (MICROUI_GraphicsContext* gc, jint x, jint y, jint width, jint height, jfloat startAngle, jfloat arcAngle);
-typedef DRAWING_Status (* UI_DRAWING_fillCircleArc_t) (MICROUI_GraphicsContext* gc, jint x, jint y, jint diameter, jfloat startAngle, jfloat arcAngle);
-typedef DRAWING_Status (* UI_DRAWING_fillEllipseArc_t) (MICROUI_GraphicsContext* gc, jint x, jint y, jint width, jint height, jfloat startAngle, jfloat arcAngle);
-typedef DRAWING_Status (* UI_DRAWING_drawEllipse_t) (MICROUI_GraphicsContext* gc, jint x, jint y, jint width, jint height);
-typedef DRAWING_Status (* UI_DRAWING_fillEllipse_t) (MICROUI_GraphicsContext* gc, jint x, jint y, jint width, jint height);
-typedef DRAWING_Status (* UI_DRAWING_drawCircle_t) (MICROUI_GraphicsContext* gc, jint x, jint y, jint diameter);
-typedef DRAWING_Status (* UI_DRAWING_fillCircle_t) (MICROUI_GraphicsContext* gc, jint x, jint y, jint diameter);
-typedef DRAWING_Status (* UI_DRAWING_drawImage_t) (MICROUI_GraphicsContext* gc, MICROUI_Image* img, jint regionX, jint regionY, jint width, jint height, jint x, jint y, jint alpha);
-typedef DRAWING_Status (* UI_DRAWING_copyImage_t) (MICROUI_GraphicsContext* gc, MICROUI_Image* img, jint regionX, jint regionY, jint width, jint height, jint x, jint y);
-typedef DRAWING_Status (* UI_DRAWING_drawRegion_t) (MICROUI_GraphicsContext* gc, jint regionX, jint regionY, jint width, jint height, jint x, jint y, jint alpha);
-typedef DRAWING_Status (* UI_DRAWING_drawThickFadedPoint_t) (MICROUI_GraphicsContext* gc, jint x, jint y, jint thickness, jint fade);
-typedef DRAWING_Status (* UI_DRAWING_drawThickFadedLine_t) (MICROUI_GraphicsContext* gc, jint startX, jint startY, jint endX, jint endY, jint thickness, jint fade, DRAWING_Cap startCap, DRAWING_Cap endCap);
-typedef DRAWING_Status (* UI_DRAWING_drawThickFadedCircle_t) (MICROUI_GraphicsContext* gc, jint x, jint y, jint diameter, jint thickness, jint fade);
-typedef DRAWING_Status (* UI_DRAWING_drawThickFadedCircleArc_t) (MICROUI_GraphicsContext* gc, jint x, jint y, jint diameter, jfloat startAngle, jfloat arcAngle, jint thickness, jint fade, DRAWING_Cap start, DRAWING_Cap end);
-typedef DRAWING_Status (* UI_DRAWING_drawThickFadedEllipse_t) (MICROUI_GraphicsContext* gc, jint x, jint y, jint width, jint height, jint thickness, jint fade);
-typedef DRAWING_Status (* UI_DRAWING_drawThickLine_t) (MICROUI_GraphicsContext* gc, jint startX, jint startY, jint endX, jint endY, jint thickness);
-typedef DRAWING_Status (* UI_DRAWING_drawThickCircle_t) (MICROUI_GraphicsContext* gc, jint x, jint y, jint diameter, jint thickness);
-typedef DRAWING_Status (* UI_DRAWING_drawThickEllipse_t) (MICROUI_GraphicsContext* gc, jint x, jint y, jint width, jint height, jint thickness);
-typedef DRAWING_Status (* UI_DRAWING_drawThickCircleArc_t) (MICROUI_GraphicsContext* gc, jint x, jint y, jint diameter, jfloat startAngle, jfloat arcAngle, jint thickness);
-typedef DRAWING_Status (* UI_DRAWING_drawFlippedImage_t) (MICROUI_GraphicsContext* gc, MICROUI_Image* img, jint regionX, jint regionY, jint width, jint height, jint x, jint y, DRAWING_Flip transformation, jint alpha);
-typedef DRAWING_Status (* UI_DRAWING_drawRotatedImageNearestNeighbor_t) (MICROUI_GraphicsContext* gc, MICROUI_Image* img, jint x, jint y, jint rotationX, jint rotationY, jfloat angle, jint alpha);
-typedef DRAWING_Status (* UI_DRAWING_drawRotatedImageBilinear_t) (MICROUI_GraphicsContext* gc, MICROUI_Image* img, jint x, jint y, jint rotationX, jint rotationY, jfloat angle, jint alpha);
-typedef DRAWING_Status (* UI_DRAWING_drawScaledImageNearestNeighbor_t) (MICROUI_GraphicsContext* gc, MICROUI_Image* img, jint x, jint y, jfloat factorX, jfloat factorY, jint alpha);
-typedef DRAWING_Status (* UI_DRAWING_drawScaledImageBilinear_t) (MICROUI_GraphicsContext* gc, MICROUI_Image* img, jint x, jint y, jfloat factorX, jfloat factorY, jint alpha);
+typedef uint32_t (* UI_DRAWING_getNewImageStrideInBytes_t) (jbyte image_format, uint32_t width, uint32_t height,
+                                                            uint32_t default_stride);
+typedef void (* UI_DRAWING_adjustNewImageCharacteristics_t) (jbyte image_format, uint32_t width, uint32_t height,
+                                                             uint32_t *data_size, uint32_t *data_alignment);
+typedef void (* UI_DRAWING_initializeNewImage_t) (MICROUI_Image *image);
+typedef void (* UI_DRAWING_freeImageResources_t) (MICROUI_Image *image);
+typedef DRAWING_Status (* UI_DRAWING_writePixel_t) (MICROUI_GraphicsContext *gc, jint x, jint y);
+typedef DRAWING_Status (* UI_DRAWING_drawLine_t) (MICROUI_GraphicsContext *gc, jint startX, jint startY, jint endX,
+                                                  jint endY);
+typedef DRAWING_Status (* UI_DRAWING_drawHorizontalLine_t) (MICROUI_GraphicsContext *gc, jint x1, jint x2, jint y);
+typedef DRAWING_Status (* UI_DRAWING_drawVerticalLine_t) (MICROUI_GraphicsContext *gc, jint x, jint y1, jint y2);
+typedef DRAWING_Status (* UI_DRAWING_drawRectangle_t) (MICROUI_GraphicsContext *gc, jint x1, jint y1, jint x2, jint y2);
+typedef DRAWING_Status (* UI_DRAWING_fillRectangle_t) (MICROUI_GraphicsContext *gc, jint x1, jint y1, jint x2, jint y2);
+typedef DRAWING_Status (* UI_DRAWING_drawRoundedRectangle_t) (MICROUI_GraphicsContext *gc, jint x, jint y, jint width,
+                                                              jint height, jint cornerEllipseWidth,
+                                                              jint cornerEllipseHeight);
+typedef DRAWING_Status (* UI_DRAWING_fillRoundedRectangle_t) (MICROUI_GraphicsContext *gc, jint x, jint y, jint width,
+                                                              jint height, jint cornerEllipseWidth,
+                                                              jint cornerEllipseHeight);
+typedef DRAWING_Status (* UI_DRAWING_drawCircleArc_t) (MICROUI_GraphicsContext *gc, jint x, jint y, jint diameter,
+                                                       jfloat startAngle, jfloat arcAngle);
+typedef DRAWING_Status (* UI_DRAWING_drawEllipseArc_t) (MICROUI_GraphicsContext *gc, jint x, jint y, jint width,
+                                                        jint height, jfloat startAngle, jfloat arcAngle);
+typedef DRAWING_Status (* UI_DRAWING_fillCircleArc_t) (MICROUI_GraphicsContext *gc, jint x, jint y, jint diameter,
+                                                       jfloat startAngle, jfloat arcAngle);
+typedef DRAWING_Status (* UI_DRAWING_fillEllipseArc_t) (MICROUI_GraphicsContext *gc, jint x, jint y, jint width,
+                                                        jint height, jfloat startAngle, jfloat arcAngle);
+typedef DRAWING_Status (* UI_DRAWING_drawEllipse_t) (MICROUI_GraphicsContext *gc, jint x, jint y, jint width,
+                                                     jint height);
+typedef DRAWING_Status (* UI_DRAWING_fillEllipse_t) (MICROUI_GraphicsContext *gc, jint x, jint y, jint width,
+                                                     jint height);
+typedef DRAWING_Status (* UI_DRAWING_drawCircle_t) (MICROUI_GraphicsContext *gc, jint x, jint y, jint diameter);
+typedef DRAWING_Status (* UI_DRAWING_fillCircle_t) (MICROUI_GraphicsContext *gc, jint x, jint y, jint diameter);
+typedef DRAWING_Status (* UI_DRAWING_drawImage_t) (MICROUI_GraphicsContext *gc, MICROUI_Image *img, jint regionX,
+                                                   jint regionY, jint width, jint height, jint x, jint y, jint alpha);
+typedef DRAWING_Status (* UI_DRAWING_copyImage_t) (MICROUI_GraphicsContext *gc, MICROUI_Image *img, jint regionX,
+                                                   jint regionY, jint width, jint height, jint x, jint y);
+typedef DRAWING_Status (* UI_DRAWING_drawRegion_t) (MICROUI_GraphicsContext *gc, jint regionX, jint regionY, jint width,
+                                                    jint height, jint x, jint y, jint alpha);
+typedef DRAWING_Status (* UI_DRAWING_drawThickFadedPoint_t) (MICROUI_GraphicsContext *gc, jint x, jint y,
+                                                             jint thickness, jint fade);
+typedef DRAWING_Status (* UI_DRAWING_drawThickFadedLine_t) (MICROUI_GraphicsContext *gc, jint startX, jint startY,
+                                                            jint endX, jint endY, jint thickness, jint fade,
+                                                            DRAWING_Cap startCap, DRAWING_Cap endCap);
+typedef DRAWING_Status (* UI_DRAWING_drawThickFadedCircle_t) (MICROUI_GraphicsContext *gc, jint x, jint y,
+                                                              jint diameter, jint thickness, jint fade);
+typedef DRAWING_Status (* UI_DRAWING_drawThickFadedCircleArc_t) (MICROUI_GraphicsContext *gc, jint x, jint y,
+                                                                 jint diameter, jfloat startAngle, jfloat arcAngle,
+                                                                 jint thickness, jint fade, DRAWING_Cap start,
+                                                                 DRAWING_Cap end);
+typedef DRAWING_Status (* UI_DRAWING_drawThickFadedEllipse_t) (MICROUI_GraphicsContext *gc, jint x, jint y, jint width,
+                                                               jint height, jint thickness, jint fade);
+typedef DRAWING_Status (* UI_DRAWING_drawThickLine_t) (MICROUI_GraphicsContext *gc, jint startX, jint startY, jint endX,
+                                                       jint endY, jint thickness);
+typedef DRAWING_Status (* UI_DRAWING_drawThickCircle_t) (MICROUI_GraphicsContext *gc, jint x, jint y, jint diameter,
+                                                         jint thickness);
+typedef DRAWING_Status (* UI_DRAWING_drawThickEllipse_t) (MICROUI_GraphicsContext *gc, jint x, jint y, jint width,
+                                                          jint height, jint thickness);
+typedef DRAWING_Status (* UI_DRAWING_drawThickCircleArc_t) (MICROUI_GraphicsContext *gc, jint x, jint y, jint diameter,
+                                                            jfloat startAngle, jfloat arcAngle, jint thickness);
+typedef DRAWING_Status (* UI_DRAWING_drawFlippedImage_t) (MICROUI_GraphicsContext *gc, MICROUI_Image *img, jint regionX,
+                                                          jint regionY, jint width, jint height, jint x, jint y,
+                                                          DRAWING_Flip transformation, jint alpha);
+typedef DRAWING_Status (* UI_DRAWING_drawRotatedImageNearestNeighbor_t) (MICROUI_GraphicsContext *gc,
+                                                                         MICROUI_Image *img, jint x, jint y,
+                                                                         jint rotationX, jint rotationY, jfloat angle,
+                                                                         jint alpha);
+typedef DRAWING_Status (* UI_DRAWING_drawRotatedImageBilinear_t) (MICROUI_GraphicsContext *gc, MICROUI_Image *img,
+                                                                  jint x, jint y, jint rotationX, jint rotationY,
+                                                                  jfloat angle, jint alpha);
+typedef DRAWING_Status (* UI_DRAWING_drawScaledImageNearestNeighbor_t) (MICROUI_GraphicsContext *gc, MICROUI_Image *img,
+                                                                        jint x, jint y, jfloat factorX, jfloat factorY,
+                                                                        jint alpha);
+typedef DRAWING_Status (* UI_DRAWING_drawScaledImageBilinear_t) (MICROUI_GraphicsContext *gc, MICROUI_Image *img,
+                                                                 jint x, jint y, jfloat factorX, jfloat factorY,
+                                                                 jint alpha);
 
 #endif // #if defined(LLUI_GC_SUPPORTED_FORMATS) && (LLUI_GC_SUPPORTED_FORMATS > 1)
 
@@ -656,25 +789,27 @@ int32_t LLUI_DISPLAY_IMPL_getDrawerIdentifier(jbyte image_format) {
 }
 
 // See the header file for the function documentation
-uint32_t LLUI_DISPLAY_IMPL_getNewImageStrideInBytes(jbyte image_format, uint32_t width, uint32_t height, uint32_t default_stride) {
+uint32_t LLUI_DISPLAY_IMPL_getNewImageStrideInBytes(jbyte image_format, uint32_t width, uint32_t height,
+                                                    uint32_t default_stride) {
 	// just make an indirection (useful for multi destination formats)
 	return UI_DRAWING_getNewImageStrideInBytes(image_format, width, height, default_stride);
 }
 
 // See the header file for the function documentation
-void LLUI_DISPLAY_IMPL_adjustNewImageCharacteristics(jbyte image_format, uint32_t width, uint32_t height, uint32_t* data_size, uint32_t* data_alignment) {
+void LLUI_DISPLAY_IMPL_adjustNewImageCharacteristics(jbyte image_format, uint32_t width, uint32_t height,
+                                                     uint32_t *data_size, uint32_t *data_alignment) {
 	// just make an indirection (useful for multi destination formats)
 	UI_DRAWING_adjustNewImageCharacteristics(image_format, width, height, data_size, data_alignment);
 }
 
 // See the header file for the function documentation
-void LLUI_DISPLAY_IMPL_initializeNewImage(MICROUI_Image* image) {
+void LLUI_DISPLAY_IMPL_initializeNewImage(MICROUI_Image *image) {
 	// just make an indirection (useful for multi destination formats)
 	UI_DRAWING_initializeNewImage(image);
 }
 
 // See the header file for the function documentation
-void LLUI_DISPLAY_IMPL_freeImageResources(MICROUI_Image* image) {
+void LLUI_DISPLAY_IMPL_freeImageResources(MICROUI_Image *image) {
 	// just make an indirection (useful for multi destination formats)
 	UI_DRAWING_freeImageResources(image);
 }
@@ -692,7 +827,6 @@ void LLUI_DISPLAY_IMPL_freeImageResources(MICROUI_Image* image) {
  */
 
 int32_t LLUI_DISPLAY_IMPL_getDrawerIdentifier(jbyte image_format) {
-
 	int32_t index;
 
 	if (LLUI_DISPLAY_isDisplayFormat(image_format)) {
@@ -703,8 +837,7 @@ int32_t LLUI_DISPLAY_IMPL_getDrawerIdentifier(jbyte image_format) {
 	} else if (UI_DRAWING_is_drawer_2(image_format)) {
 		index = 2;
 #endif
-	}
-	else {
+	} else {
 		// unknown format
 		index = -1;
 	}
@@ -730,7 +863,8 @@ int32_t LLUI_DISPLAY_IMPL_getDrawerIdentifier(jbyte image_format) {
  * -	In the case a drawer is available for this new immutable image, this function redirects
  * 		to the drawer.
  */
-uint32_t LLUI_DISPLAY_IMPL_getNewImageStrideInBytes(jbyte image_format, uint32_t width, uint32_t height, uint32_t default_stride) {
+uint32_t LLUI_DISPLAY_IMPL_getNewImageStrideInBytes(jbyte image_format, uint32_t width, uint32_t height,
+                                                    uint32_t default_stride) {
 	int32_t drawer = LLUI_DISPLAY_IMPL_getDrawerIdentifier(image_format);
 	drawer = (drawer >= 0) ? drawer : 0;
 	return (*UI_DRAWER_getNewImageStrideInBytes[drawer])(image_format, width, height, default_stride);
@@ -738,7 +872,8 @@ uint32_t LLUI_DISPLAY_IMPL_getNewImageStrideInBytes(jbyte image_format, uint32_t
 
 // See the header file foar the function documentation and implementation of
 // LLUI_DISPLAY_IMPL_getNewImageStrideInBytes
-void LLUI_DISPLAY_IMPL_adjustNewImageCharacteristics(jbyte image_format, uint32_t width, uint32_t height, uint32_t* data_size, uint32_t* data_alignment) {
+void LLUI_DISPLAY_IMPL_adjustNewImageCharacteristics(jbyte image_format, uint32_t width, uint32_t height,
+                                                     uint32_t *data_size, uint32_t *data_alignment) {
 	int32_t drawer = LLUI_DISPLAY_IMPL_getDrawerIdentifier(image_format);
 	drawer = (drawer >= 0) ? drawer : 0;
 	(*UI_DRAWER_adjustNewImageCharacteristics[drawer])(image_format, width, height, data_size, data_alignment);
@@ -746,7 +881,7 @@ void LLUI_DISPLAY_IMPL_adjustNewImageCharacteristics(jbyte image_format, uint32_
 
 // See the header file for the function documentation and implementation of
 // LLUI_DISPLAY_IMPL_getNewImageStrideInBytes
-void LLUI_DISPLAY_IMPL_initializeNewImage(MICROUI_Image* image) {
+void LLUI_DISPLAY_IMPL_initializeNewImage(MICROUI_Image *image) {
 	int32_t drawer = LLUI_DISPLAY_IMPL_getDrawerIdentifier(image->format);
 	drawer = (drawer >= 0) ? drawer : 0;
 	(*UI_DRAWER_initializeNewImage[drawer])(image);
@@ -754,13 +889,13 @@ void LLUI_DISPLAY_IMPL_initializeNewImage(MICROUI_Image* image) {
 
 // See the header file for the function documentation and implementation of
 // LLUI_DISPLAY_IMPL_getNewImageStrideInBytes
-void LLUI_DISPLAY_IMPL_freeImageResources(MICROUI_Image* image) {
+void LLUI_DISPLAY_IMPL_freeImageResources(MICROUI_Image *image) {
 	int32_t drawer = LLUI_DISPLAY_IMPL_getDrawerIdentifier(image->format);
 	drawer = (drawer >= 0) ? drawer : 0;
 	(*UI_DRAWER_freeImageResources[drawer])(image);
 }
 
-#endif	 // #if !defined(LLUI_GC_SUPPORTED_FORMATS) || (LLUI_GC_SUPPORTED_FORMATS <= 1)
+#endif // #if !defined(LLUI_GC_SUPPORTED_FORMATS) || (LLUI_GC_SUPPORTED_FORMATS <= 1)
 
 // --------------------------------------------------------------------------------
 // ui_drawing.h functions
@@ -768,7 +903,8 @@ void LLUI_DISPLAY_IMPL_freeImageResources(MICROUI_Image* image) {
 // --------------------------------------------------------------------------------
 
 // See the header file for the function documentation
-BSP_DECLARE_WEAK_FCNT uint32_t UI_DRAWING_getNewImageStrideInBytes(jbyte image_format, uint32_t width, uint32_t height, uint32_t default_stride) {
+BSP_DECLARE_WEAK_FCNT uint32_t UI_DRAWING_getNewImageStrideInBytes(jbyte image_format, uint32_t width, uint32_t height,
+                                                                   uint32_t default_stride) {
 	(void)image_format;
 	(void)width;
 	(void)height;
@@ -777,7 +913,8 @@ BSP_DECLARE_WEAK_FCNT uint32_t UI_DRAWING_getNewImageStrideInBytes(jbyte image_f
 }
 
 // See the header file for the function documentation
-BSP_DECLARE_WEAK_FCNT void UI_DRAWING_adjustNewImageCharacteristics(jbyte image_format, uint32_t width, uint32_t height, uint32_t* data_size, uint32_t* data_alignment){
+BSP_DECLARE_WEAK_FCNT void UI_DRAWING_adjustNewImageCharacteristics(jbyte image_format, uint32_t width, uint32_t height,
+                                                                    uint32_t *data_size, uint32_t *data_alignment) {
 	(void)image_format;
 	(void)width;
 	(void)height;
@@ -787,13 +924,13 @@ BSP_DECLARE_WEAK_FCNT void UI_DRAWING_adjustNewImageCharacteristics(jbyte image_
 }
 
 // See the header file for the function documentation
-BSP_DECLARE_WEAK_FCNT void UI_DRAWING_initializeNewImage(MICROUI_Image* image){
+BSP_DECLARE_WEAK_FCNT void UI_DRAWING_initializeNewImage(MICROUI_Image *image) {
 	(void)image;
 	// nothing to initialize by default
 }
 
 // See the header file for the function documentation
-BSP_DECLARE_WEAK_FCNT void UI_DRAWING_freeImageResources(MICROUI_Image* image){
+BSP_DECLARE_WEAK_FCNT void UI_DRAWING_freeImageResources(MICROUI_Image *image) {
 	(void)image;
 	// nothing to initialize by default
 }
@@ -804,87 +941,112 @@ BSP_DECLARE_WEAK_FCNT void UI_DRAWING_freeImageResources(MICROUI_Image* image){
 // --------------------------------------------------------------------------------
 
 // See the header file for the function documentation
-BSP_DECLARE_WEAK_FCNT DRAWING_Status UI_DRAWING_DEFAULT_writePixel(MICROUI_GraphicsContext* gc, jint x, jint y){
+BSP_DECLARE_WEAK_FCNT DRAWING_Status UI_DRAWING_DEFAULT_writePixel(MICROUI_GraphicsContext *gc, jint x, jint y) {
 	return UI_DRAWING_SOFT_writePixel(gc, x, y);
 }
 
 // See the header file for the function documentation
-BSP_DECLARE_WEAK_FCNT DRAWING_Status UI_DRAWING_DEFAULT_drawLine(MICROUI_GraphicsContext* gc, jint startX, jint startY, jint endX, jint endY){
+BSP_DECLARE_WEAK_FCNT DRAWING_Status UI_DRAWING_DEFAULT_drawLine(MICROUI_GraphicsContext *gc, jint startX, jint startY,
+                                                                 jint endX, jint endY) {
 	return UI_DRAWING_SOFT_drawLine(gc, startX, startY, endX, endY);
 }
 
 // See the header file for the function documentation
-BSP_DECLARE_WEAK_FCNT DRAWING_Status UI_DRAWING_DEFAULT_drawHorizontalLine(MICROUI_GraphicsContext* gc, jint x1, jint x2, jint y){
+BSP_DECLARE_WEAK_FCNT DRAWING_Status UI_DRAWING_DEFAULT_drawHorizontalLine(MICROUI_GraphicsContext *gc, jint x1,
+                                                                           jint x2, jint y) {
 	return UI_DRAWING_SOFT_drawHorizontalLine(gc, x1, x2, y);
 }
 
 // See the header file for the function documentation
-BSP_DECLARE_WEAK_FCNT DRAWING_Status UI_DRAWING_DEFAULT_drawVerticalLine(MICROUI_GraphicsContext* gc, jint x, jint y1, jint y2){
+BSP_DECLARE_WEAK_FCNT DRAWING_Status UI_DRAWING_DEFAULT_drawVerticalLine(MICROUI_GraphicsContext *gc, jint x, jint y1,
+                                                                         jint y2) {
 	return UI_DRAWING_SOFT_drawVerticalLine(gc, x, y1, y2);
 }
 
 // See the header file for the function documentation
-BSP_DECLARE_WEAK_FCNT DRAWING_Status UI_DRAWING_DEFAULT_drawRectangle(MICROUI_GraphicsContext* gc, jint x1, jint y1, jint x2, jint y2){
+BSP_DECLARE_WEAK_FCNT DRAWING_Status UI_DRAWING_DEFAULT_drawRectangle(MICROUI_GraphicsContext *gc, jint x1, jint y1,
+                                                                      jint x2, jint y2) {
 	return UI_DRAWING_SOFT_drawRectangle(gc, x1, y1, x2, y2);
 }
 
 // See the header file for the function documentation
-BSP_DECLARE_WEAK_FCNT DRAWING_Status UI_DRAWING_DEFAULT_fillRectangle(MICROUI_GraphicsContext* gc, jint x1, jint y1, jint x2, jint y2){
+BSP_DECLARE_WEAK_FCNT DRAWING_Status UI_DRAWING_DEFAULT_fillRectangle(MICROUI_GraphicsContext *gc, jint x1, jint y1,
+                                                                      jint x2, jint y2) {
 	return UI_DRAWING_SOFT_fillRectangle(gc, x1, y1, x2, y2);
 }
 
 // See the header file for the function documentation
-BSP_DECLARE_WEAK_FCNT DRAWING_Status UI_DRAWING_DEFAULT_drawRoundedRectangle(MICROUI_GraphicsContext* gc, jint x, jint y, jint width, jint height, jint cornerEllipseWidth, jint cornerEllipseHeight){
+BSP_DECLARE_WEAK_FCNT DRAWING_Status UI_DRAWING_DEFAULT_drawRoundedRectangle(MICROUI_GraphicsContext *gc, jint x,
+                                                                             jint y, jint width, jint height,
+                                                                             jint cornerEllipseWidth,
+                                                                             jint cornerEllipseHeight) {
 	return UI_DRAWING_SOFT_drawRoundedRectangle(gc, x, y, width, height, cornerEllipseWidth, cornerEllipseHeight);
 }
 
 // See the header file for the function documentation
-BSP_DECLARE_WEAK_FCNT DRAWING_Status UI_DRAWING_DEFAULT_fillRoundedRectangle(MICROUI_GraphicsContext* gc, jint x, jint y, jint width, jint height, jint cornerEllipseWidth, jint cornerEllipseHeight){
+BSP_DECLARE_WEAK_FCNT DRAWING_Status UI_DRAWING_DEFAULT_fillRoundedRectangle(MICROUI_GraphicsContext *gc, jint x,
+                                                                             jint y, jint width, jint height,
+                                                                             jint cornerEllipseWidth,
+                                                                             jint cornerEllipseHeight) {
 	return UI_DRAWING_SOFT_fillRoundedRectangle(gc, x, y, width, height, cornerEllipseWidth, cornerEllipseHeight);
 }
 
 // See the header file for the function documentation
-BSP_DECLARE_WEAK_FCNT DRAWING_Status UI_DRAWING_DEFAULT_drawCircleArc(MICROUI_GraphicsContext* gc, jint x, jint y, jint diameter, jfloat startAngle, jfloat arcAngle){
+BSP_DECLARE_WEAK_FCNT DRAWING_Status UI_DRAWING_DEFAULT_drawCircleArc(MICROUI_GraphicsContext *gc, jint x, jint y,
+                                                                      jint diameter, jfloat startAngle,
+                                                                      jfloat arcAngle) {
 	return UI_DRAWING_SOFT_drawCircleArc(gc, x, y, diameter, startAngle, arcAngle);
 }
 
 // See the header file for the function documentation
-BSP_DECLARE_WEAK_FCNT DRAWING_Status UI_DRAWING_DEFAULT_drawEllipseArc(MICROUI_GraphicsContext* gc, jint x, jint y, jint width, jint height, jfloat startAngle, jfloat arcAngle){
+BSP_DECLARE_WEAK_FCNT DRAWING_Status UI_DRAWING_DEFAULT_drawEllipseArc(MICROUI_GraphicsContext *gc, jint x, jint y,
+                                                                       jint width, jint height, jfloat startAngle,
+                                                                       jfloat arcAngle) {
 	return UI_DRAWING_SOFT_drawEllipseArc(gc, x, y, width, height, startAngle, arcAngle);
 }
 
 // See the header file for the function documentation
-BSP_DECLARE_WEAK_FCNT DRAWING_Status UI_DRAWING_DEFAULT_fillCircleArc(MICROUI_GraphicsContext* gc, jint x, jint y, jint diameter, jfloat startAngle, jfloat arcAngle){
+BSP_DECLARE_WEAK_FCNT DRAWING_Status UI_DRAWING_DEFAULT_fillCircleArc(MICROUI_GraphicsContext *gc, jint x, jint y,
+                                                                      jint diameter, jfloat startAngle,
+                                                                      jfloat arcAngle) {
 	return UI_DRAWING_SOFT_fillCircleArc(gc, x, y, diameter, startAngle, arcAngle);
 }
 
 // See the header file for the function documentation
-BSP_DECLARE_WEAK_FCNT DRAWING_Status UI_DRAWING_DEFAULT_fillEllipseArc(MICROUI_GraphicsContext* gc, jint x, jint y, jint width, jint height, jfloat startAngle, jfloat arcAngle){
+BSP_DECLARE_WEAK_FCNT DRAWING_Status UI_DRAWING_DEFAULT_fillEllipseArc(MICROUI_GraphicsContext *gc, jint x, jint y,
+                                                                       jint width, jint height, jfloat startAngle,
+                                                                       jfloat arcAngle) {
 	return UI_DRAWING_SOFT_fillEllipseArc(gc, x, y, width, height, startAngle, arcAngle);
 }
 
 // See the header file for the function documentation
-BSP_DECLARE_WEAK_FCNT DRAWING_Status UI_DRAWING_DEFAULT_drawEllipse(MICROUI_GraphicsContext* gc, jint x, jint y, jint width, jint height){
+BSP_DECLARE_WEAK_FCNT DRAWING_Status UI_DRAWING_DEFAULT_drawEllipse(MICROUI_GraphicsContext *gc, jint x, jint y,
+                                                                    jint width, jint height) {
 	return UI_DRAWING_SOFT_drawEllipse(gc, x, y, width, height);
 }
 
 // See the header file for the function documentation
-BSP_DECLARE_WEAK_FCNT DRAWING_Status UI_DRAWING_DEFAULT_fillEllipse(MICROUI_GraphicsContext* gc, jint x, jint y, jint width, jint height){
+BSP_DECLARE_WEAK_FCNT DRAWING_Status UI_DRAWING_DEFAULT_fillEllipse(MICROUI_GraphicsContext *gc, jint x, jint y,
+                                                                    jint width, jint height) {
 	return UI_DRAWING_SOFT_fillEllipse(gc, x, y, width, height);
 }
 
 // See the header file for the function documentation
-BSP_DECLARE_WEAK_FCNT DRAWING_Status UI_DRAWING_DEFAULT_drawCircle(MICROUI_GraphicsContext* gc, jint x, jint y, jint diameter){
+BSP_DECLARE_WEAK_FCNT DRAWING_Status UI_DRAWING_DEFAULT_drawCircle(MICROUI_GraphicsContext *gc, jint x, jint y,
+                                                                   jint diameter) {
 	return UI_DRAWING_SOFT_drawCircle(gc, x, y, diameter);
 }
 
 // See the header file for the function documentation
-BSP_DECLARE_WEAK_FCNT DRAWING_Status UI_DRAWING_DEFAULT_fillCircle(MICROUI_GraphicsContext* gc, jint x, jint y, jint diameter){
+BSP_DECLARE_WEAK_FCNT DRAWING_Status UI_DRAWING_DEFAULT_fillCircle(MICROUI_GraphicsContext *gc, jint x, jint y,
+                                                                   jint diameter) {
 	return UI_DRAWING_SOFT_fillCircle(gc, x, y, diameter);
 }
 
 // See the header file for the function documentation
-BSP_DECLARE_WEAK_FCNT DRAWING_Status UI_DRAWING_DEFAULT_drawImage(MICROUI_GraphicsContext* gc, MICROUI_Image* img, jint regionX, jint regionY, jint width, jint height, jint x, jint y, jint alpha){
+BSP_DECLARE_WEAK_FCNT DRAWING_Status UI_DRAWING_DEFAULT_drawImage(MICROUI_GraphicsContext *gc, MICROUI_Image *img,
+                                                                  jint regionX, jint regionY, jint width, jint height,
+                                                                  jint x, jint y, jint alpha) {
 #if !defined(LLUI_IMAGE_CUSTOM_FORMATS)
 	return UI_DRAWING_SOFT_drawImage(gc, img, regionX, regionY, width, height, x, y, alpha);
 #else
@@ -893,7 +1055,9 @@ BSP_DECLARE_WEAK_FCNT DRAWING_Status UI_DRAWING_DEFAULT_drawImage(MICROUI_Graphi
 }
 
 // See the header file for the function documentation
-BSP_DECLARE_WEAK_FCNT DRAWING_Status UI_DRAWING_DEFAULT_copyImage(MICROUI_GraphicsContext* gc, MICROUI_Image* img, jint regionX, jint regionY, jint width, jint height, jint x, jint y){
+BSP_DECLARE_WEAK_FCNT DRAWING_Status UI_DRAWING_DEFAULT_copyImage(MICROUI_GraphicsContext *gc, MICROUI_Image *img,
+                                                                  jint regionX, jint regionY, jint width, jint height,
+                                                                  jint x, jint y) {
 #if !defined(LLUI_IMAGE_CUSTOM_FORMATS)
 	return UI_DRAWING_SOFT_copyImage(gc, img, regionX, regionY, width, height, x, y);
 #else
@@ -902,7 +1066,9 @@ BSP_DECLARE_WEAK_FCNT DRAWING_Status UI_DRAWING_DEFAULT_copyImage(MICROUI_Graphi
 }
 
 // See the header file for the function documentation
-BSP_DECLARE_WEAK_FCNT DRAWING_Status UI_DRAWING_DEFAULT_drawRegion(MICROUI_GraphicsContext* gc, jint regionX, jint regionY, jint width, jint height, jint x, jint y, jint alpha){
+BSP_DECLARE_WEAK_FCNT DRAWING_Status UI_DRAWING_DEFAULT_drawRegion(MICROUI_GraphicsContext *gc, jint regionX,
+                                                                   jint regionY, jint width, jint height, jint x,
+                                                                   jint y, jint alpha) {
 #if !defined(LLUI_IMAGE_CUSTOM_FORMATS)
 	return UI_DRAWING_SOFT_drawRegion(gc, regionX, regionY, width, height, x, y, alpha);
 #else
@@ -911,52 +1077,74 @@ BSP_DECLARE_WEAK_FCNT DRAWING_Status UI_DRAWING_DEFAULT_drawRegion(MICROUI_Graph
 }
 
 // See the header file for the function documentation
-BSP_DECLARE_WEAK_FCNT DRAWING_Status UI_DRAWING_DEFAULT_drawThickFadedPoint(MICROUI_GraphicsContext* gc, jint x, jint y, jint thickness, jint fade){
+BSP_DECLARE_WEAK_FCNT DRAWING_Status UI_DRAWING_DEFAULT_drawThickFadedPoint(MICROUI_GraphicsContext *gc, jint x, jint y,
+                                                                            jint thickness, jint fade) {
 	return DW_DRAWING_SOFT_drawThickFadedPoint(gc, x, y, thickness, fade);
 }
 
 // See the header file for the function documentation
-BSP_DECLARE_WEAK_FCNT DRAWING_Status UI_DRAWING_DEFAULT_drawThickFadedLine(MICROUI_GraphicsContext* gc, jint startX, jint startY, jint endX, jint endY, jint thickness, jint fade, DRAWING_Cap startCap, DRAWING_Cap endCap){
+BSP_DECLARE_WEAK_FCNT DRAWING_Status UI_DRAWING_DEFAULT_drawThickFadedLine(MICROUI_GraphicsContext *gc, jint startX,
+                                                                           jint startY, jint endX, jint endY,
+                                                                           jint thickness, jint fade,
+                                                                           DRAWING_Cap startCap, DRAWING_Cap endCap) {
 	return DW_DRAWING_SOFT_drawThickFadedLine(gc, startX, startY, endX, endY, thickness, fade, startCap, endCap);
 }
 
 // See the header file for the function documentation
-BSP_DECLARE_WEAK_FCNT DRAWING_Status UI_DRAWING_DEFAULT_drawThickFadedCircle(MICROUI_GraphicsContext* gc, jint x, jint y, jint diameter, jint thickness, jint fade){
+BSP_DECLARE_WEAK_FCNT DRAWING_Status UI_DRAWING_DEFAULT_drawThickFadedCircle(MICROUI_GraphicsContext *gc, jint x,
+                                                                             jint y, jint diameter, jint thickness,
+                                                                             jint fade) {
 	return DW_DRAWING_SOFT_drawThickFadedCircle(gc, x, y, diameter, thickness, fade);
 }
 
 // See the header file for the function documentation
-BSP_DECLARE_WEAK_FCNT DRAWING_Status UI_DRAWING_DEFAULT_drawThickFadedCircleArc(MICROUI_GraphicsContext* gc, jint x, jint y, jint diameter, jfloat startAngle, jfloat arcAngle, jint thickness, jint fade, DRAWING_Cap start, DRAWING_Cap end){
-	return DW_DRAWING_SOFT_drawThickFadedCircleArc(gc, x, y, diameter, startAngle, arcAngle, thickness, fade, start, end);
+BSP_DECLARE_WEAK_FCNT DRAWING_Status UI_DRAWING_DEFAULT_drawThickFadedCircleArc(MICROUI_GraphicsContext *gc, jint x,
+                                                                                jint y, jint diameter,
+                                                                                jfloat startAngle, jfloat arcAngle,
+                                                                                jint thickness, jint fade,
+                                                                                DRAWING_Cap start, DRAWING_Cap end) {
+	return DW_DRAWING_SOFT_drawThickFadedCircleArc(gc, x, y, diameter, startAngle, arcAngle, thickness, fade, start,
+	                                               end);
 }
 
 // See the header file for the function documentation
-BSP_DECLARE_WEAK_FCNT DRAWING_Status UI_DRAWING_DEFAULT_drawThickFadedEllipse(MICROUI_GraphicsContext* gc, jint x, jint y, jint width, jint height, jint thickness, jint fade){
+BSP_DECLARE_WEAK_FCNT DRAWING_Status UI_DRAWING_DEFAULT_drawThickFadedEllipse(MICROUI_GraphicsContext *gc, jint x,
+                                                                              jint y, jint width, jint height,
+                                                                              jint thickness, jint fade) {
 	return DW_DRAWING_SOFT_drawThickFadedEllipse(gc, x, y, width, height, thickness, fade);
 }
 
 // See the header file for the function documentation
-BSP_DECLARE_WEAK_FCNT DRAWING_Status UI_DRAWING_DEFAULT_drawThickLine(MICROUI_GraphicsContext* gc, jint startX, jint startY, jint endX, jint endY, jint thickness){
+BSP_DECLARE_WEAK_FCNT DRAWING_Status UI_DRAWING_DEFAULT_drawThickLine(MICROUI_GraphicsContext *gc, jint startX,
+                                                                      jint startY, jint endX, jint endY,
+                                                                      jint thickness) {
 	return DW_DRAWING_SOFT_drawThickLine(gc, startX, startY, endX, endY, thickness);
 }
 
 // See the header file for the function documentation
-BSP_DECLARE_WEAK_FCNT DRAWING_Status UI_DRAWING_DEFAULT_drawThickCircle(MICROUI_GraphicsContext* gc, jint x, jint y, jint diameter, jint thickness){
+BSP_DECLARE_WEAK_FCNT DRAWING_Status UI_DRAWING_DEFAULT_drawThickCircle(MICROUI_GraphicsContext *gc, jint x, jint y,
+                                                                        jint diameter, jint thickness) {
 	return DW_DRAWING_SOFT_drawThickCircle(gc, x, y, diameter, thickness);
 }
 
 // See the header file for the function documentation
-BSP_DECLARE_WEAK_FCNT DRAWING_Status UI_DRAWING_DEFAULT_drawThickEllipse(MICROUI_GraphicsContext* gc, jint x, jint y, jint width, jint height, jint thickness){
+BSP_DECLARE_WEAK_FCNT DRAWING_Status UI_DRAWING_DEFAULT_drawThickEllipse(MICROUI_GraphicsContext *gc, jint x, jint y,
+                                                                         jint width, jint height, jint thickness) {
 	return DW_DRAWING_SOFT_drawThickEllipse(gc, x, y, width, height, thickness);
 }
 
 // See the header file for the function documentation
-BSP_DECLARE_WEAK_FCNT DRAWING_Status UI_DRAWING_DEFAULT_drawThickCircleArc(MICROUI_GraphicsContext* gc, jint x, jint y, jint diameter, jfloat startAngle, jfloat arcAngle, jint thickness){
+BSP_DECLARE_WEAK_FCNT DRAWING_Status UI_DRAWING_DEFAULT_drawThickCircleArc(MICROUI_GraphicsContext *gc, jint x, jint y,
+                                                                           jint diameter, jfloat startAngle,
+                                                                           jfloat arcAngle, jint thickness) {
 	return DW_DRAWING_SOFT_drawThickCircleArc(gc, x, y, diameter, startAngle, arcAngle, thickness);
 }
 
 // See the header file for the function documentation
-BSP_DECLARE_WEAK_FCNT DRAWING_Status UI_DRAWING_DEFAULT_drawFlippedImage(MICROUI_GraphicsContext* gc, MICROUI_Image* img, jint regionX, jint regionY, jint width, jint height, jint x, jint y, DRAWING_Flip transformation, jint alpha){
+BSP_DECLARE_WEAK_FCNT DRAWING_Status UI_DRAWING_DEFAULT_drawFlippedImage(MICROUI_GraphicsContext *gc,
+                                                                         MICROUI_Image *img, jint regionX, jint regionY,
+                                                                         jint width, jint height, jint x, jint y,
+                                                                         DRAWING_Flip transformation, jint alpha) {
 #if !defined(LLUI_IMAGE_CUSTOM_FORMATS)
 	return DW_DRAWING_SOFT_drawFlippedImage(gc, img, regionX, regionY, width, height, x, y, transformation, alpha);
 #else
@@ -965,7 +1153,11 @@ BSP_DECLARE_WEAK_FCNT DRAWING_Status UI_DRAWING_DEFAULT_drawFlippedImage(MICROUI
 }
 
 // See the header file for the function documentation
-BSP_DECLARE_WEAK_FCNT DRAWING_Status UI_DRAWING_DEFAULT_drawRotatedImageNearestNeighbor(MICROUI_GraphicsContext* gc, MICROUI_Image* img, jint x, jint y, jint rotationX, jint rotationY, jfloat angle, jint alpha){
+BSP_DECLARE_WEAK_FCNT DRAWING_Status UI_DRAWING_DEFAULT_drawRotatedImageNearestNeighbor(MICROUI_GraphicsContext *gc,
+                                                                                        MICROUI_Image *img, jint x,
+                                                                                        jint y, jint rotationX,
+                                                                                        jint rotationY, jfloat angle,
+                                                                                        jint alpha) {
 #if !defined(LLUI_IMAGE_CUSTOM_FORMATS)
 	return DW_DRAWING_SOFT_drawRotatedImageNearestNeighbor(gc, img, x, y, rotationX, rotationY, angle, alpha);
 #else
@@ -974,7 +1166,10 @@ BSP_DECLARE_WEAK_FCNT DRAWING_Status UI_DRAWING_DEFAULT_drawRotatedImageNearestN
 }
 
 // See the header file for the function documentation
-BSP_DECLARE_WEAK_FCNT DRAWING_Status UI_DRAWING_DEFAULT_drawRotatedImageBilinear(MICROUI_GraphicsContext* gc, MICROUI_Image* img, jint x, jint y, jint rotationX, jint rotationY, jfloat angle, jint alpha){
+BSP_DECLARE_WEAK_FCNT DRAWING_Status UI_DRAWING_DEFAULT_drawRotatedImageBilinear(MICROUI_GraphicsContext *gc,
+                                                                                 MICROUI_Image *img, jint x, jint y,
+                                                                                 jint rotationX, jint rotationY,
+                                                                                 jfloat angle, jint alpha) {
 #if !defined(LLUI_IMAGE_CUSTOM_FORMATS)
 	return DW_DRAWING_SOFT_drawRotatedImageBilinear(gc, img, x, y, rotationX, rotationY, angle, alpha);
 #else
@@ -983,7 +1178,10 @@ BSP_DECLARE_WEAK_FCNT DRAWING_Status UI_DRAWING_DEFAULT_drawRotatedImageBilinear
 }
 
 // See the header file for the function documentation
-BSP_DECLARE_WEAK_FCNT DRAWING_Status UI_DRAWING_DEFAULT_drawScaledImageNearestNeighbor(MICROUI_GraphicsContext* gc, MICROUI_Image* img, jint x, jint y, jfloat factorX, jfloat factorY, jint alpha){
+BSP_DECLARE_WEAK_FCNT DRAWING_Status UI_DRAWING_DEFAULT_drawScaledImageNearestNeighbor(MICROUI_GraphicsContext *gc,
+                                                                                       MICROUI_Image *img, jint x,
+                                                                                       jint y, jfloat factorX,
+                                                                                       jfloat factorY, jint alpha) {
 #if !defined(LLUI_IMAGE_CUSTOM_FORMATS)
 	return DW_DRAWING_SOFT_drawScaledImageNearestNeighbor(gc, img, x, y, factorX, factorY, alpha);
 #else
@@ -992,7 +1190,10 @@ BSP_DECLARE_WEAK_FCNT DRAWING_Status UI_DRAWING_DEFAULT_drawScaledImageNearestNe
 }
 
 // See the header file for the function documentation
-BSP_DECLARE_WEAK_FCNT DRAWING_Status UI_DRAWING_DEFAULT_drawScaledImageBilinear(MICROUI_GraphicsContext* gc, MICROUI_Image* img, jint x, jint y, jfloat factorX, jfloat factorY, jint alpha){
+BSP_DECLARE_WEAK_FCNT DRAWING_Status UI_DRAWING_DEFAULT_drawScaledImageBilinear(MICROUI_GraphicsContext *gc,
+                                                                                MICROUI_Image *img, jint x, jint y,
+                                                                                jfloat factorX, jfloat factorY,
+                                                                                jint alpha) {
 #if !defined(LLUI_IMAGE_CUSTOM_FORMATS)
 	return DW_DRAWING_SOFT_drawScaledImageBilinear(gc, img, x, y, factorX, factorY, alpha);
 #else
@@ -1013,167 +1214,197 @@ BSP_DECLARE_WEAK_FCNT DRAWING_Status UI_DRAWING_DEFAULT_drawScaledImageBilinear(
  */
 
 // See the header file for the function documentation
-DRAWING_Status UI_DRAWING_writePixel(MICROUI_GraphicsContext* gc, jint x, jint y){
+DRAWING_Status UI_DRAWING_writePixel(MICROUI_GraphicsContext *gc, jint x, jint y) {
 	return (*UI_DRAWER_writePixel[gc->drawer])(gc, x, y);
 }
 
 // See the header file for the function documentation
-DRAWING_Status UI_DRAWING_drawLine(MICROUI_GraphicsContext* gc, jint startX, jint startY, jint endX, jint endY){
+DRAWING_Status UI_DRAWING_drawLine(MICROUI_GraphicsContext *gc, jint startX, jint startY, jint endX, jint endY) {
 	return (*UI_DRAWER_drawLine[gc->drawer])(gc, startX, startY, endX, endY);
 }
 
 // See the header file for the function documentation
-DRAWING_Status UI_DRAWING_drawHorizontalLine(MICROUI_GraphicsContext* gc, jint x1, jint x2, jint y){
+DRAWING_Status UI_DRAWING_drawHorizontalLine(MICROUI_GraphicsContext *gc, jint x1, jint x2, jint y) {
 	return (*UI_DRAWER_drawHorizontalLine[gc->drawer])(gc, x1, x2, y);
 }
 
 // See the header file for the function documentation
-DRAWING_Status UI_DRAWING_drawVerticalLine(MICROUI_GraphicsContext* gc, jint x, jint y1, jint y2){
+DRAWING_Status UI_DRAWING_drawVerticalLine(MICROUI_GraphicsContext *gc, jint x, jint y1, jint y2) {
 	return (*UI_DRAWER_drawVerticalLine[gc->drawer])(gc, x, y1, y2);
 }
 
 // See the header file for the function documentation
-DRAWING_Status UI_DRAWING_drawRectangle(MICROUI_GraphicsContext* gc, jint x1, jint y1, jint x2, jint y2){
+DRAWING_Status UI_DRAWING_drawRectangle(MICROUI_GraphicsContext *gc, jint x1, jint y1, jint x2, jint y2) {
 	return (*UI_DRAWER_drawRectangle[gc->drawer])(gc, x1, y1, x2, y2);
 }
 
 // See the header file for the function documentation
-DRAWING_Status UI_DRAWING_fillRectangle(MICROUI_GraphicsContext* gc, jint x1, jint y1, jint x2, jint y2){
+DRAWING_Status UI_DRAWING_fillRectangle(MICROUI_GraphicsContext *gc, jint x1, jint y1, jint x2, jint y2) {
 	return (*UI_DRAWER_fillRectangle[gc->drawer])(gc, x1, y1, x2, y2);
 }
 
 // See the header file for the function documentation
-DRAWING_Status UI_DRAWING_drawRoundedRectangle(MICROUI_GraphicsContext* gc, jint x, jint y, jint width, jint height, jint cornerEllipseWidth, jint cornerEllipseHeight){
-	return (*UI_DRAWER_drawRoundedRectangle[gc->drawer])(gc, x, y, width, height, cornerEllipseWidth, cornerEllipseHeight);
+DRAWING_Status UI_DRAWING_drawRoundedRectangle(MICROUI_GraphicsContext *gc, jint x, jint y, jint width, jint height,
+                                               jint cornerEllipseWidth, jint cornerEllipseHeight) {
+	return (*UI_DRAWER_drawRoundedRectangle[gc->drawer])(gc, x, y, width, height, cornerEllipseWidth,
+	                                                     cornerEllipseHeight);
 }
 
 // See the header file for the function documentation
-DRAWING_Status UI_DRAWING_fillRoundedRectangle(MICROUI_GraphicsContext* gc, jint x, jint y, jint width, jint height, jint cornerEllipseWidth, jint cornerEllipseHeight){
-	return (*UI_DRAWER_fillRoundedRectangle[gc->drawer])(gc, x, y, width, height, cornerEllipseWidth, cornerEllipseHeight);
+DRAWING_Status UI_DRAWING_fillRoundedRectangle(MICROUI_GraphicsContext *gc, jint x, jint y, jint width, jint height,
+                                               jint cornerEllipseWidth, jint cornerEllipseHeight) {
+	return (*UI_DRAWER_fillRoundedRectangle[gc->drawer])(gc, x, y, width, height, cornerEllipseWidth,
+	                                                     cornerEllipseHeight);
 }
 
 // See the header file for the function documentation
-DRAWING_Status UI_DRAWING_drawCircleArc(MICROUI_GraphicsContext* gc, jint x, jint y, jint diameter, jfloat startAngle, jfloat arcAngle){
+DRAWING_Status UI_DRAWING_drawCircleArc(MICROUI_GraphicsContext *gc, jint x, jint y, jint diameter, jfloat startAngle,
+                                        jfloat arcAngle) {
 	return (*UI_DRAWER_drawCircleArc[gc->drawer])(gc, x, y, diameter, startAngle, arcAngle);
 }
 
 // See the header file for the function documentation
-DRAWING_Status UI_DRAWING_drawEllipseArc(MICROUI_GraphicsContext* gc, jint x, jint y, jint width, jint height, jfloat startAngle, jfloat arcAngle){
+DRAWING_Status UI_DRAWING_drawEllipseArc(MICROUI_GraphicsContext *gc, jint x, jint y, jint width, jint height,
+                                         jfloat startAngle, jfloat arcAngle) {
 	return (*UI_DRAWER_drawEllipseArc[gc->drawer])(gc, x, y, width, height, startAngle, arcAngle);
 }
 
 // See the header file for the function documentation
-DRAWING_Status UI_DRAWING_fillCircleArc(MICROUI_GraphicsContext* gc, jint x, jint y, jint diameter, jfloat startAngle, jfloat arcAngle){
+DRAWING_Status UI_DRAWING_fillCircleArc(MICROUI_GraphicsContext *gc, jint x, jint y, jint diameter, jfloat startAngle,
+                                        jfloat arcAngle) {
 	return (*UI_DRAWER_fillCircleArc[gc->drawer])(gc, x, y, diameter, startAngle, arcAngle);
 }
 
 // See the header file for the function documentation
-DRAWING_Status UI_DRAWING_fillEllipseArc(MICROUI_GraphicsContext* gc, jint x, jint y, jint width, jint height, jfloat startAngle, jfloat arcAngle){
+DRAWING_Status UI_DRAWING_fillEllipseArc(MICROUI_GraphicsContext *gc, jint x, jint y, jint width, jint height,
+                                         jfloat startAngle, jfloat arcAngle) {
 	return (*UI_DRAWER_fillEllipseArc[gc->drawer])(gc, x, y, width, height, startAngle, arcAngle);
 }
 
 // See the header file for the function documentation
-DRAWING_Status UI_DRAWING_drawEllipse(MICROUI_GraphicsContext* gc, jint x, jint y, jint width, jint height){
+DRAWING_Status UI_DRAWING_drawEllipse(MICROUI_GraphicsContext *gc, jint x, jint y, jint width, jint height) {
 	return (*UI_DRAWER_drawEllipse[gc->drawer])(gc, x, y, width, height);
 }
 
 // See the header file for the function documentation
-DRAWING_Status UI_DRAWING_fillEllipse(MICROUI_GraphicsContext* gc, jint x, jint y, jint width, jint height){
+DRAWING_Status UI_DRAWING_fillEllipse(MICROUI_GraphicsContext *gc, jint x, jint y, jint width, jint height) {
 	return (*UI_DRAWER_fillEllipse[gc->drawer])(gc, x, y, width, height);
 }
 
 // See the header file for the function documentation
-DRAWING_Status UI_DRAWING_drawCircle(MICROUI_GraphicsContext* gc, jint x, jint y, jint diameter){
+DRAWING_Status UI_DRAWING_drawCircle(MICROUI_GraphicsContext *gc, jint x, jint y, jint diameter) {
 	return (*UI_DRAWER_drawCircle[gc->drawer])(gc, x, y, diameter);
 }
 
 // See the header file for the function documentation
-DRAWING_Status UI_DRAWING_fillCircle(MICROUI_GraphicsContext* gc, jint x, jint y, jint diameter){
+DRAWING_Status UI_DRAWING_fillCircle(MICROUI_GraphicsContext *gc, jint x, jint y, jint diameter) {
 	return (*UI_DRAWER_fillCircle[gc->drawer])(gc, x, y, diameter);
 }
 
 // See the header file for the function documentation
-DRAWING_Status UI_DRAWING_drawImage(MICROUI_GraphicsContext* gc, MICROUI_Image* img, jint regionX, jint regionY, jint width, jint height, jint x, jint y, jint alpha){
+DRAWING_Status UI_DRAWING_drawImage(MICROUI_GraphicsContext *gc, MICROUI_Image *img, jint regionX, jint regionY,
+                                    jint width, jint height, jint x, jint y, jint alpha) {
 	return (*UI_DRAWER_drawImage[gc->drawer])(gc, img, regionX, regionY, width, height, x, y, alpha);
 }
 
 // See the header file for the function documentation
-DRAWING_Status UI_DRAWING_copyImage(MICROUI_GraphicsContext* gc, MICROUI_Image* img, jint regionX, jint regionY, jint width, jint height, jint x, jint y){
+DRAWING_Status UI_DRAWING_copyImage(MICROUI_GraphicsContext *gc, MICROUI_Image *img, jint regionX, jint regionY,
+                                    jint width, jint height, jint x, jint y) {
 	return (*UI_DRAWER_copyImage[gc->drawer])(gc, img, regionX, regionY, width, height, x, y);
 }
 
 // See the header file for the function documentation
-DRAWING_Status UI_DRAWING_drawRegion(MICROUI_GraphicsContext* gc, jint regionX, jint regionY, jint width, jint height, jint x, jint y, jint alpha){
+DRAWING_Status UI_DRAWING_drawRegion(MICROUI_GraphicsContext *gc, jint regionX, jint regionY, jint width, jint height,
+                                     jint x, jint y, jint alpha) {
 	return (*UI_DRAWER_drawRegion[gc->drawer])(gc, regionX, regionY, width, height, x, y, alpha);
 }
 
 // See the header file for the function documentation
-DRAWING_Status UI_DRAWING_drawThickFadedPoint(MICROUI_GraphicsContext* gc, jint x, jint y, jint thickness, jint fade){
+DRAWING_Status UI_DRAWING_drawThickFadedPoint(MICROUI_GraphicsContext *gc, jint x, jint y, jint thickness, jint fade) {
 	return (*UI_DRAWER_drawThickFadedPoint[gc->drawer])(gc, x, y, thickness, fade);
 }
 
 // See the header file for the function documentation
-DRAWING_Status UI_DRAWING_drawThickFadedLine(MICROUI_GraphicsContext* gc, jint startX, jint startY, jint endX, jint endY, jint thickness, jint fade, DRAWING_Cap startCap, DRAWING_Cap endCap){
-	return (*UI_DRAWER_drawThickFadedLine[gc->drawer])(gc, startX, startY, endX, endY, thickness, fade, startCap, endCap);
+DRAWING_Status UI_DRAWING_drawThickFadedLine(MICROUI_GraphicsContext *gc, jint startX, jint startY, jint endX,
+                                             jint endY, jint thickness, jint fade, DRAWING_Cap startCap,
+                                             DRAWING_Cap endCap) {
+	return (*UI_DRAWER_drawThickFadedLine[gc->drawer])(gc, startX, startY, endX, endY, thickness, fade, startCap,
+	                                                   endCap);
 }
 
 // See the header file for the function documentation
-DRAWING_Status UI_DRAWING_drawThickFadedCircle(MICROUI_GraphicsContext* gc, jint x, jint y, jint diameter, jint thickness, jint fade){
+DRAWING_Status UI_DRAWING_drawThickFadedCircle(MICROUI_GraphicsContext *gc, jint x, jint y, jint diameter,
+                                               jint thickness, jint fade) {
 	return (*UI_DRAWER_drawThickFadedCircle[gc->drawer])(gc, x, y, diameter, thickness, fade);
 }
 
 // See the header file for the function documentation
-DRAWING_Status UI_DRAWING_drawThickFadedCircleArc(MICROUI_GraphicsContext* gc, jint x, jint y, jint diameter, jfloat startAngle, jfloat arcAngle, jint thickness, jint fade, DRAWING_Cap start, DRAWING_Cap end){
-	return (*UI_DRAWER_drawThickFadedCircleArc[gc->drawer])(gc, x, y, diameter, startAngle, arcAngle, thickness, fade, start, end);
+DRAWING_Status UI_DRAWING_drawThickFadedCircleArc(MICROUI_GraphicsContext *gc, jint x, jint y, jint diameter,
+                                                  jfloat startAngle, jfloat arcAngle, jint thickness, jint fade,
+                                                  DRAWING_Cap start, DRAWING_Cap end) {
+	return (*UI_DRAWER_drawThickFadedCircleArc[gc->drawer])(gc, x, y, diameter, startAngle, arcAngle, thickness, fade,
+	                                                        start, end);
 }
 
 // See the header file for the function documentation
-DRAWING_Status UI_DRAWING_drawThickFadedEllipse(MICROUI_GraphicsContext* gc, jint x, jint y, jint width, jint height, jint thickness, jint fade){
+DRAWING_Status UI_DRAWING_drawThickFadedEllipse(MICROUI_GraphicsContext *gc, jint x, jint y, jint width, jint height,
+                                                jint thickness, jint fade) {
 	return (*UI_DRAWER_drawThickFadedEllipse[gc->drawer])(gc, x, y, width, height, thickness, fade);
 }
 
 // See the header file for the function documentation
-DRAWING_Status UI_DRAWING_drawThickLine(MICROUI_GraphicsContext* gc, jint startX, jint startY, jint endX, jint endY, jint thickness){
+DRAWING_Status UI_DRAWING_drawThickLine(MICROUI_GraphicsContext *gc, jint startX, jint startY, jint endX, jint endY,
+                                        jint thickness) {
 	return (*UI_DRAWER_drawThickLine[gc->drawer])(gc, startX, startY, endX, endY, thickness);
 }
 
 // See the header file for the function documentation
-DRAWING_Status UI_DRAWING_drawThickCircle(MICROUI_GraphicsContext* gc, jint x, jint y, jint diameter, jint thickness){
+DRAWING_Status UI_DRAWING_drawThickCircle(MICROUI_GraphicsContext *gc, jint x, jint y, jint diameter, jint thickness) {
 	return (*UI_DRAWER_drawThickCircle[gc->drawer])(gc, x, y, diameter, thickness);
 }
 
 // See the header file for the function documentation
-DRAWING_Status UI_DRAWING_drawThickEllipse(MICROUI_GraphicsContext* gc, jint x, jint y, jint width, jint height, jint thickness){
+DRAWING_Status UI_DRAWING_drawThickEllipse(MICROUI_GraphicsContext *gc, jint x, jint y, jint width, jint height,
+                                           jint thickness) {
 	return (*UI_DRAWER_drawThickEllipse[gc->drawer])(gc, x, y, width, height, thickness);
 }
 
 // See the header file for the function documentation
-DRAWING_Status UI_DRAWING_drawThickCircleArc(MICROUI_GraphicsContext* gc, jint x, jint y, jint diameter, jfloat startAngle, jfloat arcAngle, jint thickness){
+DRAWING_Status UI_DRAWING_drawThickCircleArc(MICROUI_GraphicsContext *gc, jint x, jint y, jint diameter,
+                                             jfloat startAngle, jfloat arcAngle, jint thickness) {
 	return (*UI_DRAWER_drawThickCircleArc[gc->drawer])(gc, x, y, diameter, startAngle, arcAngle, thickness);
 }
 
 // See the header file for the function documentation
-DRAWING_Status UI_DRAWING_drawFlippedImage(MICROUI_GraphicsContext* gc, MICROUI_Image* img, jint regionX, jint regionY, jint width, jint height, jint x, jint y, DRAWING_Flip transformation, jint alpha){
-	return (*UI_DRAWER_drawFlippedImage[gc->drawer])(gc, img, regionX, regionY, width, height, x, y, transformation, alpha);
+DRAWING_Status UI_DRAWING_drawFlippedImage(MICROUI_GraphicsContext *gc, MICROUI_Image *img, jint regionX, jint regionY,
+                                           jint width, jint height, jint x, jint y, DRAWING_Flip transformation,
+                                           jint alpha) {
+	return (*UI_DRAWER_drawFlippedImage[gc->drawer])(gc, img, regionX, regionY, width, height, x, y, transformation,
+	                                                 alpha);
 }
 
 // See the header file for the function documentation
-DRAWING_Status UI_DRAWING_drawRotatedImageNearestNeighbor(MICROUI_GraphicsContext* gc, MICROUI_Image* img, jint x, jint y, jint rotationX, jint rotationY, jfloat angle, jint alpha){
+DRAWING_Status UI_DRAWING_drawRotatedImageNearestNeighbor(MICROUI_GraphicsContext *gc, MICROUI_Image *img, jint x,
+                                                          jint y, jint rotationX, jint rotationY, jfloat angle,
+                                                          jint alpha) {
 	return (*UI_DRAWER_drawRotatedImageNearestNeighbor[gc->drawer])(gc, img, x, y, rotationX, rotationY, angle, alpha);
 }
 
 // See the header file for the function documentation
-DRAWING_Status UI_DRAWING_drawRotatedImageBilinear(MICROUI_GraphicsContext* gc, MICROUI_Image* img, jint x, jint y, jint rotationX, jint rotationY, jfloat angle, jint alpha){
+DRAWING_Status UI_DRAWING_drawRotatedImageBilinear(MICROUI_GraphicsContext *gc, MICROUI_Image *img, jint x, jint y,
+                                                   jint rotationX, jint rotationY, jfloat angle, jint alpha) {
 	return (*UI_DRAWER_drawRotatedImageBilinear[gc->drawer])(gc, img, x, y, rotationX, rotationY, angle, alpha);
 }
 
 // See the header file for the function documentation
-DRAWING_Status UI_DRAWING_drawScaledImageNearestNeighbor(MICROUI_GraphicsContext* gc, MICROUI_Image* img, jint x, jint y, jfloat factorX, jfloat factorY, jint alpha){
+DRAWING_Status UI_DRAWING_drawScaledImageNearestNeighbor(MICROUI_GraphicsContext *gc, MICROUI_Image *img, jint x,
+                                                         jint y, jfloat factorX, jfloat factorY, jint alpha) {
 	return (*UI_DRAWER_drawScaledImageNearestNeighbor[gc->drawer])(gc, img, x, y, factorX, factorY, alpha);
 }
 
 // See the header file for the function documentation
-DRAWING_Status UI_DRAWING_drawScaledImageBilinear(MICROUI_GraphicsContext* gc, MICROUI_Image* img, jint x, jint y, jfloat factorX, jfloat factorY, jint alpha){
+DRAWING_Status UI_DRAWING_drawScaledImageBilinear(MICROUI_GraphicsContext *gc, MICROUI_Image *img, jint x, jint y,
+                                                  jfloat factorX, jfloat factorY, jint alpha) {
 	return (*UI_DRAWER_drawScaledImageBilinear[gc->drawer])(gc, img, x, y, factorX, factorY, alpha);
 }
 
@@ -1197,17 +1428,20 @@ BSP_DECLARE_WEAK_FCNT bool UI_DRAWING_is_drawer_1(jbyte image_format) {
 }
 
 // See the header file for the function documentation
-BSP_DECLARE_WEAK_FCNT uint32_t UI_DRAWING_getNewImageStrideInBytes_1(jbyte image_format, uint32_t width, uint32_t height, uint32_t default_stride){
-    (void)image_format;
-    (void)width;
-    (void)height;
+BSP_DECLARE_WEAK_FCNT uint32_t UI_DRAWING_getNewImageStrideInBytes_1(jbyte image_format, uint32_t width,
+                                                                     uint32_t height, uint32_t default_stride) {
+	(void)image_format;
+	(void)width;
+	(void)height;
 	// does nothing and will throw an error if the application tries to open this kind of image.
 	// see above.
 	return default_stride;
 }
 
 // See the header file for the function documentation
-BSP_DECLARE_WEAK_FCNT void UI_DRAWING_adjustNewImageCharacteristics_1(jbyte image_format, uint32_t width, uint32_t height, uint32_t* data_size, uint32_t* data_alignment){
+BSP_DECLARE_WEAK_FCNT void UI_DRAWING_adjustNewImageCharacteristics_1(jbyte image_format, uint32_t width,
+                                                                      uint32_t height, uint32_t *data_size,
+                                                                      uint32_t *data_alignment) {
 	(void)image_format;
 	(void)width;
 	(void)height;
@@ -1218,179 +1452,233 @@ BSP_DECLARE_WEAK_FCNT void UI_DRAWING_adjustNewImageCharacteristics_1(jbyte imag
 }
 
 // See the header file for the function documentation
-BSP_DECLARE_WEAK_FCNT void UI_DRAWING_initializeNewImage_1(MICROUI_Image* image){
+BSP_DECLARE_WEAK_FCNT void UI_DRAWING_initializeNewImage_1(MICROUI_Image *image) {
 	(void)image;
 	// nothing to do
 }
 
 // See the header file for the function documentation
-BSP_DECLARE_WEAK_FCNT void UI_DRAWING_freeImageResources_1(MICROUI_Image* image){
+BSP_DECLARE_WEAK_FCNT void UI_DRAWING_freeImageResources_1(MICROUI_Image *image) {
 	(void)image;
 	// nothing to do
 }
 
 // See the header file for the function documentation
-BSP_DECLARE_WEAK_FCNT DRAWING_Status UI_DRAWING_writePixel_1(MICROUI_GraphicsContext* gc, jint x, jint y){
+BSP_DECLARE_WEAK_FCNT DRAWING_Status UI_DRAWING_writePixel_1(MICROUI_GraphicsContext *gc, jint x, jint y) {
 	return UI_DRAWING_STUB_writePixel(gc, x, y);
 }
 
 // See the header file for the function documentation
-BSP_DECLARE_WEAK_FCNT DRAWING_Status UI_DRAWING_drawLine_1(MICROUI_GraphicsContext* gc, jint startX, jint startY, jint endX, jint endY){
+BSP_DECLARE_WEAK_FCNT DRAWING_Status UI_DRAWING_drawLine_1(MICROUI_GraphicsContext *gc, jint startX, jint startY,
+                                                           jint endX, jint endY) {
 	return UI_DRAWING_STUB_drawLine(gc, startX, startY, endX, endY);
 }
 
 // See the header file for the function documentation
-BSP_DECLARE_WEAK_FCNT DRAWING_Status UI_DRAWING_drawHorizontalLine_1(MICROUI_GraphicsContext* gc, jint x1, jint x2, jint y){
+BSP_DECLARE_WEAK_FCNT DRAWING_Status UI_DRAWING_drawHorizontalLine_1(MICROUI_GraphicsContext *gc, jint x1, jint x2,
+                                                                     jint y) {
 	return UI_DRAWING_STUB_drawHorizontalLine(gc, x1, x2, y);
 }
 
 // See the header file for the function documentation
-BSP_DECLARE_WEAK_FCNT DRAWING_Status UI_DRAWING_drawVerticalLine_1(MICROUI_GraphicsContext* gc, jint x, jint y1, jint y2){
+BSP_DECLARE_WEAK_FCNT DRAWING_Status UI_DRAWING_drawVerticalLine_1(MICROUI_GraphicsContext *gc, jint x, jint y1,
+                                                                   jint y2) {
 	return UI_DRAWING_STUB_drawVerticalLine(gc, x, y1, y2);
 }
 
 // See the header file for the function documentation
-BSP_DECLARE_WEAK_FCNT DRAWING_Status UI_DRAWING_drawRectangle_1(MICROUI_GraphicsContext* gc, jint x1, jint y1, jint x2, jint y2){
+BSP_DECLARE_WEAK_FCNT DRAWING_Status UI_DRAWING_drawRectangle_1(MICROUI_GraphicsContext *gc, jint x1, jint y1, jint x2,
+                                                                jint y2) {
 	return UI_DRAWING_STUB_drawRectangle(gc, x1, y1, x2, y2);
 }
 
 // See the header file for the function documentation
-BSP_DECLARE_WEAK_FCNT DRAWING_Status UI_DRAWING_fillRectangle_1(MICROUI_GraphicsContext* gc, jint x1, jint y1, jint x2, jint y2){
+BSP_DECLARE_WEAK_FCNT DRAWING_Status UI_DRAWING_fillRectangle_1(MICROUI_GraphicsContext *gc, jint x1, jint y1, jint x2,
+                                                                jint y2) {
 	return UI_DRAWING_STUB_fillRectangle(gc, x1, y1, x2, y2);
 }
 
 // See the header file for the function documentation
-BSP_DECLARE_WEAK_FCNT DRAWING_Status UI_DRAWING_drawRoundedRectangle_1(MICROUI_GraphicsContext* gc, jint x, jint y, jint width, jint height, jint cornerEllipseWidth, jint cornerEllipseHeight){
+BSP_DECLARE_WEAK_FCNT DRAWING_Status UI_DRAWING_drawRoundedRectangle_1(MICROUI_GraphicsContext *gc, jint x, jint y,
+                                                                       jint width, jint height, jint cornerEllipseWidth,
+                                                                       jint cornerEllipseHeight) {
 	return UI_DRAWING_STUB_drawRoundedRectangle(gc, x, y, width, height, cornerEllipseWidth, cornerEllipseHeight);
 }
 
 // See the header file for the function documentation
-BSP_DECLARE_WEAK_FCNT DRAWING_Status UI_DRAWING_fillRoundedRectangle_1(MICROUI_GraphicsContext* gc, jint x, jint y, jint width, jint height, jint cornerEllipseWidth, jint cornerEllipseHeight){
+BSP_DECLARE_WEAK_FCNT DRAWING_Status UI_DRAWING_fillRoundedRectangle_1(MICROUI_GraphicsContext *gc, jint x, jint y,
+                                                                       jint width, jint height, jint cornerEllipseWidth,
+                                                                       jint cornerEllipseHeight) {
 	return UI_DRAWING_STUB_fillRoundedRectangle(gc, x, y, width, height, cornerEllipseWidth, cornerEllipseHeight);
 }
 
 // See the header file for the function documentation
-BSP_DECLARE_WEAK_FCNT DRAWING_Status UI_DRAWING_drawCircleArc_1(MICROUI_GraphicsContext* gc, jint x, jint y, jint diameter, jfloat startAngle, jfloat arcAngle){
+BSP_DECLARE_WEAK_FCNT DRAWING_Status UI_DRAWING_drawCircleArc_1(MICROUI_GraphicsContext *gc, jint x, jint y,
+                                                                jint diameter, jfloat startAngle, jfloat arcAngle) {
 	return UI_DRAWING_STUB_drawCircleArc(gc, x, y, diameter, startAngle, arcAngle);
 }
 
 // See the header file for the function documentation
-BSP_DECLARE_WEAK_FCNT DRAWING_Status UI_DRAWING_drawEllipseArc_1(MICROUI_GraphicsContext* gc, jint x, jint y, jint width, jint height, jfloat startAngle, jfloat arcAngle){
+BSP_DECLARE_WEAK_FCNT DRAWING_Status UI_DRAWING_drawEllipseArc_1(MICROUI_GraphicsContext *gc, jint x, jint y,
+                                                                 jint width, jint height, jfloat startAngle,
+                                                                 jfloat arcAngle) {
 	return UI_DRAWING_STUB_drawEllipseArc(gc, x, y, width, height, startAngle, arcAngle);
 }
 
 // See the header file for the function documentation
-BSP_DECLARE_WEAK_FCNT DRAWING_Status UI_DRAWING_fillCircleArc_1(MICROUI_GraphicsContext* gc, jint x, jint y, jint diameter, jfloat startAngle, jfloat arcAngle){
+BSP_DECLARE_WEAK_FCNT DRAWING_Status UI_DRAWING_fillCircleArc_1(MICROUI_GraphicsContext *gc, jint x, jint y,
+                                                                jint diameter, jfloat startAngle, jfloat arcAngle) {
 	return UI_DRAWING_STUB_fillCircleArc(gc, x, y, diameter, startAngle, arcAngle);
 }
 
 // See the header file for the function documentation
-BSP_DECLARE_WEAK_FCNT DRAWING_Status UI_DRAWING_fillEllipseArc_1(MICROUI_GraphicsContext* gc, jint x, jint y, jint width, jint height, jfloat startAngle, jfloat arcAngle){
+BSP_DECLARE_WEAK_FCNT DRAWING_Status UI_DRAWING_fillEllipseArc_1(MICROUI_GraphicsContext *gc, jint x, jint y,
+                                                                 jint width, jint height, jfloat startAngle,
+                                                                 jfloat arcAngle) {
 	return UI_DRAWING_STUB_fillEllipseArc(gc, x, y, width, height, startAngle, arcAngle);
 }
 
 // See the header file for the function documentation
-BSP_DECLARE_WEAK_FCNT DRAWING_Status UI_DRAWING_drawEllipse_1(MICROUI_GraphicsContext* gc, jint x, jint y, jint width, jint height){
+BSP_DECLARE_WEAK_FCNT DRAWING_Status UI_DRAWING_drawEllipse_1(MICROUI_GraphicsContext *gc, jint x, jint y, jint width,
+                                                              jint height) {
 	return UI_DRAWING_STUB_drawEllipse(gc, x, y, width, height);
 }
 
 // See the header file for the function documentation
-BSP_DECLARE_WEAK_FCNT DRAWING_Status UI_DRAWING_fillEllipse_1(MICROUI_GraphicsContext* gc, jint x, jint y, jint width, jint height){
+BSP_DECLARE_WEAK_FCNT DRAWING_Status UI_DRAWING_fillEllipse_1(MICROUI_GraphicsContext *gc, jint x, jint y, jint width,
+                                                              jint height) {
 	return UI_DRAWING_STUB_fillEllipse(gc, x, y, width, height);
 }
 
 // See the header file for the function documentation
-BSP_DECLARE_WEAK_FCNT DRAWING_Status UI_DRAWING_drawCircle_1(MICROUI_GraphicsContext* gc, jint x, jint y, jint diameter){
+BSP_DECLARE_WEAK_FCNT DRAWING_Status UI_DRAWING_drawCircle_1(MICROUI_GraphicsContext *gc, jint x, jint y,
+                                                             jint diameter) {
 	return UI_DRAWING_STUB_drawCircle(gc, x, y, diameter);
 }
 
 // See the header file for the function documentation
-BSP_DECLARE_WEAK_FCNT DRAWING_Status UI_DRAWING_fillCircle_1(MICROUI_GraphicsContext* gc, jint x, jint y, jint diameter){
+BSP_DECLARE_WEAK_FCNT DRAWING_Status UI_DRAWING_fillCircle_1(MICROUI_GraphicsContext *gc, jint x, jint y,
+                                                             jint diameter) {
 	return UI_DRAWING_STUB_fillCircle(gc, x, y, diameter);
 }
 
 // See the header file for the function documentation
-BSP_DECLARE_WEAK_FCNT DRAWING_Status UI_DRAWING_drawImage_1(MICROUI_GraphicsContext* gc, MICROUI_Image* img, jint regionX, jint regionY, jint width, jint height, jint x, jint y, jint alpha){
+BSP_DECLARE_WEAK_FCNT DRAWING_Status UI_DRAWING_drawImage_1(MICROUI_GraphicsContext *gc, MICROUI_Image *img,
+                                                            jint regionX, jint regionY, jint width, jint height, jint x,
+                                                            jint y, jint alpha) {
 	return UI_IMAGE_DRAWING_draw(gc, img, regionX, regionY, width, height, x, y, alpha);
 }
 
 // See the header file for the function documentation
-BSP_DECLARE_WEAK_FCNT DRAWING_Status UI_DRAWING_copyImage_1(MICROUI_GraphicsContext* gc, MICROUI_Image* img, jint regionX, jint regionY, jint width, jint height, jint x, jint y){
+BSP_DECLARE_WEAK_FCNT DRAWING_Status UI_DRAWING_copyImage_1(MICROUI_GraphicsContext *gc, MICROUI_Image *img,
+                                                            jint regionX, jint regionY, jint width, jint height, jint x,
+                                                            jint y) {
 	return UI_IMAGE_DRAWING_copy(gc, img, regionX, regionY, width, height, x, y);
 }
 
 // See the header file for the function documentation
-BSP_DECLARE_WEAK_FCNT DRAWING_Status UI_DRAWING_drawRegion_1(MICROUI_GraphicsContext* gc, jint regionX, jint regionY, jint width, jint height, jint x, jint y, jint alpha){
+BSP_DECLARE_WEAK_FCNT DRAWING_Status UI_DRAWING_drawRegion_1(MICROUI_GraphicsContext *gc, jint regionX, jint regionY,
+                                                             jint width, jint height, jint x, jint y, jint alpha) {
 	return UI_IMAGE_DRAWING_drawRegion(gc, regionX, regionY, width, height, x, y, alpha);
 }
 
 // See the header file for the function documentation
-BSP_DECLARE_WEAK_FCNT DRAWING_Status UI_DRAWING_drawThickFadedPoint_1(MICROUI_GraphicsContext* gc, jint x, jint y, jint thickness, jint fade){
+BSP_DECLARE_WEAK_FCNT DRAWING_Status UI_DRAWING_drawThickFadedPoint_1(MICROUI_GraphicsContext *gc, jint x, jint y,
+                                                                      jint thickness, jint fade) {
 	return UI_DRAWING_STUB_drawThickFadedPoint(gc, x, y, thickness, fade);
 }
 
 // See the header file for the function documentation
-BSP_DECLARE_WEAK_FCNT DRAWING_Status UI_DRAWING_drawThickFadedLine_1(MICROUI_GraphicsContext* gc, jint startX, jint startY, jint endX, jint endY, jint thickness, jint fade, DRAWING_Cap startCap, DRAWING_Cap endCap){
+BSP_DECLARE_WEAK_FCNT DRAWING_Status UI_DRAWING_drawThickFadedLine_1(MICROUI_GraphicsContext *gc, jint startX,
+                                                                     jint startY, jint endX, jint endY, jint thickness,
+                                                                     jint fade, DRAWING_Cap startCap,
+                                                                     DRAWING_Cap endCap) {
 	return UI_DRAWING_STUB_drawThickFadedLine(gc, startX, startY, endX, endY, thickness, fade, startCap, endCap);
 }
 
 // See the header file for the function documentation
-BSP_DECLARE_WEAK_FCNT DRAWING_Status UI_DRAWING_drawThickFadedCircle_1(MICROUI_GraphicsContext* gc, jint x, jint y, jint diameter, jint thickness, jint fade){
+BSP_DECLARE_WEAK_FCNT DRAWING_Status UI_DRAWING_drawThickFadedCircle_1(MICROUI_GraphicsContext *gc, jint x, jint y,
+                                                                       jint diameter, jint thickness, jint fade) {
 	return UI_DRAWING_STUB_drawThickFadedCircle(gc, x, y, diameter, thickness, fade);
 }
 
 // See the header file for the function documentation
-BSP_DECLARE_WEAK_FCNT DRAWING_Status UI_DRAWING_drawThickFadedCircleArc_1(MICROUI_GraphicsContext* gc, jint x, jint y, jint diameter, jfloat startAngle, jfloat arcAngle, jint thickness, jint fade, DRAWING_Cap start, DRAWING_Cap end){
-	return UI_DRAWING_STUB_drawThickFadedCircleArc(gc, x, y, diameter, startAngle, arcAngle, thickness, fade, start, end);
+BSP_DECLARE_WEAK_FCNT DRAWING_Status UI_DRAWING_drawThickFadedCircleArc_1(MICROUI_GraphicsContext *gc, jint x, jint y,
+                                                                          jint diameter, jfloat startAngle,
+                                                                          jfloat arcAngle, jint thickness, jint fade,
+                                                                          DRAWING_Cap start, DRAWING_Cap end) {
+	return UI_DRAWING_STUB_drawThickFadedCircleArc(gc, x, y, diameter, startAngle, arcAngle, thickness, fade, start,
+	                                               end);
 }
 
 // See the header file for the function documentation
-BSP_DECLARE_WEAK_FCNT DRAWING_Status UI_DRAWING_drawThickFadedEllipse_1(MICROUI_GraphicsContext* gc, jint x, jint y, jint width, jint height, jint thickness, jint fade){
+BSP_DECLARE_WEAK_FCNT DRAWING_Status UI_DRAWING_drawThickFadedEllipse_1(MICROUI_GraphicsContext *gc, jint x, jint y,
+                                                                        jint width, jint height, jint thickness,
+                                                                        jint fade) {
 	return UI_DRAWING_STUB_drawThickFadedEllipse(gc, x, y, width, height, thickness, fade);
 }
 
 // See the header file for the function documentation
-BSP_DECLARE_WEAK_FCNT DRAWING_Status UI_DRAWING_drawThickLine_1(MICROUI_GraphicsContext* gc, jint startX, jint startY, jint endX, jint endY, jint thickness){
+BSP_DECLARE_WEAK_FCNT DRAWING_Status UI_DRAWING_drawThickLine_1(MICROUI_GraphicsContext *gc, jint startX, jint startY,
+                                                                jint endX, jint endY, jint thickness) {
 	return UI_DRAWING_STUB_drawThickLine(gc, startX, startY, endX, endY, thickness);
 }
 
 // See the header file for the function documentation
-BSP_DECLARE_WEAK_FCNT DRAWING_Status UI_DRAWING_drawThickCircle_1(MICROUI_GraphicsContext* gc, jint x, jint y, jint diameter, jint thickness){
+BSP_DECLARE_WEAK_FCNT DRAWING_Status UI_DRAWING_drawThickCircle_1(MICROUI_GraphicsContext *gc, jint x, jint y,
+                                                                  jint diameter, jint thickness) {
 	return UI_DRAWING_STUB_drawThickCircle(gc, x, y, diameter, thickness);
 }
 
 // See the header file for the function documentation
-BSP_DECLARE_WEAK_FCNT DRAWING_Status UI_DRAWING_drawThickEllipse_1(MICROUI_GraphicsContext* gc, jint x, jint y, jint width, jint height, jint thickness){
+BSP_DECLARE_WEAK_FCNT DRAWING_Status UI_DRAWING_drawThickEllipse_1(MICROUI_GraphicsContext *gc, jint x, jint y,
+                                                                   jint width, jint height, jint thickness) {
 	return UI_DRAWING_STUB_drawThickEllipse(gc, x, y, width, height, thickness);
 }
 
 // See the header file for the function documentation
-BSP_DECLARE_WEAK_FCNT DRAWING_Status UI_DRAWING_drawThickCircleArc_1(MICROUI_GraphicsContext* gc, jint x, jint y, jint diameter, jfloat startAngle, jfloat arcAngle, jint thickness){
+BSP_DECLARE_WEAK_FCNT DRAWING_Status UI_DRAWING_drawThickCircleArc_1(MICROUI_GraphicsContext *gc, jint x, jint y,
+                                                                     jint diameter, jfloat startAngle, jfloat arcAngle,
+                                                                     jint thickness) {
 	return UI_DRAWING_STUB_drawThickCircleArc(gc, x, y, diameter, startAngle, arcAngle, thickness);
 }
 
 // See the header file for the function documentation
-BSP_DECLARE_WEAK_FCNT DRAWING_Status UI_DRAWING_drawFlippedImage_1(MICROUI_GraphicsContext* gc, MICROUI_Image* img, jint regionX, jint regionY, jint width, jint height, jint x, jint y, DRAWING_Flip transformation, jint alpha){
+BSP_DECLARE_WEAK_FCNT DRAWING_Status UI_DRAWING_drawFlippedImage_1(MICROUI_GraphicsContext *gc, MICROUI_Image *img,
+                                                                   jint regionX, jint regionY, jint width, jint height,
+                                                                   jint x, jint y, DRAWING_Flip transformation,
+                                                                   jint alpha) {
 	return UI_IMAGE_DRAWING_drawFlipped(gc, img, regionX, regionY, width, height, x, y, transformation, alpha);
 }
 
 // See the header file for the function documentation
-BSP_DECLARE_WEAK_FCNT DRAWING_Status UI_DRAWING_drawRotatedImageNearestNeighbor_1(MICROUI_GraphicsContext* gc, MICROUI_Image* img, jint x, jint y, jint rotationX, jint rotationY, jfloat angle, jint alpha){
+BSP_DECLARE_WEAK_FCNT DRAWING_Status UI_DRAWING_drawRotatedImageNearestNeighbor_1(MICROUI_GraphicsContext *gc,
+                                                                                  MICROUI_Image *img, jint x, jint y,
+                                                                                  jint rotationX, jint rotationY,
+                                                                                  jfloat angle, jint alpha) {
 	return UI_IMAGE_DRAWING_drawRotatedNearestNeighbor(gc, img, x, y, rotationX, rotationY, angle, alpha);
 }
 
 // See the header file for the function documentation
-BSP_DECLARE_WEAK_FCNT DRAWING_Status UI_DRAWING_drawRotatedImageBilinear_1(MICROUI_GraphicsContext* gc, MICROUI_Image* img, jint x, jint y, jint rotationX, jint rotationY, jfloat angle, jint alpha){
+BSP_DECLARE_WEAK_FCNT DRAWING_Status UI_DRAWING_drawRotatedImageBilinear_1(MICROUI_GraphicsContext *gc,
+                                                                           MICROUI_Image *img, jint x, jint y,
+                                                                           jint rotationX, jint rotationY, jfloat angle,
+                                                                           jint alpha) {
 	return UI_IMAGE_DRAWING_drawRotatedBilinear(gc, img, x, y, rotationX, rotationY, angle, alpha);
 }
 
 // See the header file for the function documentation
-BSP_DECLARE_WEAK_FCNT DRAWING_Status UI_DRAWING_drawScaledImageNearestNeighbor_1(MICROUI_GraphicsContext* gc, MICROUI_Image* img, jint x, jint y, jfloat factorX, jfloat factorY, jint alpha){
+BSP_DECLARE_WEAK_FCNT DRAWING_Status UI_DRAWING_drawScaledImageNearestNeighbor_1(MICROUI_GraphicsContext *gc,
+                                                                                 MICROUI_Image *img, jint x, jint y,
+                                                                                 jfloat factorX, jfloat factorY,
+                                                                                 jint alpha) {
 	return UI_IMAGE_DRAWING_drawScaledNearestNeighbor(gc, img, x, y, factorX, factorY, alpha);
 }
 
 // See the header file for the function documentation
-BSP_DECLARE_WEAK_FCNT DRAWING_Status UI_DRAWING_drawScaledImageBilinear_1(MICROUI_GraphicsContext* gc, MICROUI_Image* img, jint x, jint y, jfloat factorX, jfloat factorY, jint alpha){
+BSP_DECLARE_WEAK_FCNT DRAWING_Status UI_DRAWING_drawScaledImageBilinear_1(MICROUI_GraphicsContext *gc,
+                                                                          MICROUI_Image *img, jint x, jint y,
+                                                                          jfloat factorX, jfloat factorY, jint alpha) {
 	return UI_IMAGE_DRAWING_drawScaledBilinear(gc, img, x, y, factorX, factorY, alpha);
 }
 
@@ -1416,17 +1704,20 @@ BSP_DECLARE_WEAK_FCNT bool UI_DRAWING_is_drawer_2(jbyte image_format) {
 }
 
 // See the header file for the function documentation
-BSP_DECLARE_WEAK_FCNT uint32_t UI_DRAWING_getNewImageStrideInBytes_2(jbyte image_format, uint32_t width, uint32_t height, uint32_t default_stride){
-    (void)image_format;
-    (void)width;
-    (void)height;
+BSP_DECLARE_WEAK_FCNT uint32_t UI_DRAWING_getNewImageStrideInBytes_2(jbyte image_format, uint32_t width,
+                                                                     uint32_t height, uint32_t default_stride) {
+	(void)image_format;
+	(void)width;
+	(void)height;
 	// does nothing and will throw an error if the application tries to open this kind of image.
 	// see above.
 	return default_stride;
 }
 
 // See the header file for the function documentation
-BSP_DECLARE_WEAK_FCNT void UI_DRAWING_adjustNewImageCharacteristics_2(jbyte image_format, uint32_t width, uint32_t height, uint32_t* data_size, uint32_t* data_alignment){
+BSP_DECLARE_WEAK_FCNT void UI_DRAWING_adjustNewImageCharacteristics_2(jbyte image_format, uint32_t width,
+                                                                      uint32_t height, uint32_t *data_size,
+                                                                      uint32_t *data_alignment) {
 	(void)image_format;
 	(void)width;
 	(void)height;
@@ -1437,179 +1728,233 @@ BSP_DECLARE_WEAK_FCNT void UI_DRAWING_adjustNewImageCharacteristics_2(jbyte imag
 }
 
 // See the header file for the function documentation
-BSP_DECLARE_WEAK_FCNT void UI_DRAWING_initializeNewImage_2(MICROUI_Image* image){
+BSP_DECLARE_WEAK_FCNT void UI_DRAWING_initializeNewImage_2(MICROUI_Image *image) {
 	(void)image;
 	// nothing to do
 }
 
 // See the header file for the function documentation
-BSP_DECLARE_WEAK_FCNT void UI_DRAWING_freeImageResources_2(MICROUI_Image* image){
+BSP_DECLARE_WEAK_FCNT void UI_DRAWING_freeImageResources_2(MICROUI_Image *image) {
 	(void)image;
 	// nothing to do
 }
 
 // See the header file for the function documentation
-BSP_DECLARE_WEAK_FCNT DRAWING_Status UI_DRAWING_writePixel_2(MICROUI_GraphicsContext* gc, jint x, jint y){
+BSP_DECLARE_WEAK_FCNT DRAWING_Status UI_DRAWING_writePixel_2(MICROUI_GraphicsContext *gc, jint x, jint y) {
 	return UI_DRAWING_STUB_writePixel(gc, x, y);
 }
 
 // See the header file for the function documentation
-BSP_DECLARE_WEAK_FCNT DRAWING_Status UI_DRAWING_drawLine_2(MICROUI_GraphicsContext* gc, jint startX, jint startY, jint endX, jint endY){
+BSP_DECLARE_WEAK_FCNT DRAWING_Status UI_DRAWING_drawLine_2(MICROUI_GraphicsContext *gc, jint startX, jint startY,
+                                                           jint endX, jint endY) {
 	return UI_DRAWING_STUB_drawLine(gc, startX, startY, endX, endY);
 }
 
 // See the header file for the function documentation
-BSP_DECLARE_WEAK_FCNT DRAWING_Status UI_DRAWING_drawHorizontalLine_2(MICROUI_GraphicsContext* gc, jint x1, jint x2, jint y){
+BSP_DECLARE_WEAK_FCNT DRAWING_Status UI_DRAWING_drawHorizontalLine_2(MICROUI_GraphicsContext *gc, jint x1, jint x2,
+                                                                     jint y) {
 	return UI_DRAWING_STUB_drawHorizontalLine(gc, x1, x2, y);
 }
 
 // See the header file for the function documentation
-BSP_DECLARE_WEAK_FCNT DRAWING_Status UI_DRAWING_drawVerticalLine_2(MICROUI_GraphicsContext* gc, jint x, jint y1, jint y2){
+BSP_DECLARE_WEAK_FCNT DRAWING_Status UI_DRAWING_drawVerticalLine_2(MICROUI_GraphicsContext *gc, jint x, jint y1,
+                                                                   jint y2) {
 	return UI_DRAWING_STUB_drawVerticalLine(gc, x, y1, y2);
 }
 
 // See the header file for the function documentation
-BSP_DECLARE_WEAK_FCNT DRAWING_Status UI_DRAWING_drawRectangle_2(MICROUI_GraphicsContext* gc, jint x1, jint y1, jint x2, jint y2){
+BSP_DECLARE_WEAK_FCNT DRAWING_Status UI_DRAWING_drawRectangle_2(MICROUI_GraphicsContext *gc, jint x1, jint y1, jint x2,
+                                                                jint y2) {
 	return UI_DRAWING_STUB_drawRectangle(gc, x1, y1, x2, y2);
 }
 
 // See the header file for the function documentation
-BSP_DECLARE_WEAK_FCNT DRAWING_Status UI_DRAWING_fillRectangle_2(MICROUI_GraphicsContext* gc, jint x1, jint y1, jint x2, jint y2){
+BSP_DECLARE_WEAK_FCNT DRAWING_Status UI_DRAWING_fillRectangle_2(MICROUI_GraphicsContext *gc, jint x1, jint y1, jint x2,
+                                                                jint y2) {
 	return UI_DRAWING_STUB_fillRectangle(gc, x1, y1, x2, y2);
 }
 
 // See the header file for the function documentation
-BSP_DECLARE_WEAK_FCNT DRAWING_Status UI_DRAWING_drawRoundedRectangle_2(MICROUI_GraphicsContext* gc, jint x, jint y, jint width, jint height, jint cornerEllipseWidth, jint cornerEllipseHeight){
+BSP_DECLARE_WEAK_FCNT DRAWING_Status UI_DRAWING_drawRoundedRectangle_2(MICROUI_GraphicsContext *gc, jint x, jint y,
+                                                                       jint width, jint height, jint cornerEllipseWidth,
+                                                                       jint cornerEllipseHeight) {
 	return UI_DRAWING_STUB_drawRoundedRectangle(gc, x, y, width, height, cornerEllipseWidth, cornerEllipseHeight);
 }
 
 // See the header file for the function documentation
-BSP_DECLARE_WEAK_FCNT DRAWING_Status UI_DRAWING_fillRoundedRectangle_2(MICROUI_GraphicsContext* gc, jint x, jint y, jint width, jint height, jint cornerEllipseWidth, jint cornerEllipseHeight){
+BSP_DECLARE_WEAK_FCNT DRAWING_Status UI_DRAWING_fillRoundedRectangle_2(MICROUI_GraphicsContext *gc, jint x, jint y,
+                                                                       jint width, jint height, jint cornerEllipseWidth,
+                                                                       jint cornerEllipseHeight) {
 	return UI_DRAWING_STUB_fillRoundedRectangle(gc, x, y, width, height, cornerEllipseWidth, cornerEllipseHeight);
 }
 
 // See the header file for the function documentation
-BSP_DECLARE_WEAK_FCNT DRAWING_Status UI_DRAWING_drawCircleArc_2(MICROUI_GraphicsContext* gc, jint x, jint y, jint diameter, jfloat startAngle, jfloat arcAngle){
+BSP_DECLARE_WEAK_FCNT DRAWING_Status UI_DRAWING_drawCircleArc_2(MICROUI_GraphicsContext *gc, jint x, jint y,
+                                                                jint diameter, jfloat startAngle, jfloat arcAngle) {
 	return UI_DRAWING_STUB_drawCircleArc(gc, x, y, diameter, startAngle, arcAngle);
 }
 
 // See the header file for the function documentation
-BSP_DECLARE_WEAK_FCNT DRAWING_Status UI_DRAWING_drawEllipseArc_2(MICROUI_GraphicsContext* gc, jint x, jint y, jint width, jint height, jfloat startAngle, jfloat arcAngle){
+BSP_DECLARE_WEAK_FCNT DRAWING_Status UI_DRAWING_drawEllipseArc_2(MICROUI_GraphicsContext *gc, jint x, jint y,
+                                                                 jint width, jint height, jfloat startAngle,
+                                                                 jfloat arcAngle) {
 	return UI_DRAWING_STUB_drawEllipseArc(gc, x, y, width, height, startAngle, arcAngle);
 }
 
 // See the header file for the function documentation
-BSP_DECLARE_WEAK_FCNT DRAWING_Status UI_DRAWING_fillCircleArc_2(MICROUI_GraphicsContext* gc, jint x, jint y, jint diameter, jfloat startAngle, jfloat arcAngle){
+BSP_DECLARE_WEAK_FCNT DRAWING_Status UI_DRAWING_fillCircleArc_2(MICROUI_GraphicsContext *gc, jint x, jint y,
+                                                                jint diameter, jfloat startAngle, jfloat arcAngle) {
 	return UI_DRAWING_STUB_fillCircleArc(gc, x, y, diameter, startAngle, arcAngle);
 }
 
 // See the header file for the function documentation
-BSP_DECLARE_WEAK_FCNT DRAWING_Status UI_DRAWING_fillEllipseArc_2(MICROUI_GraphicsContext* gc, jint x, jint y, jint width, jint height, jfloat startAngle, jfloat arcAngle){
+BSP_DECLARE_WEAK_FCNT DRAWING_Status UI_DRAWING_fillEllipseArc_2(MICROUI_GraphicsContext *gc, jint x, jint y,
+                                                                 jint width, jint height, jfloat startAngle,
+                                                                 jfloat arcAngle) {
 	return UI_DRAWING_STUB_fillEllipseArc(gc, x, y, width, height, startAngle, arcAngle);
 }
 
 // See the header file for the function documentation
-BSP_DECLARE_WEAK_FCNT DRAWING_Status UI_DRAWING_drawEllipse_2(MICROUI_GraphicsContext* gc, jint x, jint y, jint width, jint height){
+BSP_DECLARE_WEAK_FCNT DRAWING_Status UI_DRAWING_drawEllipse_2(MICROUI_GraphicsContext *gc, jint x, jint y, jint width,
+                                                              jint height) {
 	return UI_DRAWING_STUB_drawEllipse(gc, x, y, width, height);
 }
 
 // See the header file for the function documentation
-BSP_DECLARE_WEAK_FCNT DRAWING_Status UI_DRAWING_fillEllipse_2(MICROUI_GraphicsContext* gc, jint x, jint y, jint width, jint height){
+BSP_DECLARE_WEAK_FCNT DRAWING_Status UI_DRAWING_fillEllipse_2(MICROUI_GraphicsContext *gc, jint x, jint y, jint width,
+                                                              jint height) {
 	return UI_DRAWING_STUB_fillEllipse(gc, x, y, width, height);
 }
 
 // See the header file for the function documentation
-BSP_DECLARE_WEAK_FCNT DRAWING_Status UI_DRAWING_drawCircle_2(MICROUI_GraphicsContext* gc, jint x, jint y, jint diameter){
+BSP_DECLARE_WEAK_FCNT DRAWING_Status UI_DRAWING_drawCircle_2(MICROUI_GraphicsContext *gc, jint x, jint y,
+                                                             jint diameter) {
 	return UI_DRAWING_STUB_drawCircle(gc, x, y, diameter);
 }
 
 // See the header file for the function documentation
-BSP_DECLARE_WEAK_FCNT DRAWING_Status UI_DRAWING_fillCircle_2(MICROUI_GraphicsContext* gc, jint x, jint y, jint diameter){
+BSP_DECLARE_WEAK_FCNT DRAWING_Status UI_DRAWING_fillCircle_2(MICROUI_GraphicsContext *gc, jint x, jint y,
+                                                             jint diameter) {
 	return UI_DRAWING_STUB_fillCircle(gc, x, y, diameter);
 }
 
 // See the header file for the function documentation
-BSP_DECLARE_WEAK_FCNT DRAWING_Status UI_DRAWING_drawImage_2(MICROUI_GraphicsContext* gc, MICROUI_Image* img, jint regionX, jint regionY, jint width, jint height, jint x, jint y, jint alpha){
+BSP_DECLARE_WEAK_FCNT DRAWING_Status UI_DRAWING_drawImage_2(MICROUI_GraphicsContext *gc, MICROUI_Image *img,
+                                                            jint regionX, jint regionY, jint width, jint height, jint x,
+                                                            jint y, jint alpha) {
 	return UI_IMAGE_DRAWING_draw(gc, img, regionX, regionY, width, height, x, y, alpha);
 }
 
 // See the header file for the function documentation
-BSP_DECLARE_WEAK_FCNT DRAWING_Status UI_DRAWING_copyImage_2(MICROUI_GraphicsContext* gc, MICROUI_Image* img, jint regionX, jint regionY, jint width, jint height, jint x, jint y){
+BSP_DECLARE_WEAK_FCNT DRAWING_Status UI_DRAWING_copyImage_2(MICROUI_GraphicsContext *gc, MICROUI_Image *img,
+                                                            jint regionX, jint regionY, jint width, jint height, jint x,
+                                                            jint y) {
 	return UI_IMAGE_DRAWING_copy(gc, img, regionX, regionY, width, height, x, y);
 }
 
 // See the header file for the function documentation
-BSP_DECLARE_WEAK_FCNT DRAWING_Status UI_DRAWING_drawRegion_2(MICROUI_GraphicsContext* gc, jint regionX, jint regionY, jint width, jint height, jint x, jint y, jint alpha){
+BSP_DECLARE_WEAK_FCNT DRAWING_Status UI_DRAWING_drawRegion_2(MICROUI_GraphicsContext *gc, jint regionX, jint regionY,
+                                                             jint width, jint height, jint x, jint y, jint alpha) {
 	return UI_IMAGE_DRAWING_drawRegion(gc, regionX, regionY, width, height, x, y, alpha);
 }
 
 // See the header file for the function documentation
-BSP_DECLARE_WEAK_FCNT DRAWING_Status UI_DRAWING_drawThickFadedPoint_2(MICROUI_GraphicsContext* gc, jint x, jint y, jint thickness, jint fade){
+BSP_DECLARE_WEAK_FCNT DRAWING_Status UI_DRAWING_drawThickFadedPoint_2(MICROUI_GraphicsContext *gc, jint x, jint y,
+                                                                      jint thickness, jint fade) {
 	return UI_DRAWING_STUB_drawThickFadedPoint(gc, x, y, thickness, fade);
 }
 
 // See the header file for the function documentation
-BSP_DECLARE_WEAK_FCNT DRAWING_Status UI_DRAWING_drawThickFadedLine_2(MICROUI_GraphicsContext* gc, jint startX, jint startY, jint endX, jint endY, jint thickness, jint fade, DRAWING_Cap startCap, DRAWING_Cap endCap){
+BSP_DECLARE_WEAK_FCNT DRAWING_Status UI_DRAWING_drawThickFadedLine_2(MICROUI_GraphicsContext *gc, jint startX,
+                                                                     jint startY, jint endX, jint endY, jint thickness,
+                                                                     jint fade, DRAWING_Cap startCap,
+                                                                     DRAWING_Cap endCap) {
 	return UI_DRAWING_STUB_drawThickFadedLine(gc, startX, startY, endX, endY, thickness, fade, startCap, endCap);
 }
 
 // See the header file for the function documentation
-BSP_DECLARE_WEAK_FCNT DRAWING_Status UI_DRAWING_drawThickFadedCircle_2(MICROUI_GraphicsContext* gc, jint x, jint y, jint diameter, jint thickness, jint fade){
+BSP_DECLARE_WEAK_FCNT DRAWING_Status UI_DRAWING_drawThickFadedCircle_2(MICROUI_GraphicsContext *gc, jint x, jint y,
+                                                                       jint diameter, jint thickness, jint fade) {
 	return UI_DRAWING_STUB_drawThickFadedCircle(gc, x, y, diameter, thickness, fade);
 }
 
 // See the header file for the function documentation
-BSP_DECLARE_WEAK_FCNT DRAWING_Status UI_DRAWING_drawThickFadedCircleArc_2(MICROUI_GraphicsContext* gc, jint x, jint y, jint diameter, jfloat startAngle, jfloat arcAngle, jint thickness, jint fade, DRAWING_Cap start, DRAWING_Cap end){
-	return UI_DRAWING_STUB_drawThickFadedCircleArc(gc, x, y, diameter, startAngle, arcAngle, thickness, fade, start, end);
+BSP_DECLARE_WEAK_FCNT DRAWING_Status UI_DRAWING_drawThickFadedCircleArc_2(MICROUI_GraphicsContext *gc, jint x, jint y,
+                                                                          jint diameter, jfloat startAngle,
+                                                                          jfloat arcAngle, jint thickness, jint fade,
+                                                                          DRAWING_Cap start, DRAWING_Cap end) {
+	return UI_DRAWING_STUB_drawThickFadedCircleArc(gc, x, y, diameter, startAngle, arcAngle, thickness, fade, start,
+	                                               end);
 }
 
 // See the header file for the function documentation
-BSP_DECLARE_WEAK_FCNT DRAWING_Status UI_DRAWING_drawThickFadedEllipse_2(MICROUI_GraphicsContext* gc, jint x, jint y, jint width, jint height, jint thickness, jint fade){
+BSP_DECLARE_WEAK_FCNT DRAWING_Status UI_DRAWING_drawThickFadedEllipse_2(MICROUI_GraphicsContext *gc, jint x, jint y,
+                                                                        jint width, jint height, jint thickness,
+                                                                        jint fade) {
 	return UI_DRAWING_STUB_drawThickFadedEllipse(gc, x, y, width, height, thickness, fade);
 }
 
 // See the header file for the function documentation
-BSP_DECLARE_WEAK_FCNT DRAWING_Status UI_DRAWING_drawThickLine_2(MICROUI_GraphicsContext* gc, jint startX, jint startY, jint endX, jint endY, jint thickness){
+BSP_DECLARE_WEAK_FCNT DRAWING_Status UI_DRAWING_drawThickLine_2(MICROUI_GraphicsContext *gc, jint startX, jint startY,
+                                                                jint endX, jint endY, jint thickness) {
 	return UI_DRAWING_STUB_drawThickLine(gc, startX, startY, endX, endY, thickness);
 }
 
 // See the header file for the function documentation
-BSP_DECLARE_WEAK_FCNT DRAWING_Status UI_DRAWING_drawThickCircle_2(MICROUI_GraphicsContext* gc, jint x, jint y, jint diameter, jint thickness){
+BSP_DECLARE_WEAK_FCNT DRAWING_Status UI_DRAWING_drawThickCircle_2(MICROUI_GraphicsContext *gc, jint x, jint y,
+                                                                  jint diameter, jint thickness) {
 	return UI_DRAWING_STUB_drawThickCircle(gc, x, y, diameter, thickness);
 }
 
 // See the header file for the function documentation
-BSP_DECLARE_WEAK_FCNT DRAWING_Status UI_DRAWING_drawThickEllipse_2(MICROUI_GraphicsContext* gc, jint x, jint y, jint width, jint height, jint thickness){
+BSP_DECLARE_WEAK_FCNT DRAWING_Status UI_DRAWING_drawThickEllipse_2(MICROUI_GraphicsContext *gc, jint x, jint y,
+                                                                   jint width, jint height, jint thickness) {
 	return UI_DRAWING_STUB_drawThickEllipse(gc, x, y, width, height, thickness);
 }
 
 // See the header file for the function documentation
-BSP_DECLARE_WEAK_FCNT DRAWING_Status UI_DRAWING_drawThickCircleArc_2(MICROUI_GraphicsContext* gc, jint x, jint y, jint diameter, jfloat startAngle, jfloat arcAngle, jint thickness){
+BSP_DECLARE_WEAK_FCNT DRAWING_Status UI_DRAWING_drawThickCircleArc_2(MICROUI_GraphicsContext *gc, jint x, jint y,
+                                                                     jint diameter, jfloat startAngle, jfloat arcAngle,
+                                                                     jint thickness) {
 	return UI_DRAWING_STUB_drawThickCircleArc(gc, x, y, diameter, startAngle, arcAngle, thickness);
 }
 
 // See the header file for the function documentation
-BSP_DECLARE_WEAK_FCNT DRAWING_Status UI_DRAWING_drawFlippedImage_2(MICROUI_GraphicsContext* gc, MICROUI_Image* img, jint regionX, jint regionY, jint width, jint height, jint x, jint y, DRAWING_Flip transformation, jint alpha){
+BSP_DECLARE_WEAK_FCNT DRAWING_Status UI_DRAWING_drawFlippedImage_2(MICROUI_GraphicsContext *gc, MICROUI_Image *img,
+                                                                   jint regionX, jint regionY, jint width, jint height,
+                                                                   jint x, jint y, DRAWING_Flip transformation,
+                                                                   jint alpha) {
 	return UI_IMAGE_DRAWING_drawFlipped(gc, img, regionX, regionY, width, height, x, y, transformation, alpha);
 }
 
 // See the header file for the function documentation
-BSP_DECLARE_WEAK_FCNT DRAWING_Status UI_DRAWING_drawRotatedImageNearestNeighbor_2(MICROUI_GraphicsContext* gc, MICROUI_Image* img, jint x, jint y, jint rotationX, jint rotationY, jfloat angle, jint alpha){
+BSP_DECLARE_WEAK_FCNT DRAWING_Status UI_DRAWING_drawRotatedImageNearestNeighbor_2(MICROUI_GraphicsContext *gc,
+                                                                                  MICROUI_Image *img, jint x, jint y,
+                                                                                  jint rotationX, jint rotationY,
+                                                                                  jfloat angle, jint alpha) {
 	return UI_IMAGE_DRAWING_drawRotatedNearestNeighbor(gc, img, x, y, rotationX, rotationY, angle, alpha);
 }
 
 // See the header file for the function documentation
-BSP_DECLARE_WEAK_FCNT DRAWING_Status UI_DRAWING_drawRotatedImageBilinear_2(MICROUI_GraphicsContext* gc, MICROUI_Image* img, jint x, jint y, jint rotationX, jint rotationY, jfloat angle, jint alpha){
+BSP_DECLARE_WEAK_FCNT DRAWING_Status UI_DRAWING_drawRotatedImageBilinear_2(MICROUI_GraphicsContext *gc,
+                                                                           MICROUI_Image *img, jint x, jint y,
+                                                                           jint rotationX, jint rotationY, jfloat angle,
+                                                                           jint alpha) {
 	return UI_IMAGE_DRAWING_drawRotatedBilinear(gc, img, x, y, rotationX, rotationY, angle, alpha);
 }
 
 // See the header file for the function documentation
-BSP_DECLARE_WEAK_FCNT DRAWING_Status UI_DRAWING_drawScaledImageNearestNeighbor_2(MICROUI_GraphicsContext* gc, MICROUI_Image* img, jint x, jint y, jfloat factorX, jfloat factorY, jint alpha){
+BSP_DECLARE_WEAK_FCNT DRAWING_Status UI_DRAWING_drawScaledImageNearestNeighbor_2(MICROUI_GraphicsContext *gc,
+                                                                                 MICROUI_Image *img, jint x, jint y,
+                                                                                 jfloat factorX, jfloat factorY,
+                                                                                 jint alpha) {
 	return UI_IMAGE_DRAWING_drawScaledNearestNeighbor(gc, img, x, y, factorX, factorY, alpha);
 }
 
 // See the header file for the function documentation
-BSP_DECLARE_WEAK_FCNT DRAWING_Status UI_DRAWING_drawScaledImageBilinear_2(MICROUI_GraphicsContext* gc, MICROUI_Image* img, jint x, jint y, jfloat factorX, jfloat factorY, jint alpha){
+BSP_DECLARE_WEAK_FCNT DRAWING_Status UI_DRAWING_drawScaledImageBilinear_2(MICROUI_GraphicsContext *gc,
+                                                                          MICROUI_Image *img, jint x, jint y,
+                                                                          jfloat factorX, jfloat factorY, jint alpha) {
 	return UI_IMAGE_DRAWING_drawScaledBilinear(gc, img, x, y, factorX, factorY, alpha);
 }
 

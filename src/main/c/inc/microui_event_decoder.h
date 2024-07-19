@@ -9,7 +9,7 @@
  * @file
  * @brief See microui_event_decoder.c.
  * @author MicroEJ Developer Team
- * @version 4.0.1
+ * @version 4.1.0
  * @since MicroEJ UI Pack 13.1.0
  */
 
@@ -87,7 +87,8 @@ void MICROUI_EVENT_DECODER_drop_data(uint32_t data, uint32_t index);
  * @param[in] index the event's index in queue.
  * @param[out] fct_data_decoder function to decode the data of the event.
  */
-void MICROUI_EVENT_DECODER_decode_event(uint32_t event, uint32_t index, MICROUI_EVENT_DECODER_decode_event_data* fct_data_decoder);
+void MICROUI_EVENT_DECODER_decode_event(uint32_t event, uint32_t index,
+                                        MICROUI_EVENT_DECODER_decode_event_data *fct_data_decoder);
 
 #endif // MICROUIEVENTDECODER_ENABLED
 

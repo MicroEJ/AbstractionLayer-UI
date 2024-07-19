@@ -1,4 +1,3 @@
-
 /*
  * Copyright 2023-2024 MicroEJ Corp. All rights reserved.
  * Use of this source code is governed by a BSD-style license that can be found with this software.
@@ -10,7 +9,7 @@
  * display buffer strategy (BRS) "legacy"
  * @see UI_DISPLAY_BRS_LEGACY comment
  * @author MicroEJ Developer Team
- * @version 4.0.1
+ * @version 4.1.0
  */
 
 #include "ui_display_brs.h"
@@ -21,10 +20,10 @@
 // --------------------------------------------------------------------------------
 
 static ui_rect_t flush_bounds = {
-		.x1 = INT16_MAX,
-		.y1 = INT16_MAX,
-		.x2 = 0,
-		.y2 = 0,
+	.x1 = INT16_MAX,
+	.y1 = INT16_MAX,
+	.x2 = 0,
+	.y2 = 0,
 };
 
 // --------------------------------------------------------------------------------
@@ -32,7 +31,7 @@ static ui_rect_t flush_bounds = {
 // --------------------------------------------------------------------------------
 
 // See the header file for the function documentation
-DRAWING_Status LLUI_DISPLAY_IMPL_newDrawingRegion(MICROUI_GraphicsContext* gc, ui_rect_t* region, bool drawing_now) {
+DRAWING_Status LLUI_DISPLAY_IMPL_newDrawingRegion(MICROUI_GraphicsContext *gc, ui_rect_t *region, bool drawing_now) {
 	(void)gc;
 	(void)drawing_now;
 	flush_bounds.x1 = MIN(flush_bounds.x1, region->x1);
@@ -42,9 +41,10 @@ DRAWING_Status LLUI_DISPLAY_IMPL_newDrawingRegion(MICROUI_GraphicsContext* gc, u
 	return DRAWING_DONE;
 }
 
-DRAWING_Status LLUI_DISPLAY_IMPL_refresh(MICROUI_GraphicsContext* gc, uint8_t flushIdentifier) {
-
-	LLTRACE_record_event_u32x6(LLUI_EVENT_group, LLUI_EVENT_offset + UI_LOG_BRS_FlushSingle, flushIdentifier, (uint32_t)LLUI_DISPLAY_getBufferAddress(&gc->image), flush_bounds.x1, flush_bounds.y1, flush_bounds.x2, flush_bounds.y2);
+DRAWING_Status LLUI_DISPLAY_IMPL_refresh(MICROUI_GraphicsContext *gc, uint8_t flushIdentifier) {
+	LLTRACE_record_event_u32x6(LLUI_EVENT_group, LLUI_EVENT_offset + UI_LOG_BRS_FlushSingle, flushIdentifier,
+	                           (uint32_t)LLUI_DISPLAY_getBufferAddress(&gc->image), flush_bounds.x1, flush_bounds.y1,
+	                           flush_bounds.x2, flush_bounds.y2);
 
 	LLUI_DISPLAY_IMPL_flush(gc, flushIdentifier, &flush_bounds, 1);
 

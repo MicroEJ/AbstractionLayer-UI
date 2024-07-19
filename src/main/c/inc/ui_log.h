@@ -1,4 +1,4 @@
-/* 
+/*
  * Copyright 2024 MicroEJ Corp. All rights reserved.
  * Use of this source code is governed by a BSD-style license that can be found with this software.
  */
@@ -28,13 +28,12 @@ extern "C" {
  * 		LLTRACE_record_event_u32(LLUI_EVENT_group, LLUI_EVENT_offset + MY_EVENT_OFFSET, my_event_data);
  *
  * @author MicroEJ Developer Team
- * @version 4.0.1
+ * @version 4.1.0
  */
 
 // --------------------------------------------------------------------------------
 // Includes
 // --------------------------------------------------------------------------------
-
 
 /*
  * @brief Includes right header file according the Architecture.
@@ -61,13 +60,13 @@ extern "C" {
 /*
  * @brief Identifies the logs for the Buffer Refresh Strategies (BRS).
  */
-#define UI_LOG_BRS_NewDrawing    (10)	// New drawing region (%u,%u) to (%u,%u)
-#define UI_LOG_BRS_FlushSingle   (11)	// Flush LCD (id=%u buffer=%p) single region (%u,%u) to (%u,%u)
-#define UI_LOG_BRS_FlushMulti    (12)	// Flush LCD (id=%u buffer=%p) %u regions
-#define UI_LOG_BRS_AddRegion     (13)	// Add region (%u,%u) to (%u,%u)
-#define UI_LOG_BRS_RemoveRegion  (14)	// Remove region (%u,%u) to (%u,%u)
-#define UI_LOG_BRS_RestoreRegion (15)	// Restore region (%u,%u) to (%u,%u)
-#define UI_LOG_BRS_ClearList     (16)	// Clear the list of regions
+#define UI_LOG_BRS_NewDrawing    (10)   // New drawing region (%u,%u) to (%u,%u)
+#define UI_LOG_BRS_FlushSingle   (11)   // Flush LCD (id=%u buffer=%p) single region (%u,%u) to (%u,%u)
+#define UI_LOG_BRS_FlushMulti    (12)   // Flush LCD (id=%u buffer=%p) %u regions
+#define UI_LOG_BRS_AddRegion     (13)   // Add region (%u,%u) to (%u,%u)
+#define UI_LOG_BRS_RemoveRegion  (14)   // Remove region (%u,%u) to (%u,%u)
+#define UI_LOG_BRS_RestoreRegion (15)   // Restore region (%u,%u) to (%u,%u)
+#define UI_LOG_BRS_ClearList     (16)   // Clear the list of regions
 
 /*
  * @brief Compatibility of Architecture 7 with Architecture 8: use the prototypes
@@ -87,7 +86,7 @@ extern "C" {
 #define LLTRACE_record_event_u32x10 TRACE_record_event_u32x10
 #define LLTRACE_record_event_end TRACE_record_event_end
 #define LLTRACE_record_event_end_u32 TRACE_record_event_end_u32
-#endif
+#endif // if UI_LOG_LLTRACE == (0u)
 
 // --------------------------------------------------------------------------------
 // Fields

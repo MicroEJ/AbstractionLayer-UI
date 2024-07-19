@@ -1,4 +1,4 @@
-/* 
+/*
  * Copyright 2020-2024 MicroEJ Corp. All rights reserved.
  * Use of this source code is governed by a BSD-style license that can be found with this software.
  */
@@ -73,7 +73,7 @@ extern "C" {
  * the flush dirty region as explained in LLUI_PAINTER_impl.h.
  *
  * @author MicroEJ Developer Team
- * @version 4.0.1
+ * @version 4.1.0
  */
 
 // --------------------------------------------------------------------------------
@@ -91,8 +91,8 @@ extern "C" {
  * @brief Concat two defines
  */
 #ifndef CONCAT
-#define CONCAT0(p,s) p ## s
-#define CONCAT(p,s) CONCAT0(p,s)
+#define CONCAT0(p, s) p ## s
+#define CONCAT(p, s) CONCAT0(p, s)
 #endif
 
 // --------------------------------------------------------------------------------
@@ -132,7 +132,8 @@ bool UI_DRAWING_is_drawer_2(jbyte image_format);
  *
  * @see LLUI_DISPLAY_IMPL_getNewImageStrideInBytes()
  */
-uint32_t UI_DRAWING_getNewImageStrideInBytes(jbyte image_format, uint32_t image_width, uint32_t image_height, uint32_t default_stride);
+uint32_t UI_DRAWING_getNewImageStrideInBytes(jbyte image_format, uint32_t image_width, uint32_t image_height,
+                                             uint32_t default_stride);
 
 /*
  * @brief Adjusts the new image characteristics: data size and alignment.
@@ -146,7 +147,8 @@ uint32_t UI_DRAWING_getNewImageStrideInBytes(jbyte image_format, uint32_t image_
  *
  * @see LLUI_DISPLAY_IMPL_adjustNewImageCharacteristics()
  */
-void UI_DRAWING_adjustNewImageCharacteristics(jbyte image_format, uint32_t width, uint32_t height, uint32_t* data_size, uint32_t* data_alignment);
+void UI_DRAWING_adjustNewImageCharacteristics(jbyte image_format, uint32_t width, uint32_t height, uint32_t *data_size,
+                                              uint32_t *data_alignment);
 
 /*
  * @brief Initializes the image's buffer.
@@ -155,7 +157,7 @@ void UI_DRAWING_adjustNewImageCharacteristics(jbyte image_format, uint32_t width
  *
  * @see LLUI_DISPLAY_IMPL_initializeNewImage()
  */
-void UI_DRAWING_initializeNewImage(MICROUI_Image* image);
+void UI_DRAWING_initializeNewImage(MICROUI_Image *image);
 
 /*
  * @brief Frees the image's resources (if any). This function is called just before releasing
@@ -165,7 +167,7 @@ void UI_DRAWING_initializeNewImage(MICROUI_Image* image);
  *
  * @see LLUI_DISPLAY_IMPL_freeImageResources()
  */
-void UI_DRAWING_freeImageResources(MICROUI_Image* image);
+void UI_DRAWING_freeImageResources(MICROUI_Image *image);
 
 /*
  * @brief Draws a pixel at given position.
@@ -176,7 +178,7 @@ void UI_DRAWING_freeImageResources(MICROUI_Image* image);
  *
  * @return the drawing status.
  */
-DRAWING_Status UI_DRAWING_writePixel(MICROUI_GraphicsContext* gc, jint x, jint y);
+DRAWING_Status UI_DRAWING_writePixel(MICROUI_GraphicsContext *gc, jint x, jint y);
 
 /*
  * @brief Draws a line at between points startX,startY (included) and endX,endY (included).
@@ -190,7 +192,7 @@ DRAWING_Status UI_DRAWING_writePixel(MICROUI_GraphicsContext* gc, jint x, jint y
  *
  * @return the drawing status.
  */
-DRAWING_Status UI_DRAWING_drawLine(MICROUI_GraphicsContext* gc, jint startX, jint startY, jint endX, jint endY);
+DRAWING_Status UI_DRAWING_drawLine(MICROUI_GraphicsContext *gc, jint startX, jint startY, jint endX, jint endY);
 
 /*
  * @brief Draws a horizontal line at between points x1,y (included) and x2,y (included).
@@ -203,7 +205,7 @@ DRAWING_Status UI_DRAWING_drawLine(MICROUI_GraphicsContext* gc, jint startX, jin
  *
  * @return the drawing status.
  */
-DRAWING_Status UI_DRAWING_drawHorizontalLine(MICROUI_GraphicsContext* gc, jint x1, jint x2, jint y);
+DRAWING_Status UI_DRAWING_drawHorizontalLine(MICROUI_GraphicsContext *gc, jint x1, jint x2, jint y);
 
 /*
  * @brief Draws a vertical line at between points x,y1 (included) and x,y2 (included).
@@ -216,7 +218,7 @@ DRAWING_Status UI_DRAWING_drawHorizontalLine(MICROUI_GraphicsContext* gc, jint x
  *
  * @return the drawing status.
  */
-DRAWING_Status UI_DRAWING_drawVerticalLine(MICROUI_GraphicsContext* gc, jint x, jint y1, jint y2);
+DRAWING_Status UI_DRAWING_drawVerticalLine(MICROUI_GraphicsContext *gc, jint x, jint y1, jint y2);
 
 /*
  * @brief Draws an orthogonal rectangle at from top-left point x1,y1 (included) and bottom-right
@@ -231,7 +233,7 @@ DRAWING_Status UI_DRAWING_drawVerticalLine(MICROUI_GraphicsContext* gc, jint x, 
  *
  * @return the drawing status.
  */
-DRAWING_Status UI_DRAWING_drawRectangle(MICROUI_GraphicsContext* gc, jint x1, jint y1, jint x2, jint y2);
+DRAWING_Status UI_DRAWING_drawRectangle(MICROUI_GraphicsContext *gc, jint x1, jint y1, jint x2, jint y2);
 
 /*
  * @brief Fills a rectangle at from top-left point x1,y1 (included) and bottom-right
@@ -246,7 +248,7 @@ DRAWING_Status UI_DRAWING_drawRectangle(MICROUI_GraphicsContext* gc, jint x1, ji
  *
  * @return the drawing status.
  */
-DRAWING_Status UI_DRAWING_fillRectangle(MICROUI_GraphicsContext* gc, jint x1, jint y1, jint x2, jint y2);
+DRAWING_Status UI_DRAWING_fillRectangle(MICROUI_GraphicsContext *gc, jint x1, jint y1, jint x2, jint y2);
 
 /*
  * @brief Draws a rounded rectangle at from top-left point x,y (included) and bottom-right
@@ -262,7 +264,8 @@ DRAWING_Status UI_DRAWING_fillRectangle(MICROUI_GraphicsContext* gc, jint x1, ji
  *
  * @return the drawing status.
  */
-DRAWING_Status UI_DRAWING_drawRoundedRectangle(MICROUI_GraphicsContext* gc, jint x, jint y, jint width, jint height, jint cornerEllipseWidth, jint cornerEllipseHeight);
+DRAWING_Status UI_DRAWING_drawRoundedRectangle(MICROUI_GraphicsContext *gc, jint x, jint y, jint width, jint height,
+                                               jint cornerEllipseWidth, jint cornerEllipseHeight);
 
 /*
  * @brief Fills a rounded rectangle at from top-left point x,y (included) and bottom-right
@@ -278,7 +281,8 @@ DRAWING_Status UI_DRAWING_drawRoundedRectangle(MICROUI_GraphicsContext* gc, jint
  *
  * @return the drawing status.
  */
-DRAWING_Status UI_DRAWING_fillRoundedRectangle(MICROUI_GraphicsContext* gc, jint x, jint y, jint width, jint height, jint cornerEllipseWidth, jint cornerEllipseHeight);
+DRAWING_Status UI_DRAWING_fillRoundedRectangle(MICROUI_GraphicsContext *gc, jint x, jint y, jint width, jint height,
+                                               jint cornerEllipseWidth, jint cornerEllipseHeight);
 
 /*
  * @brief Draws a circular arc covering the square defined by top-left point x,y (included)
@@ -308,7 +312,8 @@ DRAWING_Status UI_DRAWING_fillRoundedRectangle(MICROUI_GraphicsContext* gc, jint
  *
  * @return the drawing status.
  */
-DRAWING_Status UI_DRAWING_drawCircleArc(MICROUI_GraphicsContext* gc, jint x, jint y, jint diameter, jfloat startAngle, jfloat arcAngle);
+DRAWING_Status UI_DRAWING_drawCircleArc(MICROUI_GraphicsContext *gc, jint x, jint y, jint diameter, jfloat startAngle,
+                                        jfloat arcAngle);
 
 /*
  * @brief Draws an elliptical arc covering the rectangle defined by top-left point x,y (included)
@@ -340,7 +345,8 @@ DRAWING_Status UI_DRAWING_drawCircleArc(MICROUI_GraphicsContext* gc, jint x, jin
  *
  * @return the drawing status.
  */
-DRAWING_Status UI_DRAWING_drawEllipseArc(MICROUI_GraphicsContext* gc, jint x, jint y, jint width, jint height, jfloat startAngle, jfloat arcAngle);
+DRAWING_Status UI_DRAWING_drawEllipseArc(MICROUI_GraphicsContext *gc, jint x, jint y, jint width, jint height,
+                                         jfloat startAngle, jfloat arcAngle);
 
 /*
  * @brief Fills a circular arc covering the square defined by top-left point x,y (included)
@@ -370,7 +376,8 @@ DRAWING_Status UI_DRAWING_drawEllipseArc(MICROUI_GraphicsContext* gc, jint x, ji
  *
  * @return the drawing status.
  */
-DRAWING_Status UI_DRAWING_fillCircleArc(MICROUI_GraphicsContext* gc, jint x, jint y, jint diameter, jfloat startAngle, jfloat arcAngle);
+DRAWING_Status UI_DRAWING_fillCircleArc(MICROUI_GraphicsContext *gc, jint x, jint y, jint diameter, jfloat startAngle,
+                                        jfloat arcAngle);
 
 /*
  * @brief Fills an elliptical arc covering the rectangle defined by top-left point x,y (included)
@@ -402,7 +409,8 @@ DRAWING_Status UI_DRAWING_fillCircleArc(MICROUI_GraphicsContext* gc, jint x, jin
  *
  * @return the drawing status.
  */
-DRAWING_Status UI_DRAWING_fillEllipseArc(MICROUI_GraphicsContext* gc, jint x, jint y, jint width, jint height, jfloat startAngle, jfloat arcAngle);
+DRAWING_Status UI_DRAWING_fillEllipseArc(MICROUI_GraphicsContext *gc, jint x, jint y, jint width, jint height,
+                                         jfloat startAngle, jfloat arcAngle);
 
 /*
  * @brief Draws an ellipse covering the rectangle defined by top-left point x,y (included)
@@ -419,7 +427,7 @@ DRAWING_Status UI_DRAWING_fillEllipseArc(MICROUI_GraphicsContext* gc, jint x, ji
  *
  * @return the drawing status.
  */
-DRAWING_Status UI_DRAWING_drawEllipse(MICROUI_GraphicsContext* gc, jint x, jint y, jint width, jint height);
+DRAWING_Status UI_DRAWING_drawEllipse(MICROUI_GraphicsContext *gc, jint x, jint y, jint width, jint height);
 
 /*
  * @brief Fills an ellipse covering the rectangle defined by top-left point x,y (included)
@@ -435,7 +443,7 @@ DRAWING_Status UI_DRAWING_drawEllipse(MICROUI_GraphicsContext* gc, jint x, jint 
  *
  * @return the drawing status.
  */
-DRAWING_Status UI_DRAWING_fillEllipse(MICROUI_GraphicsContext* gc, jint x, jint y, jint width, jint height);
+DRAWING_Status UI_DRAWING_fillEllipse(MICROUI_GraphicsContext *gc, jint x, jint y, jint width, jint height);
 
 /*
  * @brief Draws a circle covering the square defined by top-left point x,y (included)
@@ -450,7 +458,7 @@ DRAWING_Status UI_DRAWING_fillEllipse(MICROUI_GraphicsContext* gc, jint x, jint 
  *
  * @return the drawing status.
  */
-DRAWING_Status UI_DRAWING_drawCircle(MICROUI_GraphicsContext* gc, jint x, jint y, jint diameter);
+DRAWING_Status UI_DRAWING_drawCircle(MICROUI_GraphicsContext *gc, jint x, jint y, jint diameter);
 
 /*
  * @brief Fills a circle covering the square defined by top-left point x,y (included)
@@ -465,7 +473,7 @@ DRAWING_Status UI_DRAWING_drawCircle(MICROUI_GraphicsContext* gc, jint x, jint y
  *
  * @return the drawing status.
  */
-DRAWING_Status UI_DRAWING_fillCircle(MICROUI_GraphicsContext* gc, jint x, jint y, jint diameter);
+DRAWING_Status UI_DRAWING_fillCircle(MICROUI_GraphicsContext *gc, jint x, jint y, jint diameter);
 
 /*
  * @brief Draws a region of an image.
@@ -501,7 +509,8 @@ DRAWING_Status UI_DRAWING_fillCircle(MICROUI_GraphicsContext* gc, jint x, jint y
  *
  * @return the drawing status.
  */
-DRAWING_Status UI_DRAWING_drawImage(MICROUI_GraphicsContext* gc, MICROUI_Image* img, jint regionX, jint regionY, jint width, jint height, jint x, jint y, jint alpha);
+DRAWING_Status UI_DRAWING_drawImage(MICROUI_GraphicsContext *gc, MICROUI_Image *img, jint regionX, jint regionY,
+                                    jint width, jint height, jint x, jint y, jint alpha);
 
 /*
  * @brief Copy a region of an image in another image with the same pixel format.
@@ -531,7 +540,8 @@ DRAWING_Status UI_DRAWING_drawImage(MICROUI_GraphicsContext* gc, MICROUI_Image* 
  *
  * @return the drawing status.
  */
-DRAWING_Status UI_DRAWING_copyImage(MICROUI_GraphicsContext* gc, MICROUI_Image* img, jint regionX, jint regionY, jint width, jint height, jint x, jint y);
+DRAWING_Status UI_DRAWING_copyImage(MICROUI_GraphicsContext *gc, MICROUI_Image *img, jint regionX, jint regionY,
+                                    jint width, jint height, jint x, jint y);
 
 /*
  * @brief Draw a region of an image in the same image.
@@ -557,7 +567,8 @@ DRAWING_Status UI_DRAWING_copyImage(MICROUI_GraphicsContext* gc, MICROUI_Image* 
  *
  * @return the drawing status.
  */
-DRAWING_Status UI_DRAWING_drawRegion(MICROUI_GraphicsContext* gc, jint regionX, jint regionY, jint width, jint height, jint x, jint y, jint alpha);
+DRAWING_Status UI_DRAWING_drawRegion(MICROUI_GraphicsContext *gc, jint regionX, jint regionY, jint width, jint height,
+                                     jint x, jint y, jint alpha);
 
 /*
  * @brief Draws a thick point with fade at given position.
@@ -570,7 +581,7 @@ DRAWING_Status UI_DRAWING_drawRegion(MICROUI_GraphicsContext* gc, jint regionX, 
  *
  * @return the drawing status.
  */
-DRAWING_Status UI_DRAWING_drawThickFadedPoint(MICROUI_GraphicsContext* gc, jint x, jint y, jint thickness, jint fade);
+DRAWING_Status UI_DRAWING_drawThickFadedPoint(MICROUI_GraphicsContext *gc, jint x, jint y, jint thickness, jint fade);
 
 /*
  * @brief Draws a thick line with fade between given points.
@@ -587,7 +598,9 @@ DRAWING_Status UI_DRAWING_drawThickFadedPoint(MICROUI_GraphicsContext* gc, jint 
  *
  * @return the drawing status.
  */
-DRAWING_Status UI_DRAWING_drawThickFadedLine(MICROUI_GraphicsContext* gc, jint startX, jint startY, jint endX, jint endY, jint thickness, jint fade, DRAWING_Cap startCap, DRAWING_Cap endCap);
+DRAWING_Status UI_DRAWING_drawThickFadedLine(MICROUI_GraphicsContext *gc, jint startX, jint startY, jint endX,
+                                             jint endY, jint thickness, jint fade, DRAWING_Cap startCap,
+                                             DRAWING_Cap endCap);
 
 /*
  * @brief Draws a thick circle with fade covering the square specified by its diameter.
@@ -603,7 +616,8 @@ DRAWING_Status UI_DRAWING_drawThickFadedLine(MICROUI_GraphicsContext* gc, jint s
  *
  * @return the drawing status.
  */
-DRAWING_Status UI_DRAWING_drawThickFadedCircle(MICROUI_GraphicsContext* gc, jint x, jint y, jint diameter, jint thickness, jint fade);
+DRAWING_Status UI_DRAWING_drawThickFadedCircle(MICROUI_GraphicsContext *gc, jint x, jint y, jint diameter,
+                                               jint thickness, jint fade);
 
 /*
  * @brief Draws a thick circle with fade arc covering the specified square.
@@ -636,7 +650,9 @@ DRAWING_Status UI_DRAWING_drawThickFadedCircle(MICROUI_GraphicsContext* gc, jint
  *
  * @return the drawing status.
  */
-DRAWING_Status UI_DRAWING_drawThickFadedCircleArc(MICROUI_GraphicsContext* gc, jint x, jint y, jint diameter, jfloat startAngle, jfloat arcAngle, jint thickness, jint fade, DRAWING_Cap start, DRAWING_Cap end);
+DRAWING_Status UI_DRAWING_drawThickFadedCircleArc(MICROUI_GraphicsContext *gc, jint x, jint y, jint diameter,
+                                                  jfloat startAngle, jfloat arcAngle, jint thickness, jint fade,
+                                                  DRAWING_Cap start, DRAWING_Cap end);
 
 /*
  * @brief Draws a thick ellipse with fade covering the specified rectangle.
@@ -656,7 +672,8 @@ DRAWING_Status UI_DRAWING_drawThickFadedCircleArc(MICROUI_GraphicsContext* gc, j
  *
  * @return the drawing status.
  */
-DRAWING_Status UI_DRAWING_drawThickFadedEllipse(MICROUI_GraphicsContext* gc, jint x, jint y, jint width, jint height, jint thickness, jint fade);
+DRAWING_Status UI_DRAWING_drawThickFadedEllipse(MICROUI_GraphicsContext *gc, jint x, jint y, jint width, jint height,
+                                                jint thickness, jint fade);
 
 /*
  * @brief Draws a thick line between given points.
@@ -670,7 +687,8 @@ DRAWING_Status UI_DRAWING_drawThickFadedEllipse(MICROUI_GraphicsContext* gc, jin
  *
  * @return the drawing status.
  */
-DRAWING_Status UI_DRAWING_drawThickLine(MICROUI_GraphicsContext* gc, jint startX, jint startY, jint endX, jint endY, jint thickness);
+DRAWING_Status UI_DRAWING_drawThickLine(MICROUI_GraphicsContext *gc, jint startX, jint startY, jint endX, jint endY,
+                                        jint thickness);
 
 /*
  * @brief Draws a thick circle covering the square specified by its diameter.
@@ -685,7 +703,7 @@ DRAWING_Status UI_DRAWING_drawThickLine(MICROUI_GraphicsContext* gc, jint startX
  *
  * @return the drawing status.
  */
-DRAWING_Status UI_DRAWING_drawThickCircle(MICROUI_GraphicsContext* gc, jint x, jint y, jint diameter, jint thickness);
+DRAWING_Status UI_DRAWING_drawThickCircle(MICROUI_GraphicsContext *gc, jint x, jint y, jint diameter, jint thickness);
 
 /*
  * @brief Draws a thick ellipse covering the specified rectangle.
@@ -704,7 +722,8 @@ DRAWING_Status UI_DRAWING_drawThickCircle(MICROUI_GraphicsContext* gc, jint x, j
  *
  * @return the drawing status.
  */
-DRAWING_Status UI_DRAWING_drawThickEllipse(MICROUI_GraphicsContext* gc, jint x, jint y, jint width, jint height, jint thickness);
+DRAWING_Status UI_DRAWING_drawThickEllipse(MICROUI_GraphicsContext *gc, jint x, jint y, jint width, jint height,
+                                           jint thickness);
 
 /*
  * @brief Draws a thick arc covering the square specified by its diameter.
@@ -729,7 +748,8 @@ DRAWING_Status UI_DRAWING_drawThickEllipse(MICROUI_GraphicsContext* gc, jint x, 
  *
  * @return the drawing status.
  */
-DRAWING_Status UI_DRAWING_drawThickCircleArc(MICROUI_GraphicsContext* gc, jint x, jint y, jint diameter, jfloat startAngle, jfloat arcAngle, jint thickness);
+DRAWING_Status UI_DRAWING_drawThickCircleArc(MICROUI_GraphicsContext *gc, jint x, jint y, jint diameter,
+                                             jfloat startAngle, jfloat arcAngle, jint thickness);
 
 /*
  * @brief Draws an image applying a flip (0, 90, 180 or 270 degrees with or without
@@ -748,7 +768,9 @@ DRAWING_Status UI_DRAWING_drawThickCircleArc(MICROUI_GraphicsContext* gc, jint x
  *
  * @return the drawing status.
  */
-DRAWING_Status UI_DRAWING_drawFlippedImage(MICROUI_GraphicsContext* gc, MICROUI_Image* img, jint regionX, jint regionY, jint width, jint height, jint x, jint y, DRAWING_Flip transformation, jint alpha);
+DRAWING_Status UI_DRAWING_drawFlippedImage(MICROUI_GraphicsContext *gc, MICROUI_Image *img, jint regionX, jint regionY,
+                                           jint width, jint height, jint x, jint y, DRAWING_Flip transformation,
+                                           jint alpha);
 
 /*
  * @brief Draws an image applying a free rotation (0 to 360 degrees).
@@ -771,7 +793,9 @@ DRAWING_Status UI_DRAWING_drawFlippedImage(MICROUI_GraphicsContext* gc, MICROUI_
  *
  * @return the drawing status.
  */
-DRAWING_Status UI_DRAWING_drawRotatedImageNearestNeighbor(MICROUI_GraphicsContext* gc, MICROUI_Image* img, jint x, jint y, jint rotationX, jint rotationY, jfloat angle, jint alpha);
+DRAWING_Status UI_DRAWING_drawRotatedImageNearestNeighbor(MICROUI_GraphicsContext *gc, MICROUI_Image *img, jint x,
+                                                          jint y, jint rotationX, jint rotationY, jfloat angle,
+                                                          jint alpha);
 
 /*
  * @brief Draws an image applying a free rotation (0 to 360 degrees).
@@ -795,7 +819,8 @@ DRAWING_Status UI_DRAWING_drawRotatedImageNearestNeighbor(MICROUI_GraphicsContex
  *
  * @return the drawing status.
  */
-DRAWING_Status UI_DRAWING_drawRotatedImageBilinear(MICROUI_GraphicsContext* gc, MICROUI_Image* img, jint x, jint y, jint rotationX, jint rotationY, jfloat angle, jint alpha);
+DRAWING_Status UI_DRAWING_drawRotatedImageBilinear(MICROUI_GraphicsContext *gc, MICROUI_Image *img, jint x, jint y,
+                                                   jint rotationX, jint rotationY, jfloat angle, jint alpha);
 
 /*
  * @brief Draws an image applying a scaling.
@@ -813,7 +838,8 @@ DRAWING_Status UI_DRAWING_drawRotatedImageBilinear(MICROUI_GraphicsContext* gc, 
  *
  * @return the drawing status.
  */
-DRAWING_Status UI_DRAWING_drawScaledImageNearestNeighbor(MICROUI_GraphicsContext* gc, MICROUI_Image* img, jint x, jint y, jfloat factorX, jfloat factorY, jint alpha);
+DRAWING_Status UI_DRAWING_drawScaledImageNearestNeighbor(MICROUI_GraphicsContext *gc, MICROUI_Image *img, jint x,
+                                                         jint y, jfloat factorX, jfloat factorY, jint alpha);
 
 /*
  * @brief Draws an image applying a scaling.
@@ -832,7 +858,8 @@ DRAWING_Status UI_DRAWING_drawScaledImageNearestNeighbor(MICROUI_GraphicsContext
  *
  * @return the drawing status.
  */
-DRAWING_Status UI_DRAWING_drawScaledImageBilinear(MICROUI_GraphicsContext* gc, MICROUI_Image* img, jint x, jint y, jfloat factorX, jfloat factorY, jint alpha);
+DRAWING_Status UI_DRAWING_drawScaledImageBilinear(MICROUI_GraphicsContext *gc, MICROUI_Image *img, jint x, jint y,
+                                                  jfloat factorX, jfloat factorY, jint alpha);
 
 // --------------------------------------------------------------------------------
 // EOF

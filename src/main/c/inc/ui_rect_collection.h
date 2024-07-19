@@ -56,7 +56,7 @@ typedef struct ui_rect_collection_t {
  *
  * @param[in] collection the collection to clear
  */
-static inline void UI_RECT_COLLECTION_clear(ui_rect_collection_t* collection) {
+static inline void UI_RECT_COLLECTION_clear(ui_rect_collection_t *collection) {
 	collection->length = 0;
 }
 
@@ -65,7 +65,7 @@ static inline void UI_RECT_COLLECTION_clear(ui_rect_collection_t* collection) {
  *
  * @param[in] collection the collection to initialize
  */
-static inline void UI_RECT_COLLECTION_init(ui_rect_collection_t* collection) {
+static inline void UI_RECT_COLLECTION_init(ui_rect_collection_t *collection) {
 	UI_RECT_COLLECTION_clear(collection);
 }
 
@@ -76,7 +76,7 @@ static inline void UI_RECT_COLLECTION_init(ui_rect_collection_t* collection) {
  *
  * @return the available number of rectangles in the collection
  */
-static inline size_t UI_RECT_COLLECTION_get_length(const ui_rect_collection_t* collection) {
+static inline size_t UI_RECT_COLLECTION_get_length(const ui_rect_collection_t *collection) {
 	return collection->length;
 }
 
@@ -87,7 +87,7 @@ static inline size_t UI_RECT_COLLECTION_get_length(const ui_rect_collection_t* c
  *
  * @return true when the collection is full
  */
-static inline bool UI_RECT_COLLECTION_is_full(const ui_rect_collection_t* collection) {
+static inline bool UI_RECT_COLLECTION_is_full(const ui_rect_collection_t *collection) {
 	return UI_RECT_COLLECTION_get_length(collection) >= UI_RECT_COLLECTION_MAX_LENGTH;
 }
 
@@ -98,7 +98,7 @@ static inline bool UI_RECT_COLLECTION_is_full(const ui_rect_collection_t* collec
  *
  * @return true when the collection is empty
  */
-static inline bool UI_RECT_COLLECTION_is_empty(const ui_rect_collection_t* collection) {
+static inline bool UI_RECT_COLLECTION_is_empty(const ui_rect_collection_t *collection) {
 	return collection->length == 0u;
 }
 
@@ -109,7 +109,7 @@ static inline bool UI_RECT_COLLECTION_is_empty(const ui_rect_collection_t* colle
  *
  * @return a rectangle or NULL
  */
-static inline ui_rect_t* UI_RECT_COLLECTION_get_last(ui_rect_collection_t* collection) {
+static inline ui_rect_t * UI_RECT_COLLECTION_get_last(ui_rect_collection_t *collection) {
 	return UI_RECT_COLLECTION_is_empty(collection) ? NULL : (collection->data + collection->length - 1u);
 }
 
@@ -120,7 +120,7 @@ static inline ui_rect_t* UI_RECT_COLLECTION_get_last(ui_rect_collection_t* colle
  *
  * @return a pointer to the address after the last element in the collection
  */
-static inline ui_rect_t* UI_RECT_COLLECTION_get_end(ui_rect_collection_t* collection) {
+static inline ui_rect_t * UI_RECT_COLLECTION_get_end(ui_rect_collection_t *collection) {
 	return collection->data + collection->length;
 }
 
@@ -131,19 +131,20 @@ static inline ui_rect_t* UI_RECT_COLLECTION_get_end(ui_rect_collection_t* collec
  * @param[in] collection the collection where copying the rectangle
  * @param[in] element the rectangle to add
  */
-static inline void UI_RECT_COLLECTION_add_rect(ui_rect_collection_t* collection, const ui_rect_t element) {
+static inline void UI_RECT_COLLECTION_add_rect(ui_rect_collection_t *collection, const ui_rect_t element) {
 	assert(!UI_RECT_COLLECTION_is_full(collection));
 	collection->data[collection->length] = element;
 	collection->length++;
 }
 
 /*
- * @brief Removes a rectangle from the collection. The behavior is undefined if the rectangle is not part of the collection.
+ * @brief Removes a rectangle from the collection. The behavior is undefined if the rectangle is not part of the
+ * collection.
  *
  * @param[in] collection the collection which contains the rectangle
  * @param[in] element the rectangle to remove
  */
-static inline void UI_RECT_COLLECTION_remove_rect(ui_rect_collection_t* collection, ui_rect_t* element) {
+static inline void UI_RECT_COLLECTION_remove_rect(ui_rect_collection_t *collection, ui_rect_t *element) {
 	assert(!UI_RECT_COLLECTION_is_empty(collection));
 	assert(element >= collection->data);
 	assert(element < (collection->data + collection->length));
@@ -156,7 +157,7 @@ static inline void UI_RECT_COLLECTION_remove_rect(ui_rect_collection_t* collecti
  *
  * @param[in] collection the collection
  */
-static inline void UI_RECT_COLLECTION_remove_empty_rects(ui_rect_collection_t* collection) {
+static inline void UI_RECT_COLLECTION_remove_empty_rects(ui_rect_collection_t *collection) {
 	for (size_t i = 0; i < collection->length;) {
 		if (UI_RECT_is_empty(&collection->data[i])) {
 			UI_RECT_COLLECTION_remove_rect(collection, &collection->data[i]);

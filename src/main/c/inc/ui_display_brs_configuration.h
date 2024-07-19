@@ -20,10 +20,11 @@ extern "C" {
  * (always full screen, no restore).
  *
  * @author MicroEJ Developer Team
- * @version 4.0.1
+ * @version 4.1.0
  */
 
-#error "This header must be customized with VEE Port specific configuration. Remove this #error when done. This file is not modified when a new version of the CCO is installed."
+#error \
+	"This header must be customized with VEE Port specific configuration. Remove this #error when done. This file is not modified when a new version of the CCO is installed."
 
 /*
  * @brief Compatibility sanity check value.
@@ -31,7 +32,8 @@ extern "C" {
  * is compatible with the implementation.
  *
  * This value must not be changed by the user of the CCO.
- * This value must be incremented by the implementor of the CCO when a configuration define is added, deleted or modified.
+ * This value must be incremented by the implementor of the CCO when a configuration define is added, deleted or
+ * modified.
  */
 #define UI_DISPLAY_BRS_CONFIGURATION_VERSION (1)
 
@@ -117,18 +119,18 @@ extern "C" {
  * @brief Defines the number of rectangles the strategy uses when calling LLUI_DISPLAY_IMPL_flush().
  * When set, the strategy gives only one rectangle that includes all dirty regions (a rectangle that
  * encapsulates all rectangles). When not set, the strategy gives all rectangles.
- * 
+ *
  * When the implementation of LLUI_DISPLAY_IMPL_flush() only consists to swap the back buffers, the
- * rectangles list is useless. 
- * 
+ * rectangles list is useless.
+ *
  * When the implementation of LLUI_DISPLAY_IMPL_flush() consists to transmit an unique portion of the
  * back buffer (for instance: the back buffer is transmitted to the LCD through a DSI bus), the single
  * rectangle mode is useful.
- * 
+ *
  * When the implementation of LLUI_DISPLAY_IMPL_flush() consists to transmit several portions of the back
  * buffer (for instance: the back buffer is transmitted to the LCD through a SPI bus), the rectangle list
  * is useful.
- * 
+ *
  * By default, the rectangles list is given as-is (the option is not enabled).
  * @see the strategies comments to have more information on the use of this option.
  */

@@ -1,4 +1,4 @@
-/* 
+/*
  * Copyright 2023-2024 MicroEJ Corp. All rights reserved.
  * Use of this source code is governed by a BSD-style license that can be found with this software.
  */
@@ -42,7 +42,7 @@ extern "C" {
  * functions to draw the image: it has to call the stub implementation.
  *
  * @author MicroEJ Developer Team
- * @version 4.0.1
+ * @version 4.1.0
  */
 
 // --------------------------------------------------------------------------------
@@ -59,49 +59,59 @@ extern "C" {
  * @brief Draws a region of an image.
  * @see UI_DRAWING_drawImage
  */
-DRAWING_Status UI_IMAGE_DRAWING_draw(MICROUI_GraphicsContext* gc, MICROUI_Image* img, jint regionX, jint regionY, jint width, jint height, jint x, jint y, jint alpha);
+DRAWING_Status UI_IMAGE_DRAWING_draw(MICROUI_GraphicsContext *gc, MICROUI_Image *img, jint regionX, jint regionY,
+                                     jint width, jint height, jint x, jint y, jint alpha);
 
 /*
  * @brief Copy a region of an image in another image with the same pixel format.
  * @see UI_DRAWING_copyImage
  */
-DRAWING_Status UI_IMAGE_DRAWING_copy(MICROUI_GraphicsContext* gc, MICROUI_Image* img, jint regionX, jint regionY, jint width, jint height, jint x, jint y);
+DRAWING_Status UI_IMAGE_DRAWING_copy(MICROUI_GraphicsContext *gc, MICROUI_Image *img, jint regionX, jint regionY,
+                                     jint width, jint height, jint x, jint y);
 
 /*
  * @brief Draw a region of an image in the same image.
  * @see UI_DRAWING_drawRegion
  */
-DRAWING_Status UI_IMAGE_DRAWING_drawRegion(MICROUI_GraphicsContext* gc, jint regionX, jint regionY, jint width, jint height, jint x, jint y, jint alpha);
+DRAWING_Status UI_IMAGE_DRAWING_drawRegion(MICROUI_GraphicsContext *gc, jint regionX, jint regionY, jint width,
+                                           jint height, jint x, jint y, jint alpha);
 
 /*
  * @brief Draws an image applying a flip.
  * @see UI_DRAWING_drawFlippedImage
  */
-DRAWING_Status UI_IMAGE_DRAWING_drawFlipped(MICROUI_GraphicsContext* gc, MICROUI_Image* img, jint regionX, jint regionY, jint width, jint height, jint x, jint y, DRAWING_Flip transformation, jint alpha);
+DRAWING_Status UI_IMAGE_DRAWING_drawFlipped(MICROUI_GraphicsContext *gc, MICROUI_Image *img, jint regionX, jint regionY,
+                                            jint width, jint height, jint x, jint y, DRAWING_Flip transformation,
+                                            jint alpha);
 
 /*
  * @brief Draws an image applying a free rotation (0 to 360 degrees).
  * @see UI_DRAWING_drawRotatedImageNearestNeighbor
  */
-DRAWING_Status UI_IMAGE_DRAWING_drawRotatedNearestNeighbor(MICROUI_GraphicsContext* gc, MICROUI_Image* img, jint x, jint y, jint rotationX, jint rotationY, jfloat angle, jint alpha);
+DRAWING_Status UI_IMAGE_DRAWING_drawRotatedNearestNeighbor(MICROUI_GraphicsContext *gc, MICROUI_Image *img, jint x,
+                                                           jint y, jint rotationX, jint rotationY, jfloat angle,
+                                                           jint alpha);
 
 /*
  * @brief Draws an image applying a free rotation (0 to 360 degrees).
  * @see UI_DRAWING_drawRotatedImageBilinear
  */
-DRAWING_Status UI_IMAGE_DRAWING_drawRotatedBilinear(MICROUI_GraphicsContext* gc, MICROUI_Image* img, jint x, jint y, jint rotationX, jint rotationY, jfloat angle, jint alpha);
+DRAWING_Status UI_IMAGE_DRAWING_drawRotatedBilinear(MICROUI_GraphicsContext *gc, MICROUI_Image *img, jint x, jint y,
+                                                    jint rotationX, jint rotationY, jfloat angle, jint alpha);
 
 /*
  * @brief Draws an image applying a scaling.
  * @see UI_DRAWING_drawScaledImageNearestNeighbor
  */
-DRAWING_Status UI_IMAGE_DRAWING_drawScaledNearestNeighbor(MICROUI_GraphicsContext* gc, MICROUI_Image* img, jint x, jint y, jfloat factorX, jfloat factorY, jint alpha);
+DRAWING_Status UI_IMAGE_DRAWING_drawScaledNearestNeighbor(MICROUI_GraphicsContext *gc, MICROUI_Image *img, jint x,
+                                                          jint y, jfloat factorX, jfloat factorY, jint alpha);
 
 /*
  * @brief Draws an image applying a scaling.
  * @see UI_DRAWING_drawScaledImageBilinear
  */
-DRAWING_Status UI_IMAGE_DRAWING_drawScaledBilinear(MICROUI_GraphicsContext* gc, MICROUI_Image* img, jint x, jint y, jfloat factorX, jfloat factorY, jint alpha);
+DRAWING_Status UI_IMAGE_DRAWING_drawScaledBilinear(MICROUI_GraphicsContext *gc, MICROUI_Image *img, jint x, jint y,
+                                                   jfloat factorX, jfloat factorY, jint alpha);
 
 // --------------------------------------------------------------------------------
 // EOF

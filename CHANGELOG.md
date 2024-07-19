@@ -5,6 +5,18 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [4.1.0] - 2024-07-19
+
+- Compatible with MicroEJ UI Pack 14.0.x.
+
+### Added
+
+- Add `ui_color.h` that provides macros to manipulate the color channels of the ARGB8888 pixel format.
+
+### Fixed
+
+- Fix copying regions from a buffer to the same buffer.
+
 ## [4.0.1] - 2024-04-09
 
 - Compatible with MicroEJ UI Pack 14.0.x.
@@ -30,7 +42,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 
 - Make the CCO compatible with UI pack 14.0.0 and higher.
-	
+
 ## [3.1.1] - 2023-10-25
 
 - Compatible with MicroEJ UI Pack 13.7.x.
@@ -80,7 +92,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 
 - Improve `drawImage`: identify faster use cases (copy an image and draw a region with overlap).
-- Use new MicroEJ UI Pack 13.3.0 API: `UI_DRAWING_copyImage` and `UI_DRAWING_drawRegion`. 
+- Use new MicroEJ UI Pack 13.3.0 API: `UI_DRAWING_copyImage` and `UI_DRAWING_drawRegion`.
 - Use new MicroUI's native functions declaration (not backward compatible).
 
 ## [1.1.1] - 2022-04-27
@@ -141,5 +153,5 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Dispatch all drawings to the implementation of `DRAWING_impl.h`
 
 ---
-_Copyright 2020-2024 MicroEJ Corp. All rights reserved._  
-_Use of this source code is governed by a BSD-style license that can be found with this software._  
+_Copyright 2020-2024 MicroEJ Corp. All rights reserved._\
+_Use of this source code is governed by a BSD-style license that can be found with this software._

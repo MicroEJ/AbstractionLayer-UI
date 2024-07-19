@@ -8,6 +8,14 @@
 #ifndef UI_UTIL_H
 #define UI_UTIL_H
 
+/*
+ * @file
+ * @brief Utility functions
+ *
+ * @author MicroEJ Developer Team
+ * @version 4.1.0
+ */
+
 #ifdef __cplusplus
 extern "C" {
 #endif
@@ -20,14 +28,14 @@ extern "C" {
  * @brief Gets the lowest value.
  */
 #ifndef MIN
-#define MIN(a,b) ((a) < (b) ? (a) : (b))
+#define MIN(a, b) ((a) < (b) ? (a) : (b))
 #endif
 
 /*
  * @brief Gets the highest value.
  */
 #ifndef MAX
-#define MAX(a,b) ((a) > (b) ? (a) : (b))
+#define MAX(a, b) ((a) > (b) ? (a) : (b))
 #endif
 
 // --------------------------------------------------------------------------------
