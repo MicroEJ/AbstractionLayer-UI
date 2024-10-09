@@ -17,9 +17,13 @@
  *
  * @see LLUI_INPUT_impl.h file comment
  * @author MicroEJ Developer Team
- * @version 4.1.0
+ * @version 14.1.0
  * @since MicroEJ UI Pack 13.1.0
  */
+
+#include "ui_configuration.h"
+
+#if defined(UI_FEATURE_EVENT_DECODER)
 
 // -----------------------------------------------------------------------------
 // Includes
@@ -33,8 +37,6 @@
 
 // deport event description to another file
 #include "microui_event_decoder.h"
-
-#ifdef MICROUIEVENTDECODER_ENABLED
 
 // -----------------------------------------------------------------------------
 // Macros and Defines
@@ -166,8 +168,8 @@ void LLUI_INPUT_IMPL_log_dump(bool log_type, uint32_t log, uint32_t index) {
 	}
 }
 
-#endif // MICROUIEVENTDECODER_ENABLED
-
 // -----------------------------------------------------------------------------
 // EOF
 // -----------------------------------------------------------------------------
+
+#endif // UI_FEATURE_EVENT_DECODER

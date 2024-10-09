@@ -7,7 +7,7 @@
  * @file
  * @brief This file implements is the common part of all display buffer strategies (BRS).
  * @author MicroEJ Developer Team
- * @version 4.1.0
+ * @version 14.1.0
  */
 
 // --------------------------------------------------------------------------------

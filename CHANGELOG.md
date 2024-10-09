@@ -5,6 +5,19 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## Since 14.1.0
+
+Since the version **14.1.0**, refer to the [UI Pack's changelog](https://docs.microej.com/en/latest/VEEPortingGuide/uiChangeLog.html), section `C Module MicroUI`.
+
+## [14.1.0] - 2024-10-09
+
+Entry required by the changelog checker.
+
+## [14.0.3] - 2024-10-01
+
+- Compatible with MicroEJ UI Pack 14.0.3.
+- Align the version numbering to match the version number the MicroEJ UI Pack.
+
 ## [4.1.0] - 2024-07-19
 
 - Compatible with MicroEJ UI Pack 14.0.x.

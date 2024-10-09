@@ -8,17 +8,17 @@
 #ifndef UI_UTIL_H
 #define UI_UTIL_H
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 /*
  * @file
  * @brief Utility functions
  *
  * @author MicroEJ Developer Team
- * @version 4.1.0
+ * @version 14.1.0
  */
-
-#ifdef __cplusplus
-extern "C" {
-#endif
 
 // -----------------------------------------------------------------------------
 // Macros and defines

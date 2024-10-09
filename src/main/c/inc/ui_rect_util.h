@@ -8,6 +8,10 @@
 #ifndef UI_RECT_UTIL_H
 #define UI_RECT_UTIL_H
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 /*
  * @file
  * @brief Utility functions to handle rectangles
@@ -15,12 +19,8 @@
  * @see ui_rect_t
  *
  * @author MicroEJ Developer Team
- * @version 4.1.0
+ * @version 14.1.0
  */
-
-#ifdef __cplusplus
-extern "C" {
-#endif
 
 // --------------------------------------------------------------------------------
 // Includes
