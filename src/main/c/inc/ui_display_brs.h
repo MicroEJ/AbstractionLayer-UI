@@ -27,7 +27,7 @@ extern "C" {
  * to select one of them).
  *
  * @author MicroEJ Developer Team
- * @version 14.1.0
+ * @version 14.1.1
  */
 
 // -----------------------------------------------------------------------------
