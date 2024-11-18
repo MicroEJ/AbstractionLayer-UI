@@ -9,7 +9,7 @@
  * @file
  * @brief Implementation of all drawing functions of ui_font_drawing.h.
  * @author MicroEJ Developer Team
- * @version 14.1.1
+ * @version 14.2.0
  * @see ui_font_drawing.h
  */
 
