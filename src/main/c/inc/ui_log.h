@@ -1,5 +1,5 @@
 /*
- * Copyright 2024 MicroEJ Corp. All rights reserved.
+ * Copyright 2024-2025 MicroEJ Corp. All rights reserved.
  * Use of this source code is governed by a BSD-style license that can be found with this software.
  */
 
@@ -29,7 +29,7 @@ extern "C" {
  * 		LLTRACE_record_event_u32(LLUI_EVENT_group, LLUI_EVENT_offset + MY_EVENT_OFFSET, my_event_data);
  *
  * @author MicroEJ Developer Team
- * @version 14.2.0
+ * @version 14.3.0
  */
 
 // --------------------------------------------------------------------------------

@@ -1,7 +1,7 @@
 /*
  * C
  *
- * Copyright 2023-2024 MicroEJ Corp. All rights reserved.
+ * Copyright 2023-2025 MicroEJ Corp. All rights reserved.
  * Use of this source code is governed by a BSD-style license that can be found with this software.
  */
 
@@ -44,7 +44,7 @@
  * format "3".
  *
  * @author MicroEJ Developer Team
- * @version 14.2.0
+ * @version 14.3.0
  * @see ui_drawing.h
  */
 
@@ -1419,7 +1419,7 @@ BSP_DECLARE_WEAK_FCNT DRAWING_Status UI_DRAWING_DEFAULT_drawScaledRenderableStri
 
 BSP_DECLARE_WEAK_FCNT DRAWING_Status UI_DRAWING_DEFAULT_drawCharWithRotationBilinear(MICROUI_GraphicsContext *gc,
                                                                                      jchar c, MICROUI_Font *font,
-                                                                                     jint x, int y, jint xRotation,
+                                                                                     jint x, jint y, jint xRotation,
                                                                                      jint yRotation, jfloat angle,
                                                                                      jint alpha) {
 #if !defined(UI_FEATURE_FONT_CUSTOM_FORMATS)
