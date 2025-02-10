@@ -9,7 +9,7 @@
  * display buffer strategy (BRS) "pre draw"
  * @see UI_FEATURE_BRS_PREDRAW comment
  * @author MicroEJ Developer Team
- * @version 14.3.0
+ * @version 14.3.2
  */
 
 #include "ui_display_brs.h"

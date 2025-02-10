@@ -9,6 +9,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 Since the version **14.1.0**, refer to the [UI Pack's changelog](https://docs.microej.com/en/latest/VEEPortingGuide/uiChangeLog.html), section `C Module MicroUI`.
 
+## [14.3.2] - 2025-02-10
+
+- Compatible with MicroEJ UI Pack 14.3.2.
+
+## [14.3.1] - 2025-01-31
+
+- Compatible with MicroEJ UI Pack 14.3.1.
+
 ## [14.3.0] - 2025-01-24
 
 - Compatible with MicroEJ UI Pack 14.3.0.

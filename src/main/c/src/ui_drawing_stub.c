@@ -9,7 +9,7 @@
  * @file
  * @brief Implementation of all drawing functions of ui_drawing_stub.h.
  * @author MicroEJ Developer Team
- * @version 14.3.0
+ * @version 14.3.2
  * @see ui_drawing_stub.h
  */
 
