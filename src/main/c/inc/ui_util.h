@@ -17,7 +17,7 @@ extern "C" {
  * @brief Utility functions
  *
  * @author MicroEJ Developer Team
- * @version 14.3.2
+ * @version 14.3.3
  */
 
 // -----------------------------------------------------------------------------
