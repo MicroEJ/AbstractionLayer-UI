@@ -9,7 +9,7 @@
  * display buffer strategy (BRS) "single"
  * @see UI_FEATURE_BRS_SINGLE comment
  * @author MicroEJ Developer Team
- * @version 14.4.0
+ * @version 14.4.1
  */
 
 #include "ui_display_brs.h"
