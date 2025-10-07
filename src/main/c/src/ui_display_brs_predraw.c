@@ -1,6 +1,6 @@
 /*
  * Copyright 2023-2025 MicroEJ Corp. All rights reserved.
- * Use of this source code is governed by a BSD-style license that can be found with this software.
+ * MicroEJ Corp. PROPRIETARY/CONFIDENTIAL. Use is subject to license terms.
  */
 
 /*
@@ -9,7 +9,7 @@
  * display buffer strategy (BRS) "pre draw"
  * @see UI_FEATURE_BRS_PREDRAW comment
  * @author MicroEJ Developer Team
- * @version 14.4.2
+ * @version 14.5.0
  */
 
 #include "ui_display_brs.h"
@@ -58,7 +58,7 @@ static bool backbuffer_ready = true;
 
 ui_rect_t diff[4] = { UI_RECT_EMPTY, UI_RECT_EMPTY, UI_RECT_EMPTY, UI_RECT_EMPTY };
 
-#ifdef UI_FEATURE_BRS_FLUSH_SINGLE_RECTANGLE
+#if defined UI_FEATURE_BRS_FLUSH_SINGLE_RECTANGLE && (UI_FEATURE_BRS_FLUSH_SINGLE_RECTANGLE == 1)
 
 /*
  * @brief Rectangle given to LLUI_DISPLAY_IMPL_flush(): it includes all dirty regions since
@@ -117,7 +117,7 @@ static void _add_drawing_region(MICROUI_GraphicsContext *gc, ui_rect_t *region) 
 		}
 	}
 
-#ifdef UI_FEATURE_BRS_FLUSH_SINGLE_RECTANGLE
+#if defined UI_FEATURE_BRS_FLUSH_SINGLE_RECTANGLE && (UI_FEATURE_BRS_FLUSH_SINGLE_RECTANGLE == 1)
 	flush_bounds.x1 = MIN(flush_bounds.x1, region->x1);
 	flush_bounds.y1 = MIN(flush_bounds.y1, region->y1);
 	flush_bounds.x2 = MAX(flush_bounds.x2, region->x2);
@@ -265,7 +265,6 @@ static DRAWING_Status _prepare_back_buffer(MICROUI_GraphicsContext *gc, ui_rect_
  * region to restore after next call to flush().
  */
 DRAWING_Status LLUI_DISPLAY_IMPL_newDrawingRegion(MICROUI_GraphicsContext *gc, ui_rect_t *region, bool drawing_now) {
-
 	DRAWING_Status ret = DRAWING_DONE;
 
 	if (!backbuffer_ready) {
@@ -299,10 +298,10 @@ DRAWING_Status LLUI_DISPLAY_IMPL_newDrawingRegion(MICROUI_GraphicsContext *gc, u
  * This function calls LLUI_DISPLAY_IMPL_flush() with the rectangle that includes all dirty regions.
  */
 DRAWING_Status LLUI_DISPLAY_IMPL_refresh(MICROUI_GraphicsContext *gc, uint8_t flushIdentifier) {
-#ifdef UI_FEATURE_BRS_FLUSH_SINGLE_RECTANGLE
+#if defined UI_FEATURE_BRS_FLUSH_SINGLE_RECTANGLE && (UI_FEATURE_BRS_FLUSH_SINGLE_RECTANGLE == 1)
 
 	UI_LOG_START(BRS_FlushSingle, flushIdentifier, UI_LOG_BUFFER(&gc->image), flush_bounds.x1, flush_bounds.y1,
-			UI_RECT_get_width(&flush_bounds), UI_RECT_get_height(&flush_bounds));
+	             UI_RECT_get_width(&flush_bounds), UI_RECT_get_height(&flush_bounds));
 
 	// refresh the LCD; use the flush_bounds as dirty region (includes all dirty regions)
 	LLUI_DISPLAY_IMPL_flush(gc, flushIdentifier, &flush_bounds, 1);
@@ -318,8 +317,8 @@ DRAWING_Status LLUI_DISPLAY_IMPL_refresh(MICROUI_GraphicsContext *gc, uint8_t fl
 	size_t size = UI_RECT_COLLECTION_get_length(&dirty_regions[index_dirty_region_to_restore]);
 	if (1u == size) {
 		ui_rect_t *rect = &dirty_regions[index_dirty_region_to_restore].data[0];
-		UI_LOG_START(BRS_FlushSingle, flushIdentifier, UI_LOG_BUFFER(&gc->image), rect->x1, rect->y1, UI_RECT_get_width(rect),
-				UI_RECT_get_height(rect));
+		UI_LOG_START(BRS_FlushSingle, flushIdentifier, UI_LOG_BUFFER(&gc->image), rect->x1, rect->y1,
+		             UI_RECT_get_width(rect), UI_RECT_get_height(rect));
 	} else {
 		UI_LOG_START(BRS_FlushMulti, flushIdentifier, UI_LOG_BUFFER(&gc->image), size);
 	}

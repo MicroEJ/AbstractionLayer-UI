@@ -1,6 +1,6 @@
 /*
  * Copyright 2023-2025 MicroEJ Corp. All rights reserved.
- * Use of this source code is governed by a BSD-style license that can be found with this software.
+ * MicroEJ Corp. PROPRIETARY/CONFIDENTIAL. Use is subject to license terms.
  */
 
 /*
@@ -9,7 +9,7 @@
  * display buffer strategy (BRS) "legacy"
  * @see UI_FEATURE_BRS_LEGACY comment
  * @author MicroEJ Developer Team
- * @version 14.4.2
+ * @version 14.5.0
  */
 
 #include "ui_display_brs.h"
@@ -43,7 +43,7 @@ DRAWING_Status LLUI_DISPLAY_IMPL_newDrawingRegion(MICROUI_GraphicsContext *gc, u
 
 DRAWING_Status LLUI_DISPLAY_IMPL_refresh(MICROUI_GraphicsContext *gc, uint8_t flushIdentifier) {
 	UI_LOG_START(BRS_FlushSingle, flushIdentifier, UI_LOG_BUFFER(&gc->image), flush_bounds.x1, flush_bounds.y1,
-			UI_RECT_get_width(&flush_bounds), UI_RECT_get_height(&flush_bounds));
+	             UI_RECT_get_width(&flush_bounds), UI_RECT_get_height(&flush_bounds));
 
 	LLUI_DISPLAY_IMPL_flush(gc, flushIdentifier, &flush_bounds, 1);
 

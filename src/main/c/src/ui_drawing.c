@@ -2,7 +2,7 @@
  * C
  *
  * Copyright 2023-2025 MicroEJ Corp. All rights reserved.
- * Use of this source code is governed by a BSD-style license that can be found with this software.
+ * MicroEJ Corp. PROPRIETARY/CONFIDENTIAL. Use is subject to license terms.
  */
 
 /*
@@ -44,7 +44,7 @@
  * format "3".
  *
  * @author MicroEJ Developer Team
- * @version 14.4.2
+ * @version 14.5.0
  * @see ui_drawing.h
  */
 
@@ -1076,11 +1076,11 @@ BSP_DECLARE_WEAK_FCNT void UI_DRAWING_freeImageResources(MICROUI_Image *image) {
 
 // See the header file for the function documentation
 BSP_DECLARE_WEAK_FCNT jint UI_DRAWING_stringWidth(jchar *chars, jint length, MICROUI_Font *font) {
-#if !defined(UI_FEATURE_FONT_CUSTOM_FORMATS)
+#if defined UI_FEATURE_FONT_CUSTOM_FORMATS && (UI_FEATURE_FONT_CUSTOM_FORMATS == 1)
+	return UI_FONT_DRAWING_stringWidth(chars, length, font);
+#else
 	assert(!LLUI_DISPLAY_isCustomFormat(font->format));
 	return UI_DRAWING_SOFT_stringWidth(chars, length, font);
-#else
-	return UI_FONT_DRAWING_stringWidth(chars, length, font);
 #endif
 }
 
@@ -1088,11 +1088,11 @@ BSP_DECLARE_WEAK_FCNT jint UI_DRAWING_stringWidth(jchar *chars, jint length, MIC
 BSP_DECLARE_WEAK_FCNT jint UI_DRAWING_initializeRenderableStringSNIContext(jchar *chars, jint length,
                                                                            MICROUI_Font *font,
                                                                            MICROUI_RenderableString *renderableString) {
-#if !defined(UI_FEATURE_FONT_CUSTOM_FORMATS)
+#if defined UI_FEATURE_FONT_CUSTOM_FORMATS && (UI_FEATURE_FONT_CUSTOM_FORMATS == 1)
+	return UI_FONT_DRAWING_initializeRenderableStringSNIContext(chars, length, font, renderableString);
+#else
 	assert(!LLUI_DISPLAY_isCustomFormat(font->format));
 	return UI_DRAWING_SOFT_initializeRenderableStringSNIContext(chars, length, font, renderableString);
-#else
-	return UI_FONT_DRAWING_initializeRenderableStringSNIContext(chars, length, font, renderableString);
 #endif
 }
 
@@ -1208,10 +1208,10 @@ BSP_DECLARE_WEAK_FCNT DRAWING_Status UI_DRAWING_DEFAULT_fillCircle(MICROUI_Graph
 BSP_DECLARE_WEAK_FCNT DRAWING_Status UI_DRAWING_DEFAULT_drawImage(MICROUI_GraphicsContext *gc, MICROUI_Image *img,
                                                                   jint regionX, jint regionY, jint width, jint height,
                                                                   jint x, jint y, jint alpha) {
-#if !defined(UI_FEATURE_IMAGE_CUSTOM_FORMATS)
-	return UI_DRAWING_SOFT_drawImage(gc, img, regionX, regionY, width, height, x, y, alpha);
-#else
+#if defined UI_FEATURE_IMAGE_CUSTOM_FORMATS && (UI_FEATURE_IMAGE_CUSTOM_FORMATS == 1)
 	return UI_IMAGE_DRAWING_draw(gc, img, regionX, regionY, width, height, x, y, alpha);
+#else
+	return UI_DRAWING_SOFT_drawImage(gc, img, regionX, regionY, width, height, x, y, alpha);
 #endif
 }
 
@@ -1219,10 +1219,10 @@ BSP_DECLARE_WEAK_FCNT DRAWING_Status UI_DRAWING_DEFAULT_drawImage(MICROUI_Graphi
 BSP_DECLARE_WEAK_FCNT DRAWING_Status UI_DRAWING_DEFAULT_copyImage(MICROUI_GraphicsContext *gc, MICROUI_Image *img,
                                                                   jint regionX, jint regionY, jint width, jint height,
                                                                   jint x, jint y) {
-#if !defined(UI_FEATURE_IMAGE_CUSTOM_FORMATS)
-	return UI_DRAWING_SOFT_copyImage(gc, img, regionX, regionY, width, height, x, y);
-#else
+#if defined UI_FEATURE_IMAGE_CUSTOM_FORMATS && (UI_FEATURE_IMAGE_CUSTOM_FORMATS == 1)
 	return UI_IMAGE_DRAWING_copy(gc, img, regionX, regionY, width, height, x, y);
+#else
+	return UI_DRAWING_SOFT_copyImage(gc, img, regionX, regionY, width, height, x, y);
 #endif
 }
 
@@ -1230,21 +1230,21 @@ BSP_DECLARE_WEAK_FCNT DRAWING_Status UI_DRAWING_DEFAULT_copyImage(MICROUI_Graphi
 BSP_DECLARE_WEAK_FCNT DRAWING_Status UI_DRAWING_DEFAULT_drawRegion(MICROUI_GraphicsContext *gc, jint regionX,
                                                                    jint regionY, jint width, jint height, jint x,
                                                                    jint y, jint alpha) {
-#if !defined(UI_FEATURE_IMAGE_CUSTOM_FORMATS)
-	return UI_DRAWING_SOFT_drawRegion(gc, regionX, regionY, width, height, x, y, alpha);
-#else
+#if defined UI_FEATURE_IMAGE_CUSTOM_FORMATS && (UI_FEATURE_IMAGE_CUSTOM_FORMATS == 1)
 	return UI_IMAGE_DRAWING_drawRegion(gc, regionX, regionY, width, height, x, y, alpha);
+#else
+	return UI_DRAWING_SOFT_drawRegion(gc, regionX, regionY, width, height, x, y, alpha);
 #endif
 }
 
 // See the header file for the function documentation
 BSP_DECLARE_WEAK_FCNT DRAWING_Status UI_DRAWING_DEFAULT_drawString(MICROUI_GraphicsContext *gc, jchar *chars,
                                                                    jint length, MICROUI_Font *font, jint x, jint y) {
-#if !defined(UI_FEATURE_FONT_CUSTOM_FORMATS)
+#if defined UI_FEATURE_FONT_CUSTOM_FORMATS && (UI_FEATURE_FONT_CUSTOM_FORMATS == 1)
+	return UI_FONT_DRAWING_drawString(gc, chars, length, font, x, y);
+#else
 	assert(!LLUI_DISPLAY_isCustomFormat(font->format));
 	return UI_DRAWING_SOFT_drawString(gc, chars, length, font, x, y);
-#else
-	return UI_FONT_DRAWING_drawString(gc, chars, length, font, x, y);
 #endif
 }
 
@@ -1254,11 +1254,11 @@ BSP_DECLARE_WEAK_FCNT DRAWING_Status UI_DRAWING_DEFAULT_drawRenderableString(MIC
                                                                              jint width,
                                                                              MICROUI_RenderableString *renderableString,
                                                                              jint x, jint y) {
-#if !defined(UI_FEATURE_FONT_CUSTOM_FORMATS)
+#if defined UI_FEATURE_FONT_CUSTOM_FORMATS && (UI_FEATURE_FONT_CUSTOM_FORMATS == 1)
+	return UI_FONT_DRAWING_drawRenderableString(gc, chars, length, font, width, renderableString, x, y);
+#else
 	assert(!LLUI_DISPLAY_isCustomFormat(font->format));
 	return UI_DRAWING_SOFT_drawRenderableString(gc, chars, length, font, width, renderableString, x, y);
-#else
-	return UI_FONT_DRAWING_drawRenderableString(gc, chars, length, font, width, renderableString, x, y);
 #endif
 }
 
@@ -1331,10 +1331,10 @@ BSP_DECLARE_WEAK_FCNT DRAWING_Status UI_DRAWING_DEFAULT_drawFlippedImage(MICROUI
                                                                          MICROUI_Image *img, jint regionX, jint regionY,
                                                                          jint width, jint height, jint x, jint y,
                                                                          DRAWING_Flip transformation, jint alpha) {
-#if !defined(UI_FEATURE_IMAGE_CUSTOM_FORMATS)
-	return DW_DRAWING_SOFT_drawFlippedImage(gc, img, regionX, regionY, width, height, x, y, transformation, alpha);
-#else
+#if defined UI_FEATURE_IMAGE_CUSTOM_FORMATS && (UI_FEATURE_IMAGE_CUSTOM_FORMATS == 1)
 	return UI_IMAGE_DRAWING_drawFlipped(gc, img, regionX, regionY, width, height, x, y, transformation, alpha);
+#else
+	return DW_DRAWING_SOFT_drawFlippedImage(gc, img, regionX, regionY, width, height, x, y, transformation, alpha);
 #endif
 }
 
@@ -1344,10 +1344,10 @@ BSP_DECLARE_WEAK_FCNT DRAWING_Status UI_DRAWING_DEFAULT_drawRotatedImageNearestN
                                                                                         jint y, jint rotationX,
                                                                                         jint rotationY, jfloat angle,
                                                                                         jint alpha) {
-#if !defined(UI_FEATURE_IMAGE_CUSTOM_FORMATS)
-	return DW_DRAWING_SOFT_drawRotatedImageNearestNeighbor(gc, img, x, y, rotationX, rotationY, angle, alpha);
-#else
+#if defined UI_FEATURE_IMAGE_CUSTOM_FORMATS && (UI_FEATURE_IMAGE_CUSTOM_FORMATS == 1)
 	return UI_IMAGE_DRAWING_drawRotatedNearestNeighbor(gc, img, x, y, rotationX, rotationY, angle, alpha);
+#else
+	return DW_DRAWING_SOFT_drawRotatedImageNearestNeighbor(gc, img, x, y, rotationX, rotationY, angle, alpha);
 #endif
 }
 
@@ -1356,10 +1356,10 @@ BSP_DECLARE_WEAK_FCNT DRAWING_Status UI_DRAWING_DEFAULT_drawRotatedImageBilinear
                                                                                  MICROUI_Image *img, jint x, jint y,
                                                                                  jint rotationX, jint rotationY,
                                                                                  jfloat angle, jint alpha) {
-#if !defined(UI_FEATURE_IMAGE_CUSTOM_FORMATS)
-	return DW_DRAWING_SOFT_drawRotatedImageBilinear(gc, img, x, y, rotationX, rotationY, angle, alpha);
-#else
+#if defined UI_FEATURE_IMAGE_CUSTOM_FORMATS && (UI_FEATURE_IMAGE_CUSTOM_FORMATS == 1)
 	return UI_IMAGE_DRAWING_drawRotatedBilinear(gc, img, x, y, rotationX, rotationY, angle, alpha);
+#else
+	return DW_DRAWING_SOFT_drawRotatedImageBilinear(gc, img, x, y, rotationX, rotationY, angle, alpha);
 #endif
 }
 
@@ -1368,10 +1368,10 @@ BSP_DECLARE_WEAK_FCNT DRAWING_Status UI_DRAWING_DEFAULT_drawScaledImageNearestNe
                                                                                        MICROUI_Image *img, jint x,
                                                                                        jint y, jfloat factorX,
                                                                                        jfloat factorY, jint alpha) {
-#if !defined(UI_FEATURE_IMAGE_CUSTOM_FORMATS)
-	return DW_DRAWING_SOFT_drawScaledImageNearestNeighbor(gc, img, x, y, factorX, factorY, alpha);
-#else
+#if defined UI_FEATURE_IMAGE_CUSTOM_FORMATS && (UI_FEATURE_IMAGE_CUSTOM_FORMATS == 1)
 	return UI_IMAGE_DRAWING_drawScaledNearestNeighbor(gc, img, x, y, factorX, factorY, alpha);
+#else
+	return DW_DRAWING_SOFT_drawScaledImageNearestNeighbor(gc, img, x, y, factorX, factorY, alpha);
 #endif
 }
 
@@ -1380,10 +1380,10 @@ BSP_DECLARE_WEAK_FCNT DRAWING_Status UI_DRAWING_DEFAULT_drawScaledImageBilinear(
                                                                                 MICROUI_Image *img, jint x, jint y,
                                                                                 jfloat factorX, jfloat factorY,
                                                                                 jint alpha) {
-#if !defined(UI_FEATURE_IMAGE_CUSTOM_FORMATS)
-	return DW_DRAWING_SOFT_drawScaledImageBilinear(gc, img, x, y, factorX, factorY, alpha);
-#else
+#if defined UI_FEATURE_IMAGE_CUSTOM_FORMATS && (UI_FEATURE_IMAGE_CUSTOM_FORMATS == 1)
 	return UI_IMAGE_DRAWING_drawScaledBilinear(gc, img, x, y, factorX, factorY, alpha);
+#else
+	return DW_DRAWING_SOFT_drawScaledImageBilinear(gc, img, x, y, factorX, factorY, alpha);
 #endif
 }
 
@@ -1391,11 +1391,11 @@ BSP_DECLARE_WEAK_FCNT DRAWING_Status UI_DRAWING_DEFAULT_drawScaledStringBilinear
                                                                                  jchar *chars, jint length,
                                                                                  MICROUI_Font *font, jint x, jint y,
                                                                                  jfloat xRatio, jfloat yRatio) {
-#if !defined(UI_FEATURE_FONT_CUSTOM_FORMATS)
+#if defined UI_FEATURE_FONT_CUSTOM_FORMATS && (UI_FEATURE_FONT_CUSTOM_FORMATS == 1)
+	return UI_FONT_DRAWING_drawScaledStringBilinear(gc, chars, length, font, x, y, xRatio, yRatio);
+#else
 	assert(!LLUI_DISPLAY_isCustomFormat(font->format));
 	return DW_DRAWING_SOFT_drawScaledStringBilinear(gc, chars, length, font, x, y, xRatio, yRatio);
-#else
-	return UI_FONT_DRAWING_drawScaledStringBilinear(gc, chars, length, font, x, y, xRatio, yRatio);
 #endif
 }
 
@@ -1407,12 +1407,12 @@ BSP_DECLARE_WEAK_FCNT DRAWING_Status UI_DRAWING_DEFAULT_drawScaledRenderableStri
                                                                                            renderableString, jint x,
                                                                                            jint y, jfloat xRatio,
                                                                                            jfloat yRatio) {
-#if !defined(UI_FEATURE_FONT_CUSTOM_FORMATS)
-	assert(!LLUI_DISPLAY_isCustomFormat(font->format));
-	return DW_DRAWING_SOFT_drawScaledRenderableStringBilinear(gc, chars, length, font, width, renderableString, x, y,
+#if defined UI_FEATURE_FONT_CUSTOM_FORMATS && (UI_FEATURE_FONT_CUSTOM_FORMATS == 1)
+	return UI_FONT_DRAWING_drawScaledRenderableStringBilinear(gc, chars, length, font, width, renderableString, x, y,
 	                                                          xRatio, yRatio);
 #else
-	return UI_FONT_DRAWING_drawScaledRenderableStringBilinear(gc, chars, length, font, width, renderableString, x, y,
+	assert(!LLUI_DISPLAY_isCustomFormat(font->format));
+	return DW_DRAWING_SOFT_drawScaledRenderableStringBilinear(gc, chars, length, font, width, renderableString, x, y,
 	                                                          xRatio, yRatio);
 #endif
 }
@@ -1422,11 +1422,11 @@ BSP_DECLARE_WEAK_FCNT DRAWING_Status UI_DRAWING_DEFAULT_drawCharWithRotationBili
                                                                                      jint x, jint y, jint xRotation,
                                                                                      jint yRotation, jfloat angle,
                                                                                      jint alpha) {
-#if !defined(UI_FEATURE_FONT_CUSTOM_FORMATS)
+#if defined UI_FEATURE_FONT_CUSTOM_FORMATS && (UI_FEATURE_FONT_CUSTOM_FORMATS == 1)
+	return UI_FONT_DRAWING_drawCharWithRotationBilinear(gc, c, font, x, y, xRotation, yRotation, angle, alpha);
+#else
 	assert(!LLUI_DISPLAY_isCustomFormat(font->format));
 	return DW_DRAWING_SOFT_drawCharWithRotationBilinear(gc, c, font, x, y, xRotation, yRotation, angle, alpha);
-#else
-	return UI_FONT_DRAWING_drawCharWithRotationBilinear(gc, c, font, x, y, xRotation, yRotation, angle, alpha);
 #endif
 }
 
@@ -1436,11 +1436,11 @@ BSP_DECLARE_WEAK_FCNT DRAWING_Status UI_DRAWING_DEFAULT_drawCharWithRotationNear
                                                                                             jint xRotation,
                                                                                             jint yRotation,
                                                                                             jfloat angle, jint alpha) {
-#if !defined(UI_FEATURE_FONT_CUSTOM_FORMATS)
+#if defined UI_FEATURE_FONT_CUSTOM_FORMATS && (UI_FEATURE_FONT_CUSTOM_FORMATS == 1)
+	return UI_FONT_DRAWING_drawCharWithRotationNearestNeighbor(gc, c, font, x, y, xRotation, yRotation, angle, alpha);
+#else
 	assert(!LLUI_DISPLAY_isCustomFormat(font->format));
 	return DW_DRAWING_SOFT_drawCharWithRotationNearestNeighbor(gc, c, font, x, y, xRotation, yRotation, angle, alpha);
-#else
-	return UI_FONT_DRAWING_drawCharWithRotationNearestNeighbor(gc, c, font, x, y, xRotation, yRotation, angle, alpha);
 #endif
 }
 

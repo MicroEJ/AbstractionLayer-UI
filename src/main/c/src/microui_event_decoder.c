@@ -2,7 +2,7 @@
  * C
  *
  * Copyright 2021-2025 MicroEJ Corp. All rights reserved.
- * Use of this source code is governed by a BSD-style license that can be found with this software.
+ * MicroEJ Corp. PROPRIETARY/CONFIDENTIAL. Use is subject to license terms.
  */
 
 /**
@@ -11,13 +11,13 @@
  *
  * @see LLUI_INPUT_LOG_impl.c file comment
  * @author MicroEJ Developer Team
- * @version 14.4.2
+ * @version 14.5.0
  * @since MicroEJ UI Pack 13.1.0
  */
 
 #include "ui_configuration.h"
 
-#if defined(UI_FEATURE_EVENT_DECODER)
+#if defined UI_FEATURE_EVENT_DECODER && (UI_FEATURE_EVENT_DECODER == 1)
 
 // -----------------------------------------------------------------------------
 // Includes

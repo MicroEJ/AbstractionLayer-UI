@@ -6,28 +6,17 @@ MicroEJ C Component: `com.microej.clibrary.llimpl#microui`.
 This component implements some Low-Level API (LLAPI) of MicroUI-3.x. 
 Refer to the VEE Porting Guide > Graphics User Interface > C Module to have more information on this module.
 
-# MicroEJ UI Pack
+# UI Pack Compatibility
 
-This compoment is MicroEJ UI Pack dependent: it is compatible with a one or several MicroEJ UI Pack versions. The following table illustrates the compatibility:
+This compoment is MicroEJ UI Pack dependent: it is compatible with one or several MicroEJ UI Pack versions, listed in the [C Module compatibility](https://docs.microej.com/en/latest/VEEPortingGuide/uiReleaseNotes.html#microui-c-module) tables in the documentation.
 
-
-| Component     | MicroEJ UI Pack   | Comment                   |
-| ------------- | ----------------- | ------------------------- |
-| 4.0.0         | [14.0.0 - 15.0.0[ | buffer refresh strategies |
-| [3.1.0-3.1.1] | [13.7.0 - 14.0.0[ | free image resources      |
-| 3.0.0         | [13.5.0 - 13.7.0[ | multi output formats      |
-| [2.0.0-2.0.1] | [13.3.0 - 13.5.0[ | adjust with new LLUI API  |
-| [1.1.0-1.1.1] | [13.1.0 - 13.3.0[ | add logger and heap       |
-| [1.0.1-1.0.3] | [13.0.0 - 13.1.0[ |                           |
-| 1.0.0         | n/a               | deprecated                |
-
-> note: this component is useless (and not compatible) for the MicroEJ UI Packs before version 13.0.0.
+> Note: this component is useless (and not compatible) for the MicroEJ UI Packs before version 13.0.0.
 
 # Usage
 
 1. Add the following line to your `module.ivy`:
 
-    <dependency org="com.microej.clibrary.llimpl" name="microui" rev="14.4.2"/>
+    <dependency org="com.microej.clibrary.llimpl" name="microui" rev="14.5.0"/>
 
 2. Follow the **Usage** chapters of each component part (see VEE Porting Guide > Graphics User Interface > C Module)
 
@@ -52,5 +41,5 @@ N/A
 None.
 
 ---
-_Copyright 2020-2024 MicroEJ Corp. All rights reserved._  
-_Use of this source code is governed by a BSD-style license that can be found with this software._  
+_Copyright 2020-2025 MicroEJ Corp. All rights reserved._\
+_MicroEJ Corp. PROPRIETARY/CONFIDENTIAL. Use is subject to license terms._

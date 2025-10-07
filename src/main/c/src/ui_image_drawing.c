@@ -2,14 +2,14 @@
  * C
  *
  * Copyright 2023-2025 MicroEJ Corp. All rights reserved.
- * Use of this source code is governed by a BSD-style license that can be found with this software.
+ * MicroEJ Corp. PROPRIETARY/CONFIDENTIAL. Use is subject to license terms.
  */
 
 /*
  * @file
  * @brief Implementation of all drawing functions of ui_image_drawing.h.
  * @author MicroEJ Developer Team
- * @version 14.4.2
+ * @version 14.5.0
  * @see ui_image_drawing.h
  */
 
@@ -26,7 +26,7 @@
 #include "ui_configuration.h"
 #include "bsp_util.h"
 
-#if defined(UI_FEATURE_IMAGE_CUSTOM_FORMATS)
+#if defined UI_FEATURE_IMAGE_CUSTOM_FORMATS && (UI_FEATURE_IMAGE_CUSTOM_FORMATS == 1)
 
 /*
  * VEE Port supports several images formats: standard (ARGB8888, A8, etc) and one or

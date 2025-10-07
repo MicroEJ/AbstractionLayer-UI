@@ -2,7 +2,7 @@
  * C
  *
  * Copyright 2024-2025 MicroEJ Corp. All rights reserved.
- * Use of this source code is governed by a BSD-style license that can be found with this software.
+ * MicroEJ Corp. PROPRIETARY/CONFIDENTIAL. Use is subject to license terms.
  */
 
 #ifndef UI_RECT_UTIL_H
@@ -19,7 +19,7 @@ extern "C" {
  * @see ui_rect_t
  *
  * @author MicroEJ Developer Team
- * @version 14.4.2
+ * @version 14.5.0
  */
 
 // --------------------------------------------------------------------------------

@@ -1,6 +1,6 @@
 /*
  * Copyright 2020-2025 MicroEJ Corp. All rights reserved.
- * Use of this source code is governed by a BSD-style license that can be found with this software.
+ * MicroEJ Corp. PROPRIETARY/CONFIDENTIAL. Use is subject to license terms.
  */
 
 #if !defined UI_DRAWING_H
@@ -28,7 +28,7 @@ extern "C" {
  *
  * void _drawing_native_xxx(MICROUI_GraphicsContext* gc, ...) {
  * 		// tell to the Graphics Engine if drawing can be performed
- * 		if (LLUI_DISPLAY_requestDrawing(gc, (SNI_callback)&_drawing_native_xxx)) {
+ * 		if (LLUI_DISPLAY_requestDrawing(gc, (SNI_callback)_drawing_native_xxx)) {
  * 			// perform the drawings and set drawing status
  * 			LLUI_DISPLAY_setDrawingStatus(_drawing_xxx(gc, ...));
  * 		}
@@ -39,7 +39,7 @@ extern "C" {
  *
  * void _drawing_native_xxx(MICROUI_GraphicsContext* gc, ...) {
  * 		// tell to the Graphics Engine if drawing can be performed
- * 		if (LLUI_DISPLAY_requestDrawing(gc, (SNI_callback)&_drawing_native_xxx)) {
+ * 		if (LLUI_DISPLAY_requestDrawing(gc, (SNI_callback)_drawing_native_xxx)) {
  * 			DRAWING_Status status;
  *
  * 			if (LLUI_DISPLAY_isInClip(gc, ...)) {
@@ -74,7 +74,7 @@ extern "C" {
  * the flush dirty region as explained in LLUI_PAINTER_impl.h.
  *
  * @author MicroEJ Developer Team
- * @version 14.4.2
+ * @version 14.5.0
  */
 
 // --------------------------------------------------------------------------------

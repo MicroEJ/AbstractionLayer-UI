@@ -1,6 +1,6 @@
 /*
  * Copyright 2024-2025 MicroEJ Corp. All rights reserved.
- * Use of this source code is governed by a BSD-style license that can be found with this software.
+ * MicroEJ Corp. PROPRIETARY/CONFIDENTIAL. Use is subject to license terms.
  */
 
 #if !defined UI_LOG_H
@@ -27,7 +27,7 @@ extern "C" {
  * 		LLTRACE_record_event_u32(LLUI_EVENT_group, MY_EVENT_OFFSET, my_event_data);
  *
  * @author MicroEJ Developer Team
- * @version 14.4.2
+ * @version 14.5.0
  */
 
 // --------------------------------------------------------------------------------
@@ -112,21 +112,21 @@ extern "C" {
  */
 #define UI_LOG_Bilinear 0
 #define UI_LOG_NearestNeighbor 1
-#define UI_LOG_drawThickFadedPoint 70
-#define UI_LOG_drawThickFadedLine 71
-#define UI_LOG_drawThickFadedCircle 72
-#define UI_LOG_drawThickFadedCircleArc 73
-#define UI_LOG_drawThickFadedEllipse 74
-#define UI_LOG_drawThickLine 75
-#define UI_LOG_drawThickCircle 76
-#define UI_LOG_drawThickEllipse 77
-#define UI_LOG_drawThickCircleArc 78
-#define UI_LOG_drawFlippedImage 90
-#define UI_LOG_drawRotatedImage 91
-#define UI_LOG_drawScaledImage 92
-#define UI_LOG_drawScaledString 93
-#define UI_LOG_drawScaledRenderableString 94
-#define UI_LOG_drawRotatedCharacter 95
+#define UI_LOG_drawThickFadedPoint 110
+#define UI_LOG_drawThickFadedLine 111
+#define UI_LOG_drawThickFadedCircle 112
+#define UI_LOG_drawThickFadedCircleArc 113
+#define UI_LOG_drawThickFadedEllipse 114
+#define UI_LOG_drawThickLine 115
+#define UI_LOG_drawThickCircle 116
+#define UI_LOG_drawThickEllipse 117
+#define UI_LOG_drawThickCircleArc 118
+#define UI_LOG_drawFlippedImage 130
+#define UI_LOG_drawRotatedImage 131
+#define UI_LOG_drawScaledImage 132
+#define UI_LOG_drawScaledString 133
+#define UI_LOG_drawScaledRenderableString 134
+#define UI_LOG_drawRotatedCharacter 135
 
 /*
  * @brief Compatibility of Architecture 7 with Architecture 8: use the prototypes

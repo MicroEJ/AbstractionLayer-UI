@@ -2,7 +2,7 @@
  * C
  *
  * Copyright 2020-2025 MicroEJ Corp. All rights reserved.
- * Use of this source code is governed by a BSD-style license that can be found with this software.
+ * MicroEJ Corp. PROPRIETARY/CONFIDENTIAL. Use is subject to license terms.
  */
 
 #if !defined UI_COLOR_H
@@ -16,7 +16,7 @@ extern "C" {
  * @brief  Provides macros to manipulate the color channels of the ARGB8888 pixel
  * format.
  * @author MicroEJ Developer Team
- * @version 14.4.2
+ * @version 14.5.0
  */
 
 // -----------------------------------------------------------------------------
