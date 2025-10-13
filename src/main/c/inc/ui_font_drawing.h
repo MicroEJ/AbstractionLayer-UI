@@ -40,7 +40,7 @@ extern "C" {
  * functions to draw the font: it has to call the stub implementation.
  *
  * @author MicroEJ Developer Team
- * @version 14.5.0
+ * @version 14.5.1
  */
 
 // --------------------------------------------------------------------------------

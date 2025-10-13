@@ -19,7 +19,7 @@ extern "C" {
  * @see ui_rect_t
  *
  * @author MicroEJ Developer Team
- * @version 14.5.0
+ * @version 14.5.1
  */
 
 // --------------------------------------------------------------------------------

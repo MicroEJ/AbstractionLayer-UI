@@ -27,7 +27,7 @@ extern "C" {
  * 		LLTRACE_record_event_u32(LLUI_EVENT_group, MY_EVENT_OFFSET, my_event_data);
  *
  * @author MicroEJ Developer Team
- * @version 14.5.0
+ * @version 14.5.1
  */
 
 // --------------------------------------------------------------------------------
