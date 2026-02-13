@@ -8,7 +8,7 @@
  * @brief This file implements all MicroUI drawing native functions.
  * @see LLUI_PAINTER_impl.h file comment
  * @author MicroEJ Developer Team
- * @version 14.5.1
+ * @version 14.5.2
  * @since MicroEJ UI Pack 13.0.0
  */
 
@@ -28,8 +28,8 @@
 // calls ui_drawing functions
 #include "ui_drawing.h"
 
-// logs the drawings
-#include "ui_log.h"
+// traces the drawings
+#include "ui_trace.h"
 
 // --------------------------------------------------------------------------------
 // Macros and Defines
@@ -68,26 +68,26 @@ static inline void _check_bound(jint max, jint *bound, jint *size, jint *origin)
 void LLUI_PAINTER_IMPL_writePixel(MICROUI_GraphicsContext *gc, jint x, jint y) {
 	if (LLUI_DISPLAY_requestDrawing(gc, (SNI_callback)LLUI_PAINTER_IMPL_writePixel)) {
 		DRAWING_Status status = DRAWING_DONE;
-		UI_LOG_DRAW_START(writePixel, gc, x, y);
+		UI_TRACE_DRAW_START(writePixel, gc, x, y);
 		if (LLUI_DISPLAY_isPixelInClip(gc, x, y)) {
 			LLUI_DISPLAY_configureClip(gc, false /* point is in clip */);
 			status = UI_DRAWING_writePixel(gc, x, y);
 		} else {
-			UI_LOG_START(OutOfClip, UI_LOG_BUFFER(&gc->image));
+			UI_TRACE_START(OutOfClip, UI_TRACE_IMAGE(&gc->image));
 		}
 		LLUI_DISPLAY_setDrawingStatus(status);
-		UI_LOG_DRAW_END(writePixel, status);
+		UI_TRACE_DRAW_END(writePixel, status);
 	}
 }
 
 // See the header file for the function documentation
 void LLUI_PAINTER_IMPL_drawLine(MICROUI_GraphicsContext *gc, jint startX, jint startY, jint endX, jint endY) {
 	if (LLUI_DISPLAY_requestDrawing(gc, (SNI_callback)LLUI_PAINTER_IMPL_drawLine)) {
-		UI_LOG_DRAW_START(drawLine, gc, startX, startY, endX, endY);
+		UI_TRACE_DRAW_START(drawLine, gc, startX, startY, endX, endY);
 		// cannot reduce/clip line: may be endX < startX and / or endY < startY
 		DRAWING_Status status = UI_DRAWING_drawLine(gc, startX, startY, endX, endY);
 		LLUI_DISPLAY_setDrawingStatus(status);
-		UI_LOG_DRAW_END(drawLine, status);
+		UI_TRACE_DRAW_END(drawLine, status);
 	}
 }
 
@@ -95,22 +95,22 @@ void LLUI_PAINTER_IMPL_drawLine(MICROUI_GraphicsContext *gc, jint startX, jint s
 void LLUI_PAINTER_IMPL_drawHorizontalLine(MICROUI_GraphicsContext *gc, jint x, jint y, jint length) {
 	if (LLUI_DISPLAY_requestDrawing(gc, (SNI_callback)LLUI_PAINTER_IMPL_drawHorizontalLine)) {
 		DRAWING_Status status = DRAWING_DONE;
-		UI_LOG_DRAW_START(drawHorizontalLine, gc, x, y, length);
+		UI_TRACE_DRAW_START(drawHorizontalLine, gc, x, y, length);
 
 		if (length > 0) {
 			jint x1 = x;
 			jint x2 = x + length - 1;
 			if (LLUI_DISPLAY_clipHorizontalLine(gc, &x1, &x2, y)) {
 				LLUI_DISPLAY_configureClip(gc, false /* line has been clipped */);
-				UI_LOG_START(DrawnRegion, UI_LOG_BUFFER(&gc->image), true, x1, y, x2 - x1 + 1, 1);
+				UI_TRACE_START(DrawnRegion, UI_TRACE_IMAGE(&gc->image), true, x1, y, x2 - x1 + 1, 1);
 				status = UI_DRAWING_drawHorizontalLine(gc, x1, x2, y);
 			} else {
-				UI_LOG_START(OutOfClip, UI_LOG_BUFFER(&gc->image));
+				UI_TRACE_START(OutOfClip, UI_TRACE_IMAGE(&gc->image));
 			}
 		}
 
 		LLUI_DISPLAY_setDrawingStatus(status);
-		UI_LOG_DRAW_END(drawHorizontalLine, status);
+		UI_TRACE_DRAW_END(drawHorizontalLine, status);
 	}
 }
 
@@ -118,22 +118,22 @@ void LLUI_PAINTER_IMPL_drawHorizontalLine(MICROUI_GraphicsContext *gc, jint x, j
 void LLUI_PAINTER_IMPL_drawVerticalLine(MICROUI_GraphicsContext *gc, jint x, jint y, jint length) {
 	if (LLUI_DISPLAY_requestDrawing(gc, (SNI_callback)LLUI_PAINTER_IMPL_drawVerticalLine)) {
 		DRAWING_Status status = DRAWING_DONE;
-		UI_LOG_DRAW_START(drawVerticalLine, gc, x, y, length);
+		UI_TRACE_DRAW_START(drawVerticalLine, gc, x, y, length);
 
 		if (length > 0) {
 			jint y1 = y;
 			jint y2 = y + length - 1;
 			if (LLUI_DISPLAY_clipVerticalLine(gc, &y1, &y2, x)) {
 				LLUI_DISPLAY_configureClip(gc, false /* line has been clipped */);
-				UI_LOG_START(DrawnRegion, UI_LOG_BUFFER(&gc->image), true, x, y1, 1, y2 - y1 + 1);
+				UI_TRACE_START(DrawnRegion, UI_TRACE_IMAGE(&gc->image), true, x, y1, 1, y2 - y1 + 1);
 				status = UI_DRAWING_drawVerticalLine(gc, x, y1, y2);
 			} else {
-				UI_LOG_START(OutOfClip, UI_LOG_BUFFER(&gc->image));
+				UI_TRACE_START(OutOfClip, UI_TRACE_IMAGE(&gc->image));
 			}
 		}
 
 		LLUI_DISPLAY_setDrawingStatus(status);
-		UI_LOG_DRAW_END(drawVerticalLine, status);
+		UI_TRACE_DRAW_END(drawVerticalLine, status);
 	}
 }
 
@@ -141,7 +141,7 @@ void LLUI_PAINTER_IMPL_drawVerticalLine(MICROUI_GraphicsContext *gc, jint x, jin
 void LLUI_PAINTER_IMPL_drawRectangle(MICROUI_GraphicsContext *gc, jint x, jint y, jint width, jint height) {
 	if (LLUI_DISPLAY_requestDrawing(gc, (SNI_callback)LLUI_PAINTER_IMPL_drawRectangle)) {
 		DRAWING_Status status = DRAWING_DONE;
-		UI_LOG_DRAW_START(drawRectangle, gc, x, y, width, height);
+		UI_TRACE_DRAW_START(drawRectangle, gc, x, y, width, height);
 
 		if ((width > 0) && (height > 0)) {
 			jint x1 = x;
@@ -155,7 +155,7 @@ void LLUI_PAINTER_IMPL_drawRectangle(MICROUI_GraphicsContext *gc, jint x, jint y
 		}
 
 		LLUI_DISPLAY_setDrawingStatus(status);
-		UI_LOG_DRAW_END(drawRectangle, status);
+		UI_TRACE_DRAW_END(drawRectangle, status);
 	}
 }
 
@@ -163,7 +163,7 @@ void LLUI_PAINTER_IMPL_drawRectangle(MICROUI_GraphicsContext *gc, jint x, jint y
 void LLUI_PAINTER_IMPL_fillRectangle(MICROUI_GraphicsContext *gc, jint x, jint y, jint width, jint height) {
 	if (LLUI_DISPLAY_requestDrawing(gc, (SNI_callback)LLUI_PAINTER_IMPL_fillRectangle)) {
 		DRAWING_Status status = DRAWING_DONE;
-		UI_LOG_DRAW_START(fillRectangle, gc, x, y, width, height);
+		UI_TRACE_DRAW_START(fillRectangle, gc, x, y, width, height);
 
 		if ((width > 0) && (height > 0)) {
 			jint x1 = x;
@@ -173,14 +173,14 @@ void LLUI_PAINTER_IMPL_fillRectangle(MICROUI_GraphicsContext *gc, jint x, jint y
 
 			if (LLUI_DISPLAY_clipRectangle(gc, &x1, &y1, &x2, &y2)) {
 				LLUI_DISPLAY_configureClip(gc, false /* rectangle has been clipped */);
-				UI_LOG_START(DrawnRegion, UI_LOG_BUFFER(&gc->image), true, x1, y1, x2 - x1 + 1, y2 - y1 + 1);
+				UI_TRACE_START(DrawnRegion, UI_TRACE_IMAGE(&gc->image), true, x1, y1, x2 - x1 + 1, y2 - y1 + 1);
 				status = UI_DRAWING_fillRectangle(gc, x1, y1, x2, y2);
 			} else {
-				UI_LOG_START(OutOfClip, UI_LOG_BUFFER(&gc->image));
+				UI_TRACE_START(OutOfClip, UI_TRACE_IMAGE(&gc->image));
 			}
 		}
 		LLUI_DISPLAY_setDrawingStatus(status);
-		UI_LOG_DRAW_END(fillRectangle, status);
+		UI_TRACE_DRAW_END(fillRectangle, status);
 	}
 }
 
@@ -189,7 +189,7 @@ void LLUI_PAINTER_IMPL_drawRoundedRectangle(MICROUI_GraphicsContext *gc, jint x,
                                             jint cornerEllipseWidth, jint cornerEllipseHeight) {
 	if (LLUI_DISPLAY_requestDrawing(gc, (SNI_callback)LLUI_PAINTER_IMPL_drawRoundedRectangle)) {
 		DRAWING_Status status = DRAWING_DONE;
-		UI_LOG_DRAW_START(drawRoundedRectangle, gc, x, y, width, height, cornerEllipseWidth, cornerEllipseHeight);
+		UI_TRACE_DRAW_START(drawRoundedRectangle, gc, x, y, width, height, cornerEllipseWidth, cornerEllipseHeight);
 
 		// tests on size and clip are performed after suspend to prevent to perform it several times
 		if ((width > 0) && (height > 0)) {
@@ -198,7 +198,7 @@ void LLUI_PAINTER_IMPL_drawRoundedRectangle(MICROUI_GraphicsContext *gc, jint x,
 			status = UI_DRAWING_drawRoundedRectangle(gc, x, y, width, height, cornerEllipseWidth, cornerEllipseHeight);
 		}
 		LLUI_DISPLAY_setDrawingStatus(status);
-		UI_LOG_DRAW_END(drawRoundedRectangle, status);
+		UI_TRACE_DRAW_END(drawRoundedRectangle, status);
 	}
 }
 
@@ -207,7 +207,7 @@ void LLUI_PAINTER_IMPL_fillRoundedRectangle(MICROUI_GraphicsContext *gc, jint x,
                                             jint cornerEllipseWidth, jint cornerEllipseHeight) {
 	if (LLUI_DISPLAY_requestDrawing(gc, (SNI_callback)LLUI_PAINTER_IMPL_fillRoundedRectangle)) {
 		DRAWING_Status status = DRAWING_DONE;
-		UI_LOG_DRAW_START(fillRoundedRectangle, gc, x, y, width, height, cornerEllipseWidth, cornerEllipseHeight);
+		UI_TRACE_DRAW_START(fillRoundedRectangle, gc, x, y, width, height, cornerEllipseWidth, cornerEllipseHeight);
 
 		// tests on size and clip are performed after suspend to prevent to perform it several times
 		if ((width > 0) && (height > 0)) {
@@ -221,15 +221,15 @@ void LLUI_PAINTER_IMPL_fillRoundedRectangle(MICROUI_GraphicsContext *gc, jint x,
 				// cannot reduce rectangle; can only check if it is fully in clip
 				bool disable_clip = LLUI_DISPLAY_isRegionInClip(gc, x, y, width, height);
 				LLUI_DISPLAY_configureClip(gc, !disable_clip);
-				UI_LOG_START(DrawnRegion, UI_LOG_BUFFER(&gc->image), disable_clip, x1, y1, x2 - x1 + 1, y2 - y1 + 1);
+				UI_TRACE_START(DrawnRegion, UI_TRACE_IMAGE(&gc->image), disable_clip, x1, y1, x2 - x1 + 1, y2 - y1 + 1);
 				status = UI_DRAWING_fillRoundedRectangle(gc, x, y, width, height, cornerEllipseWidth,
 				                                         cornerEllipseHeight);
 			} else {
-				UI_LOG_START(OutOfClip, UI_LOG_BUFFER(&gc->image));
+				UI_TRACE_START(OutOfClip, UI_TRACE_IMAGE(&gc->image));
 			}
 		}
 		LLUI_DISPLAY_setDrawingStatus(status);
-		UI_LOG_DRAW_END(fillRoundedRectangle, status);
+		UI_TRACE_DRAW_END(fillRoundedRectangle, status);
 	}
 }
 
@@ -238,7 +238,7 @@ void LLUI_PAINTER_IMPL_drawCircleArc(MICROUI_GraphicsContext *gc, jint x, jint y
                                      jfloat arcAngle) {
 	if (LLUI_DISPLAY_requestDrawing(gc, (SNI_callback)LLUI_PAINTER_IMPL_drawCircleArc)) {
 		DRAWING_Status status = DRAWING_DONE;
-		UI_LOG_DRAW_START(drawCircleArc, gc, x, y, diameter, (uint32_t)startAngle, (uint32_t)arcAngle);
+		UI_TRACE_DRAW_START(drawCircleArc, gc, x, y, diameter, (uint32_t)startAngle, (uint32_t)arcAngle);
 
 		// tests on size and clip are performed after suspend to prevent to perform it several times
 		if ((diameter > 0) && ((int32_t)arcAngle != 0)) {
@@ -247,7 +247,7 @@ void LLUI_PAINTER_IMPL_drawCircleArc(MICROUI_GraphicsContext *gc, jint x, jint y
 			status = UI_DRAWING_drawCircleArc(gc, x, y, diameter, startAngle, arcAngle);
 		}
 		LLUI_DISPLAY_setDrawingStatus(status);
-		UI_LOG_DRAW_END(drawCircleArc, status);
+		UI_TRACE_DRAW_END(drawCircleArc, status);
 	}
 }
 
@@ -256,7 +256,7 @@ void LLUI_PAINTER_IMPL_drawEllipseArc(MICROUI_GraphicsContext *gc, jint x, jint 
                                       jfloat startAngle, jfloat arcAngle) {
 	if (LLUI_DISPLAY_requestDrawing(gc, (SNI_callback)LLUI_PAINTER_IMPL_drawEllipseArc)) {
 		DRAWING_Status status = DRAWING_DONE;
-		UI_LOG_DRAW_START(drawEllipseArc, gc, x, y, width, height, (uint32_t)startAngle, (uint32_t)arcAngle);
+		UI_TRACE_DRAW_START(drawEllipseArc, gc, x, y, width, height, (uint32_t)startAngle, (uint32_t)arcAngle);
 
 		// tests on size and clip are performed after suspend to prevent to perform it several times
 		if ((width > 0) && (height > 0) && ((int32_t)arcAngle != 0)) {
@@ -265,7 +265,7 @@ void LLUI_PAINTER_IMPL_drawEllipseArc(MICROUI_GraphicsContext *gc, jint x, jint 
 			status = UI_DRAWING_drawEllipseArc(gc, x, y, width, height, startAngle, arcAngle);
 		}
 		LLUI_DISPLAY_setDrawingStatus(status);
-		UI_LOG_DRAW_END(drawEllipseArc, status);
+		UI_TRACE_DRAW_END(drawEllipseArc, status);
 	}
 }
 
@@ -274,7 +274,7 @@ void LLUI_PAINTER_IMPL_fillCircleArc(MICROUI_GraphicsContext *gc, jint x, jint y
                                      jfloat arcAngle) {
 	if (LLUI_DISPLAY_requestDrawing(gc, (SNI_callback)LLUI_PAINTER_IMPL_fillCircleArc)) {
 		DRAWING_Status status = DRAWING_DONE;
-		UI_LOG_DRAW_START(fillCircleArc, gc, x, y, diameter, (uint32_t)startAngle, (uint32_t)arcAngle);
+		UI_TRACE_DRAW_START(fillCircleArc, gc, x, y, diameter, (uint32_t)startAngle, (uint32_t)arcAngle);
 
 		// tests on size and clip are performed after suspend to prevent to perform it several times
 		if ((diameter > 0) && ((int32_t)arcAngle != 0)) {
@@ -283,7 +283,7 @@ void LLUI_PAINTER_IMPL_fillCircleArc(MICROUI_GraphicsContext *gc, jint x, jint y
 			status = UI_DRAWING_fillCircleArc(gc, x, y, diameter, startAngle, arcAngle);
 		}
 		LLUI_DISPLAY_setDrawingStatus(status);
-		UI_LOG_DRAW_END(fillCircleArc, status);
+		UI_TRACE_DRAW_END(fillCircleArc, status);
 	}
 }
 
@@ -292,7 +292,7 @@ void LLUI_PAINTER_IMPL_fillEllipseArc(MICROUI_GraphicsContext *gc, jint x, jint 
                                       jfloat startAngle, jfloat arcAngle) {
 	if (LLUI_DISPLAY_requestDrawing(gc, (SNI_callback)LLUI_PAINTER_IMPL_fillEllipseArc)) {
 		DRAWING_Status status = DRAWING_DONE;
-		UI_LOG_DRAW_START(fillEllipseArc, gc, x, y, width, height, (uint32_t)startAngle, (uint32_t)arcAngle);
+		UI_TRACE_DRAW_START(fillEllipseArc, gc, x, y, width, height, (uint32_t)startAngle, (uint32_t)arcAngle);
 
 		// tests on size and clip are performed after suspend to prevent to perform it several times
 		if ((width > 0) && (height > 0) && ((int32_t)arcAngle != 0)) {
@@ -301,7 +301,7 @@ void LLUI_PAINTER_IMPL_fillEllipseArc(MICROUI_GraphicsContext *gc, jint x, jint 
 			status = UI_DRAWING_fillEllipseArc(gc, x, y, width, height, startAngle, arcAngle);
 		}
 		LLUI_DISPLAY_setDrawingStatus(status);
-		UI_LOG_DRAW_END(fillEllipseArc, status);
+		UI_TRACE_DRAW_END(fillEllipseArc, status);
 	}
 }
 
@@ -309,7 +309,7 @@ void LLUI_PAINTER_IMPL_fillEllipseArc(MICROUI_GraphicsContext *gc, jint x, jint 
 void LLUI_PAINTER_IMPL_drawEllipse(MICROUI_GraphicsContext *gc, jint x, jint y, jint width, jint height) {
 	if (LLUI_DISPLAY_requestDrawing(gc, (SNI_callback)LLUI_PAINTER_IMPL_drawEllipse)) {
 		DRAWING_Status status = DRAWING_DONE;
-		UI_LOG_DRAW_START(drawEllipse, gc, x, y, width, height);
+		UI_TRACE_DRAW_START(drawEllipse, gc, x, y, width, height);
 
 		// tests on size and clip are performed after suspend to prevent to perform it several times
 		if ((width > 0) && (height > 0)) {
@@ -318,7 +318,7 @@ void LLUI_PAINTER_IMPL_drawEllipse(MICROUI_GraphicsContext *gc, jint x, jint y, 
 			status = UI_DRAWING_drawEllipse(gc, x, y, width, height);
 		}
 		LLUI_DISPLAY_setDrawingStatus(status);
-		UI_LOG_DRAW_END(drawEllipse, status);
+		UI_TRACE_DRAW_END(drawEllipse, status);
 	}
 }
 
@@ -326,7 +326,7 @@ void LLUI_PAINTER_IMPL_drawEllipse(MICROUI_GraphicsContext *gc, jint x, jint y, 
 void LLUI_PAINTER_IMPL_fillEllipse(MICROUI_GraphicsContext *gc, jint x, jint y, jint width, jint height) {
 	if (LLUI_DISPLAY_requestDrawing(gc, (SNI_callback)LLUI_PAINTER_IMPL_fillEllipse)) {
 		DRAWING_Status status = DRAWING_DONE;
-		UI_LOG_DRAW_START(fillEllipse, gc, x, y, width, height);
+		UI_TRACE_DRAW_START(fillEllipse, gc, x, y, width, height);
 
 		// tests on size and clip are performed after suspend to prevent to perform it several times
 		if ((width > 0) && (height > 0)) {
@@ -335,7 +335,7 @@ void LLUI_PAINTER_IMPL_fillEllipse(MICROUI_GraphicsContext *gc, jint x, jint y, 
 			status = UI_DRAWING_fillEllipse(gc, x, y, width, height);
 		}
 		LLUI_DISPLAY_setDrawingStatus(status);
-		UI_LOG_DRAW_END(fillEllipse, status);
+		UI_TRACE_DRAW_END(fillEllipse, status);
 	}
 }
 
@@ -343,7 +343,7 @@ void LLUI_PAINTER_IMPL_fillEllipse(MICROUI_GraphicsContext *gc, jint x, jint y, 
 void LLUI_PAINTER_IMPL_drawCircle(MICROUI_GraphicsContext *gc, jint x, jint y, jint diameter) {
 	if (LLUI_DISPLAY_requestDrawing(gc, (SNI_callback)LLUI_PAINTER_IMPL_drawCircle)) {
 		DRAWING_Status status = DRAWING_DONE;
-		UI_LOG_DRAW_START(drawCircle, gc, x, y, diameter);
+		UI_TRACE_DRAW_START(drawCircle, gc, x, y, diameter);
 
 		// tests on size and clip are performed after suspend to prevent to perform it several times
 		if (diameter > 0) {
@@ -352,7 +352,7 @@ void LLUI_PAINTER_IMPL_drawCircle(MICROUI_GraphicsContext *gc, jint x, jint y, j
 			status = UI_DRAWING_drawCircle(gc, x, y, diameter);
 		}
 		LLUI_DISPLAY_setDrawingStatus(status);
-		UI_LOG_DRAW_END(drawCircle, status);
+		UI_TRACE_DRAW_END(drawCircle, status);
 	}
 }
 
@@ -360,7 +360,7 @@ void LLUI_PAINTER_IMPL_drawCircle(MICROUI_GraphicsContext *gc, jint x, jint y, j
 void LLUI_PAINTER_IMPL_fillCircle(MICROUI_GraphicsContext *gc, jint x, jint y, jint diameter) {
 	if (LLUI_DISPLAY_requestDrawing(gc, (SNI_callback)LLUI_PAINTER_IMPL_fillCircle)) {
 		DRAWING_Status status = DRAWING_DONE;
-		UI_LOG_DRAW_START(fillCircle, gc, x, y, diameter);
+		UI_TRACE_DRAW_START(fillCircle, gc, x, y, diameter);
 
 		// tests on size and clip are performed after suspend to prevent to perform it several times
 		if (diameter > 0) {
@@ -369,7 +369,7 @@ void LLUI_PAINTER_IMPL_fillCircle(MICROUI_GraphicsContext *gc, jint x, jint y, j
 			status = UI_DRAWING_fillCircle(gc, x, y, diameter);
 		}
 		LLUI_DISPLAY_setDrawingStatus(status);
-		UI_LOG_DRAW_END(fillCircle, status);
+		UI_TRACE_DRAW_END(fillCircle, status);
 	}
 }
 
@@ -378,7 +378,7 @@ void LLUI_PAINTER_IMPL_drawImage(MICROUI_GraphicsContext *gc, MICROUI_Image *img
                                  jint width, jint height, jint x, jint y, jint alpha) {
 	if (LLUI_DISPLAY_requestDrawing(gc, (SNI_callback)LLUI_PAINTER_IMPL_drawImage)) {
 		DRAWING_Status status = DRAWING_DONE;
-		UI_LOG_DRAW_START(drawImage, gc, UI_LOG_BUFFER(img), regionX, regionY, width, height, x, y, alpha);
+		UI_TRACE_DRAW_START(drawImage, gc, UI_TRACE_IMAGE(img), regionX, regionY, width, height, x, y, alpha);
 
 		// tests on parameters and clip are performed after suspend to prevent to perform it several times
 		if (!LLUI_DISPLAY_isImageClosed(img) && (alpha > 0)) {
@@ -396,7 +396,7 @@ void LLUI_PAINTER_IMPL_drawImage(MICROUI_GraphicsContext *gc, MICROUI_Image *img
 			if ((width > 0) && (height > 0)) {
 				if (LLUI_DISPLAY_clipRegion(gc, &regionX, &regionY, &width, &height, &x, &y)) {
 					LLUI_DISPLAY_configureClip(gc, false /* region has been clipped */);
-					UI_LOG_START(DrawnRegion, UI_LOG_BUFFER(&gc->image), true, x, y, width, height);
+					UI_TRACE_START(DrawnRegion, UI_TRACE_IMAGE(&gc->image), true, x, y, width, height);
 
 					if (gc->image.format == img->format) {
 						// source & destination have got the same pixels memory representation
@@ -418,7 +418,7 @@ void LLUI_PAINTER_IMPL_drawImage(MICROUI_GraphicsContext *gc, MICROUI_Image *img
 						status = UI_DRAWING_drawImage(gc, img, regionX, regionY, width, height, x, y, l_alpha);
 					}
 				} else {
-					UI_LOG_START(OutOfClip, UI_LOG_BUFFER(&gc->image));
+					UI_TRACE_START(OutOfClip, UI_TRACE_IMAGE(&gc->image));
 				}
 			}
 			// else: nothing to do
@@ -427,7 +427,7 @@ void LLUI_PAINTER_IMPL_drawImage(MICROUI_GraphicsContext *gc, MICROUI_Image *img
 
 		// requestDrawing() has been called and accepted: notify the end of empty drawing
 		LLUI_DISPLAY_setDrawingStatus(status);
-		UI_LOG_DRAW_END(drawImage, status);
+		UI_TRACE_DRAW_END(drawImage, status);
 	}
 }
 
@@ -436,18 +436,18 @@ void LLUI_PAINTER_IMPL_drawString(MICROUI_GraphicsContext *gc, jchar *chars, jin
                                   MICROUI_Font *font, jint x, jint y) {
 	if (LLUI_DISPLAY_requestDrawing(gc, (SNI_callback)LLUI_PAINTER_IMPL_drawString)) {
 		DRAWING_Status status = DRAWING_DONE;
-		UI_LOG_DRAW_START(drawString, gc, length, x, y);
+		UI_TRACE_DRAW_START(drawString, gc, length, x, y);
 		if (length > 0) {
 			status = UI_DRAWING_drawString(gc, chars + offset, length, font, x, y);
 		}
 		LLUI_DISPLAY_setDrawingStatus(status);
-		UI_LOG_DRAW_END(drawString, status);
+		UI_TRACE_DRAW_END(drawString, status);
 	}
 }
 
 // See the header file for the function documentation
 jint LLUI_PAINTER_IMPL_stringWidth(jchar *chars, jint offset, jint length, MICROUI_Font *font) {
-	UI_LOG_START(stringWidth, length);
+	UI_TRACE_START(stringWidth, length);
 	return (length <= 0) ? 0 : UI_DRAWING_stringWidth(chars + offset, length, font);
 }
 
@@ -467,12 +467,12 @@ void LLUI_PAINTER_IMPL_drawRenderableString(MICROUI_GraphicsContext *gc, jchar *
                                             jint x, jint y) {
 	if (LLUI_DISPLAY_requestDrawing(gc, (SNI_callback)LLUI_PAINTER_IMPL_drawRenderableString)) {
 		DRAWING_Status status = DRAWING_DONE;
-		UI_LOG_DRAW_START(drawRenderableString, gc, length, x, y);
+		UI_TRACE_DRAW_START(drawRenderableString, gc, length, x, y);
 		if (length > 0) {
 			status = UI_DRAWING_drawRenderableString(gc, chars + offset, length, font, width, renderableString, x, y);
 		}
 		LLUI_DISPLAY_setDrawingStatus(status);
-		UI_LOG_DRAW_END(drawRenderableString, status);
+		UI_TRACE_DRAW_END(drawRenderableString, status);
 	}
 }
 

@@ -1,7 +1,7 @@
 /*
  * C
  *
- * Copyright 2023-2025 MicroEJ Corp. All rights reserved.
+ * Copyright 2023-2026 MicroEJ Corp. All rights reserved.
  * MicroEJ Corp. PROPRIETARY/CONFIDENTIAL. Use is subject to license terms.
  */
 
@@ -44,7 +44,7 @@
  * format "3".
  *
  * @author MicroEJ Developer Team
- * @version 14.5.1
+ * @version 14.5.2
  * @see ui_drawing.h
  */
 
@@ -1071,7 +1071,7 @@ BSP_DECLARE_WEAK_FCNT void UI_DRAWING_initializeNewImage(MICROUI_Image *image) {
 // See the header file for the function documentation
 BSP_DECLARE_WEAK_FCNT void UI_DRAWING_freeImageResources(MICROUI_Image *image) {
 	(void)image;
-	// nothing to initialize by default
+	// nothing to free by default
 }
 
 // See the header file for the function documentation

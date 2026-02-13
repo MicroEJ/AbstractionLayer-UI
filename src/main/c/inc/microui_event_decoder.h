@@ -9,7 +9,7 @@
  * @file
  * @brief See microui_event_decoder.c.
  * @author MicroEJ Developer Team
- * @version 14.5.1
+ * @version 14.5.2
  * @since MicroEJ UI Pack 13.1.0
  */
 

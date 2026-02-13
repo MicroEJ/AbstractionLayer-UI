@@ -9,6 +9,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 Since the version **14.1.0**, refer to the [UI Pack's changelog](https://docs.microej.com/en/latest/VEEPortingGuide/uiChangeLog.html), section `C Module MicroUI`.
 
+## [14.5.2] - 2026-02-13
+
+- Compatible with MicroEJ UI Pack 14.5.2.
+
 ## [14.5.1] - 2025-10-13
 
 - Compatible with MicroEJ UI Pack 14.5.1.
@@ -210,5 +214,5 @@ Since the version **14.1.0**, refer to the [UI Pack's changelog](https://docs.mi
 - Dispatch all drawings to the implementation of `DRAWING_impl.h`
 
 ---
-_Copyright 2020-2025 MicroEJ Corp. All rights reserved._\
+_Copyright 2020-2026 MicroEJ Corp. All rights reserved._\
 _MicroEJ Corp. PROPRIETARY/CONFIDENTIAL. Use is subject to license terms._

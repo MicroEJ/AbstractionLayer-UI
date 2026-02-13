@@ -27,7 +27,7 @@ extern "C" {
  * to select one of them).
  *
  * @author MicroEJ Developer Team
- * @version 14.5.1
+ * @version 14.5.2
  */
 
 // -----------------------------------------------------------------------------
@@ -38,7 +38,7 @@ extern "C" {
 
 #include "ui_util.h"
 #include "ui_configuration.h"
-#include "ui_log.h"
+#include "ui_trace.h"
 
 // --------------------------------------------------------------------------------
 // Display BRS public API

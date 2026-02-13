@@ -9,7 +9,7 @@
  * display buffer strategy (BRS) "pre draw"
  * @see UI_FEATURE_BRS_PREDRAW comment
  * @author MicroEJ Developer Team
- * @version 14.5.1
+ * @version 14.5.2
  */
 
 #include "ui_display_brs.h"
@@ -187,7 +187,7 @@ static DRAWING_Status _restore_sub_rect(MICROUI_GraphicsContext *gc, MICROUI_Ima
 	do {
 		ui_rect_t *r = &diff[ri];
 		if (!UI_RECT_is_empty(r)) {
-			UI_LOG_START(BRS_RestoreRegion, r->x1, r->y1, UI_RECT_get_width(r), UI_RECT_get_height(r));
+			UI_TRACE_START(BRS_RestoreRegion, r->x1, r->y1, UI_RECT_get_width(r), UI_RECT_get_height(r));
 			restore_status = UI_DISPLAY_BRS_restore(gc, previous_buffer, r);
 			UI_RECT_mark_empty(r);
 		}
@@ -300,8 +300,8 @@ DRAWING_Status LLUI_DISPLAY_IMPL_newDrawingRegion(MICROUI_GraphicsContext *gc, u
 DRAWING_Status LLUI_DISPLAY_IMPL_refresh(MICROUI_GraphicsContext *gc, uint8_t flushIdentifier) {
 #if defined UI_FEATURE_BRS_FLUSH_SINGLE_RECTANGLE && (UI_FEATURE_BRS_FLUSH_SINGLE_RECTANGLE == 1)
 
-	UI_LOG_START(BRS_FlushSingle, flushIdentifier, UI_LOG_BUFFER(&gc->image), flush_bounds.x1, flush_bounds.y1,
-	             UI_RECT_get_width(&flush_bounds), UI_RECT_get_height(&flush_bounds));
+	UI_TRACE_START(BRS_FlushSingle, flushIdentifier, UI_TRACE_IMAGE(&gc->image), flush_bounds.x1, flush_bounds.y1,
+	               UI_RECT_get_width(&flush_bounds), UI_RECT_get_height(&flush_bounds));
 
 	// refresh the LCD; use the flush_bounds as dirty region (includes all dirty regions)
 	LLUI_DISPLAY_IMPL_flush(gc, flushIdentifier, &flush_bounds, 1);
@@ -317,10 +317,10 @@ DRAWING_Status LLUI_DISPLAY_IMPL_refresh(MICROUI_GraphicsContext *gc, uint8_t fl
 	size_t size = UI_RECT_COLLECTION_get_length(&dirty_regions[index_dirty_region_to_restore]);
 	if (1u == size) {
 		ui_rect_t *rect = &dirty_regions[index_dirty_region_to_restore].data[0];
-		UI_LOG_START(BRS_FlushSingle, flushIdentifier, UI_LOG_BUFFER(&gc->image), rect->x1, rect->y1,
-		             UI_RECT_get_width(rect), UI_RECT_get_height(rect));
+		UI_TRACE_START(BRS_FlushSingle, flushIdentifier, UI_TRACE_IMAGE(&gc->image), rect->x1, rect->y1,
+		               UI_RECT_get_width(rect), UI_RECT_get_height(rect));
 	} else {
-		UI_LOG_START(BRS_FlushMulti, flushIdentifier, UI_LOG_BUFFER(&gc->image), size);
+		UI_TRACE_START(BRS_FlushMulti, flushIdentifier, UI_TRACE_IMAGE(&gc->image), size);
 	}
 
 	LLUI_DISPLAY_IMPL_flush(gc, flushIdentifier, dirty_regions[index_dirty_region_to_restore].data,

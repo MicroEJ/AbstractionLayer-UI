@@ -16,7 +16,7 @@ This compoment is MicroEJ UI Pack dependent: it is compatible with one or severa
 
 1. Add the following line to your `module.ivy`:
 
-    <dependency org="com.microej.clibrary.llimpl" name="microui" rev="14.5.1"/>
+    <dependency org="com.microej.clibrary.llimpl" name="microui" rev="14.5.2"/>
 
 2. Follow the **Usage** chapters of each component part (see VEE Porting Guide > Graphics User Interface > C Module)
 
