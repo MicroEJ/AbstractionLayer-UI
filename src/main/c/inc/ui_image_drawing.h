@@ -1,5 +1,5 @@
 /*
- * Copyright 2023-2025 MicroEJ Corp. All rights reserved.
+ * Copyright 2023-2026 MicroEJ Corp. All rights reserved.
  * MicroEJ Corp. PROPRIETARY/CONFIDENTIAL. Use is subject to license terms.
  */
 
@@ -10,7 +10,7 @@
 extern "C" {
 #endif
 
-/*
+/**
  * @brief Provides image drawing functions called by ui_drawing.c.
  *
  * The default weak functions of ui_drawing.c call the ui_image_drawing.h functions to draw
@@ -43,7 +43,7 @@ extern "C" {
  * functions to draw the image: it has to call the stub implementation.
  *
  * @author MicroEJ Developer Team
- * @version 14.5.2
+ * @version 14.5.5
  */
 
 // --------------------------------------------------------------------------------
@@ -56,9 +56,21 @@ extern "C" {
 // API
 // --------------------------------------------------------------------------------
 
-/*
+/**
  * @brief Draws a region of an image.
  * @see UI_DRAWING_drawImage
+ *
+ * @param[in] gc the MicroUI GraphicsContext target.
+ * @param[in] img the MicroUI Image to draw.
+ * @param[in] regionX the x coordinate of the upper-left corner of the region to copy.
+ * @param[in] regionY the y coordinate of the upper-left corner of the region to copy.
+ * @param[in] width the width of the region to copy.
+ * @param[in] height the height of the region to copy.
+ * @param[in] x the x coordinate of the top-left point in the destination.
+ * @param[in] y the y coordinate of the top-left point in the destination.
+ * @param[in] alpha the opacity level to apply to the region.
+ *
+ * @return the drawing status.
  */
 DRAWING_Status UI_IMAGE_DRAWING_draw(MICROUI_GraphicsContext *gc, MICROUI_Image *img, jint regionX, jint regionY,
                                      jint width, jint height, jint x, jint y, jint alpha);

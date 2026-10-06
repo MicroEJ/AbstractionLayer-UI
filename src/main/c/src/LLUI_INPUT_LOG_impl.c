@@ -17,7 +17,7 @@
  *
  * @see LLUI_INPUT_impl.h file comment
  * @author MicroEJ Developer Team
- * @version 14.5.2
+ * @version 14.5.5
  * @since MicroEJ UI Pack 13.1.0
  */
 

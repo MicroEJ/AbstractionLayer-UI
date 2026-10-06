@@ -1,5 +1,5 @@
 /*
- * Copyright 2024-2025 MicroEJ Corp. All rights reserved.
+ * Copyright 2024-2026 MicroEJ Corp. All rights reserved.
  * MicroEJ Corp. PROPRIETARY/CONFIDENTIAL. Use is subject to license terms.
  */
 
@@ -10,14 +10,14 @@
 extern "C" {
 #endif
 
-/*
+/**
  * @brief Deprecated, use ui_trace.h
  *
  * This file is kept for the backward compatibility (since the version 1.8.0, the
  * VG Pack is compatible with the UI Pack 14.4.0 and higher).
  *
  * @author MicroEJ Developer Team
- * @version 14.5.2
+ * @version 14.5.5
  */
 
 // --------------------------------------------------------------------------------

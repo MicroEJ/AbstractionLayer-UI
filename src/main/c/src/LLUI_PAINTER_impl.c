@@ -1,6 +1,8 @@
 /*
- * Copyright 2020-2025 MicroEJ Corp. All rights reserved.
+ * Copyright 2020-2026 MicroEJ Corp. All rights reserved.
  * MicroEJ Corp. PROPRIETARY/CONFIDENTIAL. Use is subject to license terms.
+ *
+ * Build: 7E4D1F7C
  */
 
 /*
@@ -8,7 +10,7 @@
  * @brief This file implements all MicroUI drawing native functions.
  * @see LLUI_PAINTER_impl.h file comment
  * @author MicroEJ Developer Team
- * @version 14.5.2
+ * @version 14.5.5
  * @since MicroEJ UI Pack 13.0.0
  */
 
@@ -37,7 +39,7 @@
 
 #if (defined(LLUI_MAJOR_VERSION) && (LLUI_MAJOR_VERSION != 14)) || (defined(LLUI_MINOR_VERSION) && \
 	(LLUI_MINOR_VERSION < 0))
-#error "This C Module is only compatible with UI Pack [14.0.0,15.0.0["
+#error "This Abstraction Layer is only compatible with UI Pack [14.0.0,15.0.0["
 #endif
 
 // --------------------------------------------------------------------------------

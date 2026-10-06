@@ -1,5 +1,5 @@
 /*
- * Copyright 2024-2025 MicroEJ Corp. All rights reserved.
+ * Copyright 2024-2026 MicroEJ Corp. All rights reserved.
  * MicroEJ Corp. PROPRIETARY/CONFIDENTIAL. Use is subject to license terms.
  */
 
@@ -10,7 +10,7 @@
 extern "C" {
 #endif
 
-/*
+/**
  * @brief Provides font drawing functions called by ui_drawing.c.
  *
  * The default weak functions of ui_drawing.c call the ui_font_drawing.h functions to draw
@@ -40,7 +40,7 @@ extern "C" {
  * functions to draw the font: it has to call the stub implementation.
  *
  * @author MicroEJ Developer Team
- * @version 14.5.2
+ * @version 14.5.5
  */
 
 // --------------------------------------------------------------------------------
@@ -86,6 +86,13 @@ jint UI_FONT_DRAWING_stringWidth(jchar *chars, jint length, MICROUI_Font *font);
 /**
  * @brief Computes the rendered width of a renderable string and fills its SNI context.
  * @see UI_DRAWING_initializeRenderableStringSNIContext
+ *
+ * @param[in] chars the renderable string of characters
+ * @param[in] length the number of characters
+ * @param[in] font the MicroUI Font to use
+ * @param[in,out] renderableString the SNI context of the renderable string
+ *
+ * @return the renderable string width in pixels
  */
 jint UI_FONT_DRAWING_initializeRenderableStringSNIContext(jchar *chars, jint length, MICROUI_Font *font,
                                                           MICROUI_RenderableString *renderableString);
@@ -100,6 +107,17 @@ DRAWING_Status UI_FONT_DRAWING_drawString(MICROUI_GraphicsContext *gc, jchar *ch
 /**
  * @brief Draws a renderable string.
  * @see UI_DRAWING_drawRenderableString
+ *
+ * @param[in] gc the targeted MicroUI GraphicsContext
+ * @param[in] chars the renderable string of characters
+ * @param[in] length the number of characters
+ * @param[in] font the MicroUI Font to use
+ * @param[in] width the renderable string width in pixels
+ * @param[in] renderableString the renderable string
+ * @param[in] x the left coordinate
+ * @param[in] y the top coordinate
+ *
+ * @return the drawing status.
  */
 DRAWING_Status UI_FONT_DRAWING_drawRenderableString(MICROUI_GraphicsContext *gc, jchar *chars, jint length,
                                                     MICROUI_Font *font, jint width,

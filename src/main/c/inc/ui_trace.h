@@ -1,5 +1,5 @@
 /*
- * Copyright 2024-2025 MicroEJ Corp. All rights reserved.
+ * Copyright 2024-2026 MicroEJ Corp. All rights reserved.
  * MicroEJ Corp. PROPRIETARY/CONFIDENTIAL. Use is subject to license terms.
  */
 
@@ -10,7 +10,7 @@
 extern "C" {
 #endif
 
-/*
+/**
  * @brief Provides elements that allow to trace some external events in the MicroUI trace
  * group.
  *
@@ -27,14 +27,14 @@ extern "C" {
  * 		LLTRACE_record_event_u32(LLUI_TRACE_group, MY_EVENT_OFFSET, my_event_data);
  *
  * @author MicroEJ Developer Team
- * @version 14.5.2
+ * @version 14.5.5
  */
 
 // --------------------------------------------------------------------------------
 // Includes
 // --------------------------------------------------------------------------------
 
-/*
+/**
  * @brief Includes right header file according the Architecture.
  * - Architecture 7: include "trace.h"
  * - Architecture 8: include "LLTRACE.h"
@@ -56,7 +56,7 @@ extern "C" {
 // Defines
 // --------------------------------------------------------------------------------
 
-/*
+/**
  * @brief Useful macros to concatenate easily some strings and defines.
  */
 #ifndef CONCAT
@@ -64,26 +64,26 @@ extern "C" {
 #define CONCAT(p, s) CONCAT0(p, s)
 #endif
 
-/*
+/**
  * @brief Macros to count the number of arguments of a trace (maximum 10)
  */
 #define UI_TRACE_COUNT_ARGS0(P1, P2, P3, P4, P5, P6, P7, P8, P9, P10, P11, Pn, ...) Pn
 #define UI_TRACE_COUNT_ARGS(...) UI_TRACE_COUNT_ARGS0(-1, ## __VA_ARGS__, 10, 9, 8, 7, 6, 5, 4, 3, 2, 1, 0)
 
-/*
+/**
  * @brief Identifies the traces for the Buffer Refresh Strategies (BRS).
  */
 #define UI_TRACE_BRS_FlushSingle   51
 #define UI_TRACE_BRS_FlushMulti    52
 #define UI_TRACE_BRS_RestoreRegion 57
 
-/*
+/**
  * @brief Identifies the traces related to the clip and drawings
  */
 #define UI_TRACE_OutOfClip        67
 #define UI_TRACE_DrawnRegion      68
 
-/*
+/**
  *  @brief Identifies the traces used by LLUI_PAINTER_impl.c
  */
 #define UI_TRACE_stringWidth 62
@@ -107,7 +107,7 @@ extern "C" {
 #define UI_TRACE_drawString 97
 #define UI_TRACE_drawRenderableString 98
 
-/*
+/**
  *  @brief Identifies the traces used by LLDW_PAINTER_impl.c
  */
 #define UI_TRACE_Bilinear 0
@@ -128,7 +128,7 @@ extern "C" {
 #define UI_TRACE_drawScaledRenderableString 134
 #define UI_TRACE_drawRotatedCharacter 135
 
-/*
+/**
  * @brief Compatibility of Architecture 7 with Architecture 8: use the prototypes
  * of LLTRACE.h (Architecture 8).
  */
@@ -148,7 +148,7 @@ extern "C" {
 #define LLTRACE_record_event_end_u32 TRACE_record_event_end_u32
 #endif // if UI_LLTRACE == (0u)
 
-/*
+/**
  * @brief Macros to call the trace functions
  */
 #define LLTRACE_record_event_u32x1 LLTRACE_record_event_u32
@@ -156,32 +156,32 @@ extern "C" {
 #define UI_TRACE_OFFSET(fn) CONCAT(UI_TRACE_, fn)
 #define UI_TRACE_PARAMS(fn, ...) LLUI_TRACE_group, UI_TRACE_OFFSET(fn), __VA_ARGS__
 
-/*
+/**
  * @brief Add the image's address as a trace
  */
 #define UI_TRACE_IMAGE(img) (uint32_t)LLUI_DISPLAY_getAddress(img)
 
-/*
+/**
  * @brief Add the image's buffer address as a trace
  */
 #define UI_TRACE_BUFFER(img) (uint32_t)LLUI_DISPLAY_getBufferAddress(img)
 
-/*
+/**
  * @brief Starts a UI trace (at least one parameter is required)
  */
 #define UI_TRACE_START(fn, ...) UI_TRACE_FUNCTION(__VA_ARGS__)(UI_TRACE_PARAMS(fn, __VA_ARGS__))
 
-/*
+/**
  * @brief Ends a UI trace (one parameter is required)
  */
 #define UI_TRACE_END(fn, v) LLTRACE_record_event_end_u32(UI_TRACE_PARAMS(fn, v))
 
-/*
+/**
  * @brief Starts a UI trace that denotes a drawing (destination "gc" is required)
  */
 #define UI_TRACE_DRAW_START(fn, gc, ...) UI_TRACE_START(fn, UI_TRACE_IMAGE(&gc->image), __VA_ARGS__)
 
-/*
+/**
  * @brief Ends a UI trace that denotes a drawing
  */
 #define UI_TRACE_DRAW_END UI_TRACE_END
@@ -190,7 +190,7 @@ extern "C" {
 // Fields
 // --------------------------------------------------------------------------------
 
-/*
+/**
  * @brief Identifies the MicroUI group to trace an event.
  */
 extern int32_t LLUI_TRACE_group;

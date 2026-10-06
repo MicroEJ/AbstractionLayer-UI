@@ -1,15 +1,15 @@
 /*
  * C
  *
- * Copyright 2021-2025 MicroEJ Corp. All rights reserved.
+ * Copyright 2021-2026 MicroEJ Corp. All rights reserved.
  * MicroEJ Corp. PROPRIETARY/CONFIDENTIAL. Use is subject to license terms.
  */
 
-/*
+/**
  * @file
  * @brief See microui_event_decoder.c.
  * @author MicroEJ Developer Team
- * @version 14.5.2
+ * @version 14.5.5
  * @since MicroEJ UI Pack 13.1.0
  */
 
@@ -36,7 +36,7 @@ extern "C" {
 // Types
 // -----------------------------------------------------------------------------
 
-/*
+/**
  * @brief Function to decode the data of an event.
  *
  * @param[in] event the event that requires the data.
@@ -49,28 +49,28 @@ typedef void (* MICROUI_EVENT_DECODER_decode_event_data) (uint32_t event, uint32
 // API
 // -----------------------------------------------------------------------------
 
-/*
+/**
  * @brief Notifies the start of MicroUI FIFO dump.
  */
 void MICROUI_EVENT_DECODER_describe_dump_start(void);
 
-/*
+/**
  * @brief Notifies the next logs are already consumed.
  */
 void MICROUI_EVENT_DECODER_describe_dump_past(void);
 
-/*
+/**
  * @brief Notifies the next logs are not consumed yet.
  */
 void MICROUI_EVENT_DECODER_describe_dump_future(void);
 
-/*
+/**
  * @brief Notifies the dump will log the Java objects associated with the events
  * that are not consumed yet.
  */
 void MICROUI_EVENT_DECODER_describe_dump_events_objects(void);
 
-/*
+/**
  * @brief Notifies the end of MicroUI FIFO dump.
  */
 void MICROUI_EVENT_DECODER_describe_dump_end(void);
@@ -80,7 +80,7 @@ void MICROUI_EVENT_DECODER_describe_dump_end(void);
  */
 void MICROUI_EVENT_DECODER_drop_data(uint32_t data, uint32_t index);
 
-/*
+/**
  * @brief Decodes an event.
  *
  * @param[in] event the 32-bit event.

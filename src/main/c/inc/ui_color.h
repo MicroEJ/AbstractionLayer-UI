@@ -1,7 +1,7 @@
 /*
  * C
  *
- * Copyright 2020-2025 MicroEJ Corp. All rights reserved.
+ * Copyright 2020-2026 MicroEJ Corp. All rights reserved.
  * MicroEJ Corp. PROPRIETARY/CONFIDENTIAL. Use is subject to license terms.
  */
 
@@ -11,121 +11,121 @@
 extern "C" {
 #endif
 
-/*
+/**
  * @file
  * @brief  Provides macros to manipulate the color channels of the ARGB8888 pixel
  * format.
  * @author MicroEJ Developer Team
- * @version 14.5.2
+ * @version 14.5.5
  */
 
 // -----------------------------------------------------------------------------
 // Macros and Defines
 // -----------------------------------------------------------------------------
 
-/*
+/**
  * @brief Mask of a channel in ARGB8888 format
  */
 #define COLOR_ARGB8888_CHANNEL_SIZE 8
 
-/*
+/**
  * @brief Mask of a channel in ARGB8888 format
  */
 #define COLOR_ARGB8888_CHANNEL_MASK \
 		((1 << COLOR_ARGB8888_CHANNEL_SIZE) - 1)
 
-/*
+/**
  * @brief Mask of a channel
  *
- * @param format: The color format
- * @param channel: The channel
+ * @param[in] format: The color format
+ * @param[in] channel: The channel
  */
 #define COLOR_CHANNEL_MASK(format, channel) \
 		((1 << COLOR_CHANNEL_SIZE(format, channel)) - 1)
 
-/*
+/**
  * @brief Size of a channel
  *
- * @param format: The color format
- * @param channel: The channel
+ * @param[in] format: The color format
+ * @param[in] channel: The channel
  */
 #define COLOR_CHANNEL_SIZE(format, channel) \
 		COLOR_ ## format ## _ ## channel ## _SIZE
 
-/*
+/**
  * @brief Offset of a channel
  *
- * @param format: The color format
- * @param channel: The channel
+ * @param[in] format: The color format
+ * @param[in] channel: The channel
  */
 #define COLOR_CHANNEL_OFFSET(format, channel) \
 		COLOR_ ## format ## _ ## channel ## _OFFSET
 
-/*
+/**
  * @brief Alpha channel size for ARGB8888 format
  */
 #define COLOR_ARGB8888_ALPHA_SIZE COLOR_ARGB8888_CHANNEL_SIZE
 
-/*
+/**
  * @brief Alpha channel offset for ARGB8888 format
  */
 #define COLOR_ARGB8888_ALPHA_OFFSET 24
 
-/*
+/**
  * @brief Alpha channel mask for ARGB8888 format
  */
 #define COLOR_ARGB8888_ALPHA_MASK \
 		COLOR_CHANNEL_MASK(ARGB8888, ALPHA)
 
-/*
+/**
  * @brief Red channel size for ARGB8888 format
  */
 #define COLOR_ARGB8888_RED_SIZE COLOR_ARGB8888_CHANNEL_SIZE
 
-/*
+/**
  * @brief Red channel offset for ARGB8888 format
  */
 #define COLOR_ARGB8888_RED_OFFSET 16
 
-/*
+/**
  * @brief Red channel mask for ARGB8888 format
  */
 #define COLOR_ARGB8888_RED_MASK \
 		COLOR_CHANNEL_MASK(ARGB8888, RED)
 
-/*
+/**
  * @brief Green channel size for ARGB8888 format
  */
 #define COLOR_ARGB8888_GREEN_SIZE COLOR_ARGB8888_CHANNEL_SIZE
 
-/*
+/**
  * @brief Green channel offset for ARGB8888 format
  */
 #define COLOR_ARGB8888_GREEN_OFFSET 8
 
-/*
+/**
  * @brief Green channel mask for ARGB8888 format
  */
 #define COLOR_ARGB8888_GREEN_MASK \
 		COLOR_CHANNEL_MASK(ARGB8888, GREEN)
 
-/*
+/**
  * @brief Blue channel size for ARGB8888 format
  */
 #define COLOR_ARGB8888_BLUE_SIZE COLOR_ARGB8888_CHANNEL_SIZE
 
-/*
+/**
  * @brief Blue channel offset for ARGB8888 format
  */
 #define COLOR_ARGB8888_BLUE_OFFSET 0
 
-/*
+/**
  * @brief Blue channel mask for ARGB8888 format
  */
 #define COLOR_ARGB8888_BLUE_MASK \
 		COLOR_CHANNEL_MASK(ARGB8888, BLUE)
 
-/*
+/**
  * @brief Gets a channel value from a color
  *
  * param color: The color from which to retrieve a channel
@@ -137,7 +137,7 @@ extern "C" {
 			&COLOR_CHANNEL_MASK(format, channel)               \
 			)
 
-/*
+/**
  * @brief Sets a color
  *
  * param alpha: The alpha channel value

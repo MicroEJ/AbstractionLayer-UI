@@ -1,5 +1,5 @@
 /*
- * Copyright 2023-2025 MicroEJ Corp. All rights reserved.
+ * Copyright 2023-2026 MicroEJ Corp. All rights reserved.
  * MicroEJ Corp. PROPRIETARY/CONFIDENTIAL. Use is subject to license terms.
  */
 
@@ -10,7 +10,7 @@
 extern "C" {
 #endif
 
-/*
+/**
  * @file
  * @brief Provides some implementations of the LLUI_DISPLAY_impl.h functions relating
  * to the display buffer strategy (BRS).
@@ -27,7 +27,7 @@ extern "C" {
  * to select one of them).
  *
  * @author MicroEJ Developer Team
- * @version 14.5.2
+ * @version 14.5.5
  */
 
 // -----------------------------------------------------------------------------
@@ -44,7 +44,7 @@ extern "C" {
 // Display BRS public API
 // --------------------------------------------------------------------------------
 
-/*
+/**
  * @brief Restores (copies) the given rectangular region from old back buffer to the graphics
  * context's current buffer (the destination buffer can be retrieved thanks
  * LLUI_DISPLAY_getBufferAddress(&gc->image)).
@@ -62,6 +62,8 @@ extern "C" {
  * @param[in] old_back_buffer a MicroUI Image that symbolizes (targets) the old back buffer.
  * @param[in] rect the rectangular region to copy from old back buffer to new back
  * buffer.
+ *
+ * @return the drawing status.
  */
 DRAWING_Status UI_DISPLAY_BRS_restore(MICROUI_GraphicsContext *gc, MICROUI_Image *old_back_buffer, ui_rect_t *rect);
 

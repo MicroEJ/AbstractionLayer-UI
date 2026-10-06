@@ -1,7 +1,7 @@
 /*
  * C
  *
- * Copyright 2024-2025 MicroEJ Corp. All rights reserved.
+ * Copyright 2024-2026 MicroEJ Corp. All rights reserved.
  * MicroEJ Corp. PROPRIETARY/CONFIDENTIAL. Use is subject to license terms.
  */
 
@@ -12,14 +12,14 @@
 extern "C" {
 #endif
 
-/*
+/**
  * @file
  * @brief Utility functions to handle rectangles
  *
  * @see ui_rect_t
  *
  * @author MicroEJ Developer Team
- * @version 14.5.2
+ * @version 14.5.5
  */
 
 // --------------------------------------------------------------------------------
@@ -35,13 +35,16 @@ extern "C" {
 // Constants
 // --------------------------------------------------------------------------------
 
+/**
+ * @brief The initializer of an empty rectangle: its end (x2,y2) is before its start (x1,y1).
+ */
 #define UI_RECT_EMPTY { 1u, 1u, 0u, 0u }
 
 // --------------------------------------------------------------------------------
 // Functions
 // --------------------------------------------------------------------------------
 
-/*
+/**
  * @brief Computes the minimum bounding rectangle of an array of two rectangles
  *
  * The behavior is undefined if the array is empty.
@@ -55,7 +58,7 @@ static inline ui_rect_t UI_RECT_get_minimum_bounding_rect_two_rects(const ui_rec
 	                        MAX(first->y2, second->y2));
 }
 
-/*
+/**
  * @brief Computes the minimum bounding rectangle of an array of rectangles
  *
  * The behavior is undefined if the array is empty.
@@ -66,7 +69,7 @@ static inline ui_rect_t UI_RECT_get_minimum_bounding_rect_two_rects(const ui_rec
  */
 ui_rect_t UI_RECT_get_minimum_bounding_rect(const ui_rect_t rects[], const size_t count);
 
-/*
+/**
  * @brief Computes the union of two rectangles
  *
  * @param[out] output rectangles defining the union of the parameters
@@ -77,10 +80,10 @@ ui_rect_t UI_RECT_get_minimum_bounding_rect(const ui_rect_t rects[], const size_
  */
 uint32_t UI_RECT_union(ui_rect_t output[3], const ui_rect_t *first, const ui_rect_t *second);
 
-/*
+/**
  * @brief Computes the difference between two rectangles
  *
- * @param[out] rectangles defining the difference between the parameters
+ * @param[out] output the rectangles defining the difference between the parameters
  * @param[in] first the original rectangle
  * @param[in] second the rectangle that will be removed from the original one
  *

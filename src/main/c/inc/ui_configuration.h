@@ -1,5 +1,5 @@
 /*
- * Copyright 2024-2025 MicroEJ Corp. All rights reserved.
+ * Copyright 2024-2026 MicroEJ Corp. All rights reserved.
  * MicroEJ Corp. PROPRIETARY/CONFIDENTIAL. Use is subject to license terms.
  */
 
@@ -113,7 +113,7 @@ extern "C" {
 #define UI_DEBUG_PRINT (void)printf
 #endif
 
-/*
+/**
  * @brief Defines the number of rectangles that collections can contain.
  */
 #ifndef UI_RECT_COLLECTION_MAX_LENGTH

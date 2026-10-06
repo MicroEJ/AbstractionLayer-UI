@@ -1,13 +1,15 @@
 /*
- * Copyright 2023-2025 MicroEJ Corp. All rights reserved.
+ * Copyright 2023-2026 MicroEJ Corp. All rights reserved.
  * MicroEJ Corp. PROPRIETARY/CONFIDENTIAL. Use is subject to license terms.
+ *
+ * Build: 7E4D1F7C
  */
 
 /*
  * @file
  * @brief This file implements is the common part of all display buffer strategies (BRS).
  * @author MicroEJ Developer Team
- * @version 14.5.2
+ * @version 14.5.5
  */
 
 // --------------------------------------------------------------------------------
@@ -62,6 +64,12 @@ BSP_DECLARE_WEAK_FCNT DRAWING_Status UI_DISPLAY_BRS_restore(MICROUI_GraphicsCont
 				src += stride;
 			}
 		}
+
+		// the memcpy() above draws in the back buffer with the CPU, so it is notified like any other
+		// software drawing: on a VEE port whose buffers sit in a cached memory, the next drawing may be a
+		// GPU one and it has to flush the cache first. The bpp < 8 branch above needs no notification:
+		// UI_DRAWING_copyImage() notifies by itself when it falls back to software.
+		LLUI_DISPLAY_IMPL_notifyDrawingSoft(gc);
 
 		ret = DRAWING_DONE;
 	}
