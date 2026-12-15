@@ -5,9 +5,32 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## Since 14.1.0
+For the changes of each UI Pack release and how to upgrade, read the [UI Pack changelog](https://docs.microej.com/en/latest/VEEPortingGuide/uiChangeLog.html) and the [UI Pack migration guide](https://docs.microej.com/en/latest/VEEPortingGuide/uiMigrationGuide.html).
 
-Since the version **14.1.0**, refer to the [UI Pack's changelog](https://docs.microej.com/en/latest/VEEPortingGuide/uiChangeLog.html), section `C Module MicroUI`.
+## [14.6.0] - 2026-12-15
+
+- Compatible with MicroEJ UI Pack 14.6.0.
+
+### Added
+
+- Add `ui_version.h`, which gives the version of this Abstraction Layer and the version of the UI Pack it requires, each as one number `MAJOR * 10000 + MINOR * 100 + PATCH`.
+- Add the logs `UI_LOG_ERROR()` to `UI_LOG_DEBUG()` to `ui_log.h`, of level `UI_LOG_LEVEL`, 2 (warning) by default.
+
+### Changed
+
+- Move the sources to `inc/` and `src/`, and the build to Gradle.
+- Stop the build when the UI Pack is not the version this Abstraction Layer requires: the check compares `LLUI_VERSION` of `LLUI_impl.h` with `EXPECTED_UI_PACK_VERSION`, in place of a check that accepted any UI Pack 14.
+
+### Fixed
+
+- Fix the code that cppcheck reports as not compliant with MISRA C:2012 rules 5.9, 8.4, 10.3, 10.4 and 20.7 when it reads the headers of a full BSP, with no change of behavior.
+- Fix the channel masks of `ui_color.h`, which gave a MISRA C:2012 rule 10.1 finding in each Abstraction Layer that uses them: they are unsigned, and the values they compute do not change.
+- Fix the documentation of `UI_FEATURE_BRS_DRAWING_BUFFER_COUNT`: it counts the buffers the Graphics Engine draws into, 3 in triple buffering.
+- Document that a full rectangle collection (`UI_RECT_COLLECTION_MAX_LENGTH`) makes the display BRS strategies restore and flush the whole display.
+- Fix the flip, the rotation and the scaling of the display on itself as first drawing after a flush, which read the back buffer instead of the flushed buffer.
+- Fix the blending of the display on itself with an opacity as first drawing after a flush, which read the back buffer instead of the flushed buffer.
+- Fix the free space that `MICROUI_HEAP_free_space()` returns after the allocation of a block of 128 MiB or more: the mask of the block header kept 27 bits of the block size instead of 31.
+- Fix the warnings of GCC `-Wformat` in the event decoder, with no change of behavior.
 
 ## [14.5.5] - 2026-10-06
 

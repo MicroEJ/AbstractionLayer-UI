@@ -11,32 +11,28 @@ The badge above gives the oldest MicroEJ Architecture it supports, not the lates
 
 # Usage
 
-1. Add the sources of this Abstraction Layer to the BSP of the VEE Port, in either of these two ways:
+1. Add the [GitHub repository](https://github.com/MicroEJ/AbstractionLayer-UI) to the BSP of the VEE Port as a git submodule, at the tag of the version the VEE Port needs.
+   The VEE Port chooses the directory of the submodule, and either of these two layouts works.
+   A flat directory sits beside the other components of the BSP:
 
-   - From the MicroEJ repository: install the `.cco` archive of the version the VEE Port needs, as the [installation guide](https://docs.microej.com/en/latest/VEEPortingGuide/appendix/cmodules.html) describes.
-     The headers land in `bsp/vee/port/ui/inc` and the sources in `bsp/vee/port/ui/src`.
-   - From GitHub: add the [GitHub repository](https://github.com/MicroEJ/AbstractionLayer-UI) to the BSP of the VEE Port as a git submodule, at the tag of the version the VEE Port needs.
-     The VEE Port chooses the folder of the submodule, and either of these two layouts works.
-     A flat folder sits beside the other components of the BSP:
+   ```sh
+   git submodule add https://github.com/MicroEJ/AbstractionLayer-UI.git bsp/vee/port/ui
+   git -C bsp/vee/port/ui checkout <version>
+   ```
 
-     ```sh
-     git submodule add https://github.com/MicroEJ/AbstractionLayer-UI.git bsp/vee/port/ui
-     git -C bsp/vee/port/ui checkout <version>
-     ```
+   A directory grouped by domain sits under the directory of the other components of the same domain:
 
-     A folder grouped by domain sits under the folder of the other components of the same domain:
+   ```sh
+   git submodule add https://github.com/MicroEJ/AbstractionLayer-UI.git bsp/vee/port/ui/UI
+   git -C bsp/vee/port/ui/UI checkout <version>
+   ```
 
-     ```sh
-     git submodule add https://github.com/MicroEJ/AbstractionLayer-UI.git bsp/vee/port/ui/UI
-     git -C bsp/vee/port/ui/UI checkout <version>
-     ```
+   The headers then sit in `<folder>/inc` and the sources in `<folder>/src`, where `<folder>` is the directory of the submodule.
+   A copy of these sources in the VEE Port repository works as well.
 
-     The headers then sit in `<folder>/src/main/c/inc` and the sources in `<folder>/src/main/c/src`, where `<folder>` is the folder of the submodule.
-     A copy of these sources in the VEE Port repository works as well.
+   Then add the directory of the headers to the include paths of the BSP project, and the files of the directory of the sources to its sources.
 
-   Then add the folder of the headers to the include paths of the BSP project, and the files of the folder of the sources to its sources.
-
-2. The configuration file [ui_configuration.h](src/main/c/inc/ui_configuration.h) stores the default values of the Abstraction Layer options.
+2. The configuration file [ui_configuration.h](inc/ui_configuration.h) stores the default values of the Abstraction Layer options.
    To change an option, define it in the file `veeport_configuration.h` of the VEE Port, which `ui_configuration.h` includes first.
 
 3. When the VEE Port moves to another version of this Abstraction Layer, follow the [MicroUI migration guide](https://docs.microej.com/en/latest/VEEPortingGuide/uiMigrationGuide.html).
@@ -92,9 +88,11 @@ The changes of this Abstraction Layer are listed in the [public changelog of the
 
 - `ui_configuration.h`: the options of the Abstraction Layer.
 - `LLUI_PAINTER_impl.c`, `LLDW_PAINTER_impl.c`: the drawing natives of the MicroUI and Drawing libraries.
+- `LLUI_FONT_impl.c`: the natives of the MicroUI library that read a font without drawing it.
 - `ui_drawing.h`, `ui_drawing.c`: the redirection of the drawing functions to the drawer of the destination.
 - `ui_drawing_stub.h`, `ui_drawing_stub.c`: the stubbed drawing functions.
 - `ui_font_drawing.h`, `ui_font_drawing.c`, `ui_image_drawing.h`, `ui_image_drawing.c`: the drawing of the fonts and of the images, standard or custom.
+- `ui_font.h`, `ui_font.c`: the functions that read a font without drawing it, standard or custom.
 - `ui_display_brs.h`, `ui_display_brs.c`, `ui_display_brs_legacy.c`, `ui_display_brs_predraw.c`, `ui_display_brs_single.c`: the display buffer refresh strategies.
 - `microui_heap.h`, `LLUI_DISPLAY_HEAP_impl.c`: the best fit allocator of the MicroUI images heap.
 - `LLUI_INPUT_LOG_impl.c`, `microui_event_decoder.h`, `microui_event_decoder.c`: the logger of the MicroUI events.
@@ -107,4 +105,5 @@ None.
 
 ---
 _Copyright 2020-2026 MicroEJ Corp. All rights reserved._\
-_MicroEJ Corp. PROPRIETARY/CONFIDENTIAL. Use is subject to license terms._
+_MicroEJ Corp. PROPRIETARY/CONFIDENTIAL. Use is subject to license terms._\
+_Build: 7E4D1F7C_
